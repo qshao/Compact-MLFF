@@ -80,3 +80,19 @@ The rc14 CUDA source compiled on the workstation. No GPU performance claim follo
 The [repair guide](REPAIR.md) describes the development gates. Regression cases cover boundary wrapping, hydrogen sharing, electronic state cache changes, analytic force derivatives, pruning across the three neural families, skin selection and altered replay evidence. The synthetic solid exercised acceptance and rollback. The water incident remains a retrospective stress test. GPU kernel compilation alone gives no evidence of speedup or parity.
 
 The [rc15 verification record](RC15.md) includes the installed-package test counts and the subsequent GPU 1 numerical checks. The rc14 GPU parity checks also completed after the initial build review.
+
+## Post-rc15 code review
+
+This source revision keeps the rc15 version metadata. Record the Git revision with a run. The original rc15 archives predate these fixes. Existing completed evidence can be verified offline. Use a fresh directory after upgrading when a checkpoint binds the original source files.
+
+| Area | Changes and regression coverage |
+|---|---|
+| Electronic state | ASE cache checks now account for charge, spin, constraints and changes to the dipole origin, including an in-place edit. Both native training adapters check the supplied water structure before MD. |
+| Development inputs | The direct loader checks split, subset and scope metadata before fitting. The stored reference reader rejects an explicit failed convergence flag, malformed forces and nonfinite labels. A legacy singular force array is exposed to ASE consumers. Missing convergence metadata in a legacy study still requires independent review. |
+| Neural selection | Verification recomputes group membership and aggregate tuning metrics, checks the model and architecture at each rung and requires compression evidence. SQLite connections close after reading or committing trial history. |
+| Dynamics | Verification checks segment settings, binary and model identity, initial structure, repair eligibility and selected payload. The neighbor skin comparison measures the improvement threshold against the common baseline. Replay output must be outside the source campaign. |
+| Evidence | Shared readers reject nonfinite JSON numbers. Inventory creation rejects internal symlinks. Transfer receipts must agree with the locked tuning choice and retain development scope. Checksums require a trusted original. |
+
+The neural policy and decision logic are in auto.policy and auto.decision. The runtime separates campaign_config, campaign and campaign_audit. The study CLI delegates persistent GPU submission to study.submission. The shared ASE state checks are in study.calculator. Existing user commands remain available.
+
+The regression checks cover CPU code and the CPU LAMMPS plugin. This review adds no GPU performance or scientific accuracy evidence. Legacy MACE exports still require trusted model and checkpoint inputs.
