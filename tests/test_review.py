@@ -233,3 +233,22 @@ def test_reject_malformed_neural_grid(grid):
 
     with pytest.raises(ValueError):
         catalog(4.0, grid)
+
+
+def test_backend_checks_actual_water_state_before_gpu(tmp_path):
+    from compact_mlff.backends.base import (
+        TrainedModelArtifact,
+        UnsupportedFeature,
+        prepare_water_md,
+    )
+
+    path = tmp_path / "weights"
+    path.write_text("fixture")
+    model = TrainedModelArtifact("nep", path, tmp_path, {})
+    policy = dict(total_charge_e=0, ensemble="NVE", run_dir=str(tmp_path))
+    a = molecule("H2O")
+    a.set_cell([12] * 3)
+    a.pbc = True
+    a.info["spin"] = 2
+    with pytest.raises(UnsupportedFeature):
+        prepare_water_md("nep", model, a, policy)

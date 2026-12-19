@@ -10,7 +10,7 @@ def validate_water(atoms):
         or atoms.get_initial_magnetic_moments().any()
         or not np.isclose(atoms.get_initial_charges().sum(), 0.0, atol=1e-10)
     ):
-        raise ValueError("Require neutral closed-shell water")
+        raise ValueError("Charged or open-shell systems are outside the neutral-water study")
     if not atoms.pbc.all() or np.linalg.det(atoms.cell.array) <= 0:
         raise ValueError("Right-handed fully periodic cell required")
     if set(atoms.numbers) != {1, 8} or sum(atoms.numbers == 1) != 2 * sum(

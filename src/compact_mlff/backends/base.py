@@ -119,11 +119,14 @@ def assert_training_inputs(manifest, backend, paths):
 
 
 def prepare_water_md(backend,artifact,system,protocol):
-    import numpy as np
-    if not system.pbc.all() or abs(np.linalg.det(system.cell.array))<1e-8:
-        raise UnsupportedFeature('Only fully periodic nondegenerate water boxes supported')
-    if set(system.numbers)!={1,8} or sum(system.numbers==1)!=2*sum(system.numbers==8):
-        raise UnsupportedFeature('Only H/O water supported')
+    from ..physics.water import validate_water
+
+    try:
+        validate_water(system)
+    except ValueError as exc:
+        raise UnsupportedFeature(str(exc)) from exc
+    if np.linalg.det(system.cell.array) < 1e-8:
+        raise UnsupportedFeature("Nondegenerate water box required")
     if protocol.get('total_charge_e')!=0:
         raise UnsupportedFeature('Explicit neutral total_charge_e=0 required')
     if protocol.get('ensemble')!='NVE' or protocol.get('thermostat') is not None:
