@@ -21,6 +21,13 @@ def register(commands):
     ui = sub.add_parser("editor", help="Create a local settings editor from a study YAML")
     ui.add_argument("config", type=Path)
     ui.add_argument("output", type=Path)
+    science = sub.add_parser(
+        "science", help="Run grouped development qualification on stored data"
+    )
+    science.add_argument("config", type=Path)
+    science.add_argument("output", type=Path)
+    science.add_argument("--policy", type=Path)
+    science.add_argument("--resume", action="store_true")
     revision = sub.add_parser(
         "revise", help="Compare uncertainty, dataset and model revisions on stored labels"
     )
@@ -127,6 +134,19 @@ def submit(args):
 
 
 def dispatch(args):
+    if args.action == "science":
+        from ..science.workflow import campaign
+
+        return campaign(
+            args.config,
+            args.output,
+            resume=args.resume,
+            **(read(args.policy) if args.policy else {}),
+        )
+    if args.action == "verify" and (args.directory / "science.json").exists():
+        from ..science.workflow import verify_campaign
+
+        return verify_campaign(args.directory)
     if args.action == "plugins":
         from compact_mlff.plugins import discover
 
@@ -193,6 +213,13 @@ def dispatch(args):
         return run(args.config, args.output.resolve(), getattr(args, "gpu", None), args.resume)
     if args.action == "status":
         p = args.directory
+        if (p / "protocol.json").exists() and "arms" in read(p / "protocol.json"):
+            if (p / "science.json").exists() and (p / "CONTENTS.json").exists():
+                from ..science.workflow import verify_campaign
+
+                report = verify_campaign(p)
+                return dict(completed=True, labels=report["stored_calls"], selection=report["status"])
+            return dict(completed=False, stages=sorted(q.stem for q in p.glob("*.json")))
         if not p.is_dir():
             raise ValueError("No study directory")
         return dict(

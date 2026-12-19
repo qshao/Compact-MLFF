@@ -19,7 +19,11 @@ from .portable.registry import promote, rollback, predict
 from .portable.checks import validate as application_checks
 from .portable.adapters import catalog
 
+from .science.workflow import campaign, verify_campaign
+
 __all__ = [
+    "campaign",
+    "verify_campaign",
     "ingest",
     "dataset",
     "preflight",

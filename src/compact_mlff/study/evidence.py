@@ -42,7 +42,12 @@ def confirm(config, study, external, out, gpu=None):
     if out.exists() or out.resolve().is_relative_to(study.resolve()):
         raise ValueError("Use a fresh directory outside the study")
     revision = (study / "revision.json").is_file()
-    if revision:
+    science = (study / "science.json").is_file()
+    if science:
+        from ..science.workflow import verify_campaign
+
+        selection = verify_campaign(study)
+    elif revision:
         from ..uncertainty.report import verify_revision
 
         selection = verify_revision(study)
@@ -50,7 +55,10 @@ def confirm(config, study, external, out, gpu=None):
         selection = audit(study)
     if not selection["winner"] or selection.get("scope") != "development":
         raise ValueError("Freeze an eligible development winner first")
-    if revision:
+    if science:
+        protocol = read(study / "protocol.json")
+        contract = dict(plan={"files": protocol["inputs"]}, policy=protocol["policy"])
+    elif revision:
         protocol = read(study / "protocol.json")
         contract = dict(plan=protocol["inputs"], policy=protocol["policy"])
     else:
@@ -63,9 +71,9 @@ def confirm(config, study, external, out, gpu=None):
     locked = sha256(study / "CONTENTS.json")
     seen = defaultdict(list)
     groups = {f.parent for f in frames}
-    if revision:
+    if revision or science:
         geometries = [f.atoms for f in frames]
-        for proposals in study.glob("*/proposals.extxyz"):
+        for proposals in study.glob("proposals.extxyz" if science else "*/proposals.extxyz"):
             geometries.extend(iread(proposals, format="extxyz"))
     else:
         geometries = development_geometries(study, frames)

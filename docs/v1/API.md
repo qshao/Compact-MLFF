@@ -58,3 +58,7 @@ Prepare the inputs using the [uncertainty tutorial](UNCERTAINTY.md). For a lower
 ## Portable development tools
 
 See [portable studies](PORTABLE.md) for schemas and examples. The public namespace compact_mlff.api exposes ingest(recipe, out), dataset(root), preflight(root, engines=None), promote(registry, run, data, policy), rollback(registry), predict(registry, atoms, require_interval=False), application_checks(calculator, cases, checks) and catalog(). Supply pathlib paths, dictionaries for policies and ASE Atoms for structures. Only predict through the registry enforces the additional local support check. Existing open_model retains its original geometry checks.
+
+## Grouped qualification campaigns
+
+See [campaign design and evidence](SCIENCE.md). Call compact_mlff.api.campaign(config, out, **policy) with a stored development study and a fresh directory. Call compact_mlff.api.verify_campaign(out) before opening an eligible model. The campaign uses CPU regression and cached labels. Only verified development winners can enter the separate confirmation path.

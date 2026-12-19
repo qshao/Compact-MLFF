@@ -1,4 +1,4 @@
-# Release engineering review · 1.0.0rc5
+# Release engineering review · 1.0.0rc6
 
 The review covered the study lifecycle, data roles, extension points, restart records, portable installation, optional integrations, licensing and release contents. The findings below distinguish implemented safeguards from remaining work. This is a software review with regression tests. It does not certify the scientific accuracy of the estimators.
 
@@ -38,3 +38,7 @@ The review used source inspection, static checks and local tests. It did not exe
 ## Checks added since 1.0.0rc3
 
 The [evidence summary](RESULTS.md) covers stored-data replay, matched acquisition costs, the portable importer, interruption recovery, model rollback and abstention. The local Linux Python 3.11 wheel passed 129 tests. Device-lock tests used local file locks. The new portable examples used synthetic labels. The [DFT supervision proposal](DFT_SUPERVISION.md) is a research plan.
+
+## Scientific campaigns in 1.0.0rc6
+
+The [campaign](SCIENCE.md) uses a separate conservative model grid and development-only qualification protocol. Its tests cover isolated dipoles, periodic stress, selection independence from validation labels, grouped replay, model reload, reference overlap rejection, interrupted stages, regression gates, budget checks and altered evidence. The numerical consistency checks cannot establish equilibrium or transfer to new thermodynamic states.

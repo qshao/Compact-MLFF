@@ -38,7 +38,7 @@ Check `compact-mlff portable inspect DIRECTORY` for quarantine reasons, the next
 
 ## Does the model learn from stress and molecular dipoles?
 
-The importer preserves these fields when supplied. The distributed study trainers fit energies and forces. The [additional-label proposal](DFT_SUPERVISION.md) explains how to compare new losses and which conventions to record.
+The importer preserves these fields when supplied. The default study trainers fit energies and forces. The [scientific campaign](SCIENCE.md) can additionally fit stress or a fixed-charge molecular electrostatic term from dipoles. The [additional-label proposal](DFT_SUPERVISION.md) explains how to compare new losses and which conventions to record.
 
 ## Why does prediction abstain?
 

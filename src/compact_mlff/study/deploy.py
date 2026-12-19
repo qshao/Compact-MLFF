@@ -18,6 +18,8 @@ class BundleCalculator(Calculator):
         super().__init__()
         self.passport = passport
         self.engine = engine
+        if passport["model"]["family"] == "science":
+            self.implemented_properties = list(engine.implemented_properties)
 
     def calculate(self, atoms=None, properties=("energy", "forces"), system_changes=all_changes):
         super().calculate(atoms, properties, system_changes)
@@ -27,6 +29,9 @@ class BundleCalculator(Calculator):
             raise ValueError("Supply a geometry in the model domain")
         energy, forces = predict(self.engine, atoms)
         self.results = dict(energy=energy, forces=forces)
+        for key in ("stress", "dipole"):
+            if key in self.implemented_properties:
+                self.results[key] = self.engine.get_property(key, atoms)
 
 
 @contextmanager
@@ -35,7 +40,7 @@ def open_model(bundle, gpu=None):
     bundle = Path(bundle).resolve()
     passport = verify(bundle)
     meta = passport["model"]
-    if (meta["family"] in ("pair", "network")) != (gpu is None):
+    if (meta["family"] in ("pair", "network", "science")) != (gpu is None):
         raise ValueError("Specify --gpu for native neural models only")
     with device(gpu):
         calc = BundleCalculator(passport, calculator(bundle / meta["file"], meta))

@@ -7,7 +7,9 @@
 
 [First study](#first-study) · [Examples](#choose-an-example) · [Configuration](docs/v1/CONFIGURATION.md) · [Python API](docs/v1/API.md) · [GPU setup](docs/v1/GPU.md) · [FAQ](docs/v1/FAQ.md)
 
-**New in 1.0.0rc5** · [Import a dataset](docs/v1/PORTABLE.md) · [Compare acquisition policies](docs/v1/UNCERTAINTY.md) · [Results and limitations](docs/v1/RESULTS.md) · [Additional DFT labels](docs/v1/DFT_SUPERVISION.md)
+**New in 1.0.0rc6** · [Grouped scientific campaigns](docs/v1/SCIENCE.md)
+
+**From 1.0.0rc5** · [Import a dataset](docs/v1/PORTABLE.md) · [Compare acquisition policies](docs/v1/UNCERTAINTY.md) · [Results and limitations](docs/v1/RESULTS.md) · [Additional DFT labels](docs/v1/DFT_SUPERVISION.md)
 
 ## Four research questions
 
@@ -82,6 +84,17 @@ compact-mlff portable promote runs/solid/registry runs/solid/run runs/solid/data
 
 Check `ready` before fitting and `accepted` before using the registry. The [portable workflow](docs/v1/PORTABLE.md) covers source formats, quarantined records, application checks, guarded prediction and rollback. The registry selects development models. Independent confirmation is a separate step.
 
+### Test a model across independent trajectory groups
+
+For a separate synthetic campaign with the imported solid above, run the following commands.
+
+```bash
+compact-mlff study science runs/solid/data/study.yaml runs/science
+compact-mlff study verify runs/science
+```
+
+The [scientific campaign guide](docs/v1/SCIENCE.md) covers grouped comparisons, optional stress and dipole supervision, numerical checks, learning curves, label-free proposals and the [64-water policy](configs/science_water64.json). A development match still needs independent confirmation.
+
 ## Should you add data or change the model?
 
 [Run the uncertainty tutorial](docs/v1/UNCERTAINTY.md) to compare seven acquisition policies, diagnose missed errors and test a larger angular model on matching training sets. The replay uses stored labels. It can generate additional geometries without calling DFT.
@@ -103,10 +116,10 @@ The adaptive example creates an offline settings editor. Download the edited JSO
 
 ## Scientific scope
 
-Version **1.0.0rc5** is a research preview. No qualified potential is distributed. In an earlier water study a development winner missed the independent dimer force threshold. The small periodic replay showed no advantage for adaptive acquisition. See the [results and limitations](docs/v1/MANUSCRIPT.md) before interpreting a match.
+Version **1.0.0rc6** is a research preview. No qualified potential is distributed. In an earlier water study a development winner missed the independent dimer force threshold. The small periodic replay showed no advantage for adaptive acquisition. See the [results and limitations](docs/v1/MANUSCRIPT.md) before interpreting a match.
 
 - [Architecture](docs/v1/ARCHITECTURE.md), [plugin guide](docs/v1/PLUGINS.md) and [contributing](CONTRIBUTING.md)
 - [Engineering review](docs/v1/REVIEW.md), [third-party notices](THIRD_PARTY.md) and [citation metadata](CITATION.cff)
 - [Releases](https://github.com/qshao/Compact-MLFF/releases) and [issue tracker](https://github.com/qshao/Compact-MLFF/issues)
 
-For a downloaded wheel use `python -m pip install ./compact_mlff-1.0.0rc5-py3-none-any.whl`. The full source ZIP includes notebooks, tests and examples. GPU reference engines and native training packages require separate setup.
+For a downloaded wheel use `python -m pip install ./compact_mlff-1.0.0rc6-py3-none-any.whl`. The full source ZIP includes notebooks, tests and examples. GPU reference engines and native training packages require separate setup.

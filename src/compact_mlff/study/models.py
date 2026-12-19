@@ -10,6 +10,10 @@ from .storage import local_payload, read, write
 
 
 def calculator(path, meta):
+    if meta["family"] == "science":
+        from ..science.potential import Potential
+
+        return Potential(read(path, meta["sha256"]))
     if meta["family"] == "network":
         from .network import NetworkCalculator
 

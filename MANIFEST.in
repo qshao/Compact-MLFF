@@ -4,3 +4,4 @@ include examples/gpu/molecule.xyz examples/gpu/periodic.extxyz examples/novelty/
 recursive-include docs/v1 *.md *.png *.txt
 include configs/gpu_engines.example.yaml configs/les_charge_only.yaml
 include examples/portable.py examples/adapters/pyproject.toml examples/adapters/portable_fixtures.py
+include configs/science_water64.json

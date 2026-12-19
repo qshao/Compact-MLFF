@@ -2,6 +2,8 @@
 
 A finite force and energy dataset may underconstrain strain response, intermolecular energy differences and long-range electrostatics. Additional labels can help when the architecture connects those observables to the predicted energy. A separate output that leaves the force field unchanged can still look accurate. Check the target application independently.
 
+See [grouped scientific campaigns](SCIENCE.md) for the optional stress, relative-energy and fixed-charge dipole fits available in 1.0.0rc6. The research questions below still require matched benchmarks.
+
 ## Collect now
 
 | System | Candidate | Collection and convention | First evaluation |

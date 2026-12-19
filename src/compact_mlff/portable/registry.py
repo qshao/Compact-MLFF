@@ -65,7 +65,13 @@ def promote(root, run, data, policy):
     ):
         raise ValueError("Require matching stored development method")
     winner = passport["winner"]
-    if (run / "revision.json").exists():
+    if (run / "science.json").exists():
+        from ..science.workflow import verify_campaign
+
+        verify_campaign(run)
+        source = {"files": read(run / "protocol.json")["inputs"]}
+        train_ids = winner["train_ids"]
+    elif (run / "revision.json").exists():
         verify_revision(run)
         source = read(run / "protocol.json")["inputs"]
         train_ids = winner["train_ids"]
