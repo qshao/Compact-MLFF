@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "compact-mlff-novelty-example"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["compact-mlff>=1.0.0rc2,<2"]
+license = "MIT"
+
+[project.entry-points."compact_mlff.v1.acquisition"]
+novelty = "novelty_example:score"
+
+[tool.setuptools]
+py-modules = ["novelty_example"]

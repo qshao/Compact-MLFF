@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Compact-MLFF · Study settings</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff4f5;color:#143342;font:16px/1.5 system-ui}
+main{max-width:1020px;margin:auto;padding:4%}header{border-top:5px solid #077562}
+h1{font-size:clamp(28px,5vw,45px);margin:10px 0}h2{font-size:19px;margin:0 0 14px}
+section,details{padding:22px;background:white;border-radius:10px;margin:15px 0}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(185px,1fr))}
+input,select,textarea{display:block;padding:10px;width:100%;border:1px solid #a4bbc2;border-radius:6px;font:inherit}
+textarea,code{font:14px/1.45 monospace}textarea{height:290px;margin-top:10px}
+button{background:#086854;color:white;border:0;padding:12px 20px;border-radius:6px;font:inherit;cursor:pointer}
+small{display:block;color:#056652;font-weight:700;letter-spacing:.09em;margin:12px 0}summary{cursor:pointer}
+</style>
+<main><header><small>COMPACT-MLFF / LOCAL EDITOR</small><h1>Design a study</h1><p id="domain"></p></header>
+<form id="controls">
+<section><h2>Accuracy required on every system</h2><div class="grid" id="accuracy"></div></section>
+<section><h2>Label budget</h2><div class="grid" id="budget"></div><p id="estimate"></p></section>
+<section id="architecture"><h2>Model search</h2><div class="grid" id="search"><label>Rank passing candidates by
+<select id="objective"><option value="bytes">File size</option><option value="latency">Inference time</option></select></label></div></section>
+<details><summary>Inspect the complete configuration</summary><textarea id="preview" readonly aria-label="Configuration"></textarea></details>
+<button>Download study.json</button></form>
+<p>Save beside the original YAML so the relative paths still work. The file is JSON, which the YAML reader accepts. This editor never sends data or starts jobs. Keep it private if the settings include local paths.</p>
+<section><h2>Check before running</h2><code>compact-mlff study plan study.json</code><p id="next"></p></section>
+</main>
+<script>
+const cfg=/*POLICY*/;
+const get=id=>document.getElementById(id);
+get('domain').textContent=[cfg.scope,Object.keys(cfg.systems).join(', '),'Reference '+cfg.target].join(' · ');
+function input(section,key,text,integer=false){
+ const label=document.createElement('label'),control=document.createElement('input');
+ label.textContent=text;control.type='number';control.required=true;
+ control.min=integer?1:0.000000001;control.step=integer?1:'any';control.value=cfg[section][key];
+ if(key==='calibration')control.min=2;
+ if(key==='method_fraction')control.max=1;
+ control.oninput=()=>{cfg[section][key]=control.valueAsNumber;refresh()};
+ label.append(control);get(section).append(label);
+}
+for(const [k,v] of Object.entries({energy_meV_atom:'Energy RMSE (meV/atom)',force_meV_A:'Force RMSE (meV/Å)',worst_meV_A:'Worst error (meV/Å)',method_fraction:'Method fraction'}))input('accuracy',k,v);
+for(const [k,v] of Object.entries({calibration:'Anchors per system',rounds:'Maximum rounds',batch:'Labels per batch',max_calls:'Total call limit'}))input('budget',k,v,true);
+if(cfg.search){input('search','trials','Search trials',true);get('objective').value=cfg.search.objective;get('objective').onchange=()=>{cfg.search.objective=get('objective').value;refresh()}}
+else get('architecture').hidden=true;
+function refresh(){
+ const b=cfg.budget,n=Object.keys(cfg.systems).length*Object.keys(cfg.methods).length*b.calibration;
+ get('estimate').textContent='Calibration needs '+n+' calls plus one reference call per validation frame. Run the plan command to check the full budget.';
+ get('preview').value=JSON.stringify(cfg,null,2);
+ get('next').textContent='If the plan shows gpu false, run compact-mlff study run study.json output. For GPU studies use compact-mlff study submit study.json output --gpu 0 on the configured workstation.';
+}
+get('controls').onsubmit=e=>{e.preventDefault();const a=document.createElement('a');a.download='study.json';a.href=URL.createObjectURL(new Blob([get('preview').value],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+refresh();
+</script></html>

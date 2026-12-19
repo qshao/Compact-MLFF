@@ -1,0 +1,206 @@
+"""End-user study commands, including isolated workstation jobs."""
+
+import os
+import subprocess
+import sys
+import uuid
+from pathlib import Path
+
+from ase.io import read as read_atoms
+
+from .examples import initialize
+from .inputs import load_inputs
+from .storage import read
+
+
+def register(commands):
+    sub = commands.add_parser(
+        "study", help="Design, fit and inspect a compact force field"
+    ).add_subparsers(dest="action", required=True)
+    sub.add_parser("plugins", help="List installed scoring policies without loading them")
+    ui = sub.add_parser("editor", help="Create a local settings editor from a study YAML")
+    ui.add_argument("config", type=Path)
+    ui.add_argument("output", type=Path)
+    bench = sub.add_parser("benchmark", help="Compare four acquisition policies on stored labels")
+    bench.add_argument("config", type=Path)
+    bench.add_argument("output", type=Path)
+    bench.add_argument("--seeds", type=int, nargs="+", default=[17, 41, 73])
+    confirm = sub.add_parser(
+        "confirm", help="Check a frozen development winner on independent labels"
+    )
+    for item in ("config", "study", "external", "output"):
+        confirm.add_argument(item, type=Path)
+    confirm.add_argument("--gpu", type=int, choices=[0, 1])
+    init = sub.add_parser("init", help="Create an editable example")
+    init.add_argument("directory", type=Path)
+    init.add_argument(
+        "--example", choices=["demo", "molecule", "geometry", "adaptive", "mixture"], default="demo"
+    )
+    gen = sub.add_parser("generate", help="Create a geometry-only shortlist from pool seeds")
+    gen.add_argument("config", type=Path)
+    gen.add_argument("output", type=Path)
+    for name in ("plan", "run", "submit", "worker"):
+        cmd = sub.add_parser(name)
+        cmd.add_argument("config", type=Path)
+        if name != "plan":
+            cmd.add_argument("output", type=Path)
+            cmd.add_argument("--resume", action="store_true")
+        if name in ("submit", "worker"):
+            cmd.add_argument("--gpu", type=int, choices=[0, 1], required=True)
+    for name in ("verify", "status"):
+        sub.add_parser(name).add_argument("directory", type=Path)
+    pred = sub.add_parser("predict")
+    pred.add_argument("bundle", type=Path)
+    pred.add_argument("geometry", type=Path)
+    pred.add_argument("--gpu", type=int, choices=[0, 1])
+
+
+def submit(args):
+    from compact_mlff.project import project_root
+    from compact_mlff.resources import gpu_inventory
+
+    root = project_root()
+    cfg, _, plan = load_inputs(args.config)
+    if not plan["gpu"]:
+        raise ValueError("Use study run for a CPU study")
+    if args.gpu not in {r["index"] for r in gpu_inventory()}:
+        raise ValueError("GPU unavailable")
+    busy = subprocess.check_output(
+        ["nvidia-smi", "-i", str(args.gpu), "--query-compute-apps=pid", "--format=csv,noheader"],
+        text=True,
+    )
+    if busy.strip():
+        raise ValueError("GPU in use")
+    out = args.output.resolve()
+    if out.exists() != args.resume:
+        raise ValueError("Use a fresh directory, or --resume for an interrupted run")
+    name = "compact-study-" + uuid.uuid4().hex[:12]
+    log = out.parent / (name + ".log")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    cmd = [
+        "systemd-run",
+        "--user",
+        "--unit=" + name,
+        "--property=Type=exec",
+        "--property=RemainAfterExit=yes",
+        "--property=RuntimeMaxSec=infinity",
+        "--property=Restart=no",
+        "--property=StandardError=inherit",
+        "--property=StandardOutput=append:" + str(log),
+        "--working-directory=" + str(root),
+        "--setenv=PYTHONPATH=" + str(Path(__file__).resolve().parents[2]),
+        "--setenv=COMPACT_MLFF_ROOT=" + str(root),
+        "--setenv=CUDA_VISIBLE_DEVICES=" + str(args.gpu),
+        "--setenv=OMP_NUM_THREADS=2",
+        "--setenv=OPENBLAS_NUM_THREADS=1",
+        sys.executable,
+        "-u",
+        "-m",
+        "compact_mlff.cli",
+        "study",
+        "worker",
+        str(args.config.resolve()),
+        str(out),
+        "--gpu",
+        str(args.gpu),
+    ]
+    if args.resume:
+        cmd.append("--resume")
+    subprocess.run(cmd, check=True)
+    receipt = subprocess.check_output(
+        ["systemctl", "--user", "show", name, "-p", "SubState", "-p", "MainPID", "-p", "ExecStart"],
+        text=True,
+    )
+    log.with_suffix(".submission").write_text(receipt)
+    return dict(service=name, log=str(log), output=str(out), scope=cfg["scope"])
+
+
+def dispatch(args):
+    if args.action == "plugins":
+        from compact_mlff.plugins import discover
+
+        return discover()
+    if args.action == "init" and args.example == "mixture":
+        from .interface import mixture
+
+        return mixture(args.directory)
+    if args.action == "editor":
+        from .interface import editor
+
+        return editor(args.config, args.output)
+    if args.action == "init" and args.example == "adaptive":
+        from .interface import adaptive
+
+        return adaptive(args.directory)
+    if args.action == "benchmark":
+        from .evidence import benchmark
+
+        return benchmark(args.config, args.output, args.seeds)
+    if args.action == "confirm":
+        from .evidence import confirm
+
+        return confirm(args.config, args.study, args.external, args.output, args.gpu)
+    if args.action == "generate":
+        from .generation import generate
+
+        return generate(args.config, args.output)
+    if args.action == "init" and args.example == "geometry":
+        from .generation import example
+
+        return example(args.directory)
+    from .run import run
+
+    if args.action == "init":
+        return initialize(args.directory, args.example)
+    if args.action == "plan":
+        cfg, _, plan = load_inputs(args.config)
+        return dict(
+            plan,
+            plugins=cfg.get("plugins", {}),
+            methods=list(cfg["methods"]),
+            models=list(cfg["models"]),
+            budget=cfg["budget"],
+        )
+    if args.action == "submit":
+        return submit(args)
+    if args.action in ("run", "worker"):
+        if args.action == "worker" and not os.environ.get("INVOCATION_ID"):
+            raise ValueError("Use study submit for persistent GPU work")
+        return run(args.config, args.output.resolve(), getattr(args, "gpu", None), args.resume)
+    if args.action == "status":
+        p = args.directory
+        if not p.is_dir():
+            raise ValueError("No study directory")
+        return dict(
+            completed=(p / "CONTENTS.json").exists(),
+            labels=len(list(p.glob("labels/*/*/verified.json"))),
+            iterations=len(list(p.glob("iteration-*/choice.json"))),
+            selection=read(p / "report.json")["status"] if (p / "report.json").exists() else None,
+        )
+    if args.action == "verify":
+        if (args.directory / "benchmark.json").exists() or (
+            args.directory / "comparison.json"
+        ).exists():
+            from .evidence import verify
+
+            return verify(args.directory)
+        if (args.directory / "generation.json").is_file():
+            from .generation import verify_generation
+
+            return verify_generation(args.directory)
+        from .report import audit
+
+        return audit(args.directory)
+    from .deploy import open_model
+
+    atoms = read_atoms(args.geometry, index=":")
+    if len(atoms) != 1:
+        raise ValueError("Supply a single geometry")
+    a = atoms[0]
+    with open_model(args.bundle, args.gpu) as calc:
+        a.calc = calc
+        return dict(
+            scope=calc.passport["scope"],
+            energy_eV=a.get_potential_energy(),
+            forces_eV_A=a.get_forces().tolist(),
+        )

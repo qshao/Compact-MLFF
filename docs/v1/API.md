@@ -1,0 +1,41 @@
+# Python API
+
+Import workflow functions from `compact_mlff.api`. Pass `pathlib.Path` objects, keep distinct output directories and use one writer per study. The command line and Python API share the same study implementation.
+
+```python
+from pathlib import Path
+from ase.io import read
+from compact_mlff import api
+
+inputs = Path("example-inputs")
+output = Path("example-output")
+api.initialize(inputs, "demo")
+config = inputs / "study.yaml"
+policy, frames, plan = api.load_inputs(config)
+print(plan["initial_calls"], plan["initial_cost"])
+summary = api.run(config, output)
+record = api.audit(output)
+if record["winner"]:
+    atoms = read(inputs / "argon1-valid.extxyz", index=0)
+    with api.open_model(output / "model") as calculator:
+        atoms.calc = calculator
+        print(atoms.get_potential_energy(), atoms.get_forces())
+else:
+    print(summary["status"])
+```
+
+The example uses synthetic labels. Energy is in eV and forces are in eV/Å. The calculator is usable only within its context manager. Treat model files and installed plugin code as trusted inputs.
+
+| Function | Use |
+|---|---|
+| initialize(directory, example) | Create a demo or molecule starter. The molecular example needs an engine profile. Use the CLI for geometry, adaptive and mixture starters |
+| load_inputs(config) | Return the parsed policy, development frames and plan. Leave the original input files unchanged |
+| run(config, out, gpu=None, resume=False) | Run a study synchronously. For persistent GPU work use the submit command |
+| audit(out) | Check the study inventory, selection and export. Returns a summary including the winner or None |
+| open_model(bundle, gpu=None) | Open a trusted bundle for ASE evaluation |
+| generate(config, out), verify_generation(out) | Produce and verify a geometry-only shortlist |
+| benchmark(config, out, seeds) | Compare four policies on stored labels at fixed atom count. Provide at least two different nonnegative integer seeds |
+| confirm(config, study, external, out, gpu=None) | Evaluate a frozen development winner on separate, labeled confirmation groups |
+| discover(), Candidate, Scorer | Discover and implement [ranking plugins](PLUGINS.md) |
+
+An exception indicates an invalid request or execution failure. A completed study may return NO_MATCH. Preserve that record. Resume an interrupted study with its original files, software versions and policy. Begin a fresh study after a code upgrade.

@@ -1,0 +1,36 @@
+# Release engineering review · 1.0.0rc2
+
+The review covered the study lifecycle, data roles, extension points, restart records, portable installation, optional integrations, licensing and release contents. The findings below distinguish implemented safeguards from remaining work. This is a software review with regression tests. It does not certify the scientific accuracy of the estimators.
+
+| Area | Finding and change | Residual limitation |
+|---|---|---|
+| Entry points | Standalone GPU help originally resolved the workstation at import. The installed command now parses options first. Portable source discovery recognizes the package tree | GPU execution still needs a configured host. Keep the wrapper and historical CLI aligned |
+| Portability | Historical profiles referenced private paths. Staging copies selected sources, public docs, synthetic tests and a template into a fresh directory | Historical workflows and datasets are outside the portable examples |
+| Selection | Ranking was distributed across four internal decisions. Installed named scorers now share a typed interface and finite-score checks | Policies are trusted Python. Version 1 covers ranking only |
+| Reproducibility | Contract includes plugin module fingerprints. Saved reports expose policy identity. A fixed benchmark rejects policy overrides | Pin the full environment separately. Old interrupted runs require original code |
+| Data separation | Input roles and group checks precede fitting. Confirmation consumes a frozen winner. Development validation can guide sampling | Group names cannot establish physical independence. Review source trajectories |
+| Export | Failed gates withhold the model. Bundle verification rejects internal symbolic links and checks contents and model digest | Checksums detect changes against a trusted manifest. They do not authenticate the publisher |
+| Cost | Label counts and relative cost limits bound acquisition | These estimates do not cap elapsed time, memory or financial costs |
+| Testing | Portable tests cover generation, scoring, restart, integrity, deployment, comparison and failure cases. CI builds the wheel through the source distribution | Local validation targets Linux Python 3.11. Hosted CI and separate GPU installations require further testing |
+| Licensing | MIT metadata, CURATOR notice, wheel hashes and external dependency boundaries are documented | LES redistribution remains unresolved. No external software or trained artifacts are included |
+
+## Maintainer checklist before publication
+
+Review the exact portable archive, notices, authorship and public repository location. Confirm installation and tests on supported platforms. Review the draft announcement and manuscript against the underlying evidence. Keep scientific result claims tied to their original experiments. No workflow in this release publishes packages.
+
+## Second review and modularization
+
+The public Python entry point is [compact_mlff.api](API.md). Policy validation, examples, chemistry, shortlisting, model trials, native adapters, export, comparison metrics and replay now have separate modules. Existing study imports used by the examples and archived scripts remain available.
+
+| Finding | Change and test |
+|---|---|
+| A replay could exceed the relative cost ceiling while remaining under the call limit | Each arm reserves initial training and validation costs before calculating additions. Tests exercise one funded addition and no remaining budget |
+| A system named config overwrote a geometry job's configuration hash | Pool and probe digests use separate keys. Regression checks both input hashes |
+| A matching checkpoint could have a passport from another study | Audit checks contract, scope, domain, methods, plugins, thresholds, winner and status. The test replaces a passport and rebuilds both inventories |
+| Candidate metadata could name a file outside its trial | Payload paths must stay in the trial directory. Tests cover parent traversal, absolute references and external directory links |
+| An interrupted job could create a new empty directory on an invalid resume | Missing contracts fail before directory creation. Concurrent fresh runs use exclusive creation |
+| A reserved ancestor could be hidden by nested data folders | Exact reserved directory names are checked above the immediate parent too. Data roles and provenance remain mandatory |
+| Equal-sized structures with different elements could be classified as duplicates | Generation and MD compare element inventories before distance fingerprints |
+| Optional native training expected a missing LES recipe | The portable tree carries the charge-only settings. No external LES code or weights are supplied |
+
+The review used source inspection, static checks and local tests. It did not execute every hardware path. Some legacy research modules still have unused imports, implicit zip length handling and loop-scoped simulation callbacks flagged by static analysis. These are outside the supported portable study path. Use only trusted local configurations, plugin distributions and checkpoints. A party able to change all records can replace the complete evidence chain.

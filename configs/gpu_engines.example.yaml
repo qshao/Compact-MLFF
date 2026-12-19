@@ -1,0 +1,25 @@
+# Template only. Configure external installations. Paths are relative to COMPACT_MLFF_ROOT.
+qe:
+  image: nvcr.io/nvidia/nvhpc@sha256:d3c6b4b5ec0deecf37a509894e0b811f2818c3959e2ba97e6bb37d7ac5b5c2a0
+  executable: external/qe/bin/pw.x
+  ecutwfc: 60
+  ecutrho: 480
+  kpts: [1, 1, 1]
+  pseudopotentials:
+    H: external/pseudo/H.pbe-kjpaw_psl.1.0.0.UPF
+    O: external/pseudo/O.pbe-n-kjpaw_psl.1.0.0.UPF
+pyscf:
+  executable: external/gpu4pyscf/bin/python
+  cuda: external/cuda
+  basis: def2-svp
+  xc: PBE
+  charge: 0
+  spin: 0
+xtb:
+  executable: external/xtb/_build_gpu/xtb
+  parameters: external/xtb
+  charge: 0
+  spin: 0
+lammps:
+  executable: external/lammps/lmp
+  cutoff: 5.0

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "compact-mlff"
+version = "1.0.0rc2"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY.md"]
+classifiers = ["Development Status :: 4 - Beta", "Topic :: Scientific/Engineering :: Chemistry"]
+description = "Iterative compact force-field design and development studies"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26,<3", "ase>=3.23,<4", "PyYAML>=6,<7", "scipy>=1.11,<2"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+
+[project.scripts]
+compact-mlff = "compact_mlff.cli:main"
+compact-mlff-reference = "compact_mlff.reference_cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.package-data]
+"compact_mlff.study" = ["configure.html"]

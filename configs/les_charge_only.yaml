@@ -1,0 +1,15 @@
+use_atomwise: false
+use_fixed_atomic_charges: false
+use_atomic_alpha: false
+use_dipole: false
+use_quad: false
+use_induced_charge: false
+use_induced_dipole: false
+compute_bec: false
+output_scale: 0.1
+sigma: 1.0
+dl: 2.0
+remove_self_interaction: true
+use_epsilon_r_scaling: false
+remove_mean: true
+epsilon_factor: 1.0
