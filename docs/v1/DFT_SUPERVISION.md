@@ -2,7 +2,7 @@
 
 A finite force and energy dataset may underconstrain strain response, intermolecular energy differences and long-range electrostatics. Additional labels can help when the architecture connects those observables to the predicted energy. A separate output that leaves the force field unchanged can still look accurate. Check the target application independently.
 
-See [grouped scientific campaigns](SCIENCE.md) for the optional stress, relative-energy and fixed-charge dipole fits available in 1.0.0rc6. The research questions below still require matched benchmarks.
+See [grouped scientific campaigns](SCIENCE.md) for the optional stress, relative-energy and fixed-charge dipole fits and the [rc15 transfer screen](REPAIR.md) for an optional responsive charge correction. The research questions below still require matched benchmarks.
 
 ## Collect now
 
@@ -13,7 +13,7 @@ See [grouped scientific campaigns](SCIENCE.md) for the optional stress, relative
 | Molecular systems with anisotropic interactions | Quadrupole tensor | Use the same PySCF density. Record the origin, units and whether the tensor is traceless. Keep the convention fixed | Relative energy of rotated dimers, especially near zero net dipole |
 | Same composition, charge, spin and method | Relative energies | Construct differences from already labeled geometries. These reweight existing information and do not add independent observations | Barrier heights, conformer order and interaction curves |
 
-The first two auxiliary properties can be archived by the [portable importer](PORTABLE.md). Version 1.0.0rc5 does not add a loss to the shipped trainers. The PySCF JSON route takes atomic units, including positions, gradients and dipoles. Do not pass a default Debye vector as atomic units. The existing live GPUReference contract returns energy and forces. For stress, use the archived QE reader after checking convergence. Use archived results when available. If a property was never saved, a fresh calculation or access to the converged electronic state may be necessary.
+The first two auxiliary properties can be archived by the [portable importer](PORTABLE.md). The default study fits energies and forces. The [neural search](AUTO.md) can include periodic stress and use molecular dipoles for its fixed charge model. The rc15 transfer screen fits energies and forces. The PySCF JSON route takes atomic units, including positions, gradients and dipoles. Do not pass a default Debye vector as atomic units. The existing live GPUReference contract returns energy and forces. For stress, use the archived QE reader after checking convergence. Use archived results when available. If a property was never saved, a fresh calculation or access to the converged electronic state may be necessary.
 
 ## Test one change at a time
 

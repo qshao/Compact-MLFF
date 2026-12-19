@@ -78,3 +78,25 @@ Run plan, run and verify as above with fresh output. For a fixed atom count and 
 Start in the portable repository. Copy `configs/gpu_engines.example.yaml` to `configs/gpu_engines.yaml` and set `COMPACT_MLFF_ROOT` to the absolute repository directory. Replace every placeholder with your separately installed Linux runtime and validated recipes. The molecular template uses GPU4PySCF and GPU xTB. Periodic QE requires its executable, pinned runtime and compatible pseudopotentials. LAMMPS is available via the standalone reference command. Check `compact-mlff-reference --help`.
 
 Use `compact-mlff study init molecule --example molecule`, then plan the configuration. For an equipped system with NVIDIA tools and persistent systemd user services use `compact-mlff study submit molecule/study.yaml molecular-run --gpu 0`. Keep the returned service receipt and log. Use one intensive workload per physical GPU. Check `compact-mlff study status molecular-run` and verify after completion. A service surviving logout requires host support. No external engine or native training environment is installed by the base wheel.
+
+## 6. Screen a stored dataset for transfer
+
+From the source root with the base package installed, use a fresh directory for the synthetic solid. If you already imported the README solid example, skip the first two commands. The local arm uses the CPU and stored labels.
+
+```bash
+python examples/portable.py runs/solid solid
+compact-mlff portable import runs/solid/recipe.json runs/solid/data
+cat > transfer.yaml <<'YAML'
+studies:
+  solid:
+    study: runs/solid/data/study.yaml
+    phase: crystal
+polar: false
+YAML
+compact-mlff study transfer transfer.yaml screen
+compact-mlff study verify screen
+```
+
+Expect `winner` to be `local` and `application_validated` to be false. The phase and formula tables are empty because the example supplies one of each. To exercise exclusion, add a second study with disjoint groups and a genuinely different phase or empirical formula. Use compatible reference conventions. See the [transfer requirements](REPAIR.md).
+
+For an end-to-end project, follow the [project walkthrough](PROJECTS.md). To diagnose an existing MD run, use the [campaign guide](CAMPAIGN.md).

@@ -1,5 +1,7 @@
 # Compact-MLFF for iterative design and evaluation of compact machine-learned force fields
 
+For the current release see [rc15 results and limitations](RC15.md). The measurements below describe earlier experiments.
+
 *Software manuscript draft for maintainer review. Authorship, archival identifiers and availability statement remain open.*
 
 ## Abstract

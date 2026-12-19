@@ -2,6 +2,8 @@
 
 The project runner connects stored development studies, coverage assessment, optional neural selection, LAMMPS sampling and offline review. It runs on one Linux workstation. Keep confirmation and frozen final data outside the project. The software never grants application acceptance.
 
+For the rc15 options see [monitoring, repair and transfer](REPAIR.md). The minimal project below stops after fitting a baseline. Only projects that reach a configured campaign produce an md directory for replay.
+
 ## Try a small example
 
 Install from the source tree. The example uses synthetic Morse labels for a periodic NaCl cell. Start from a fresh directory for each import.
@@ -28,6 +30,7 @@ The following example assumes a stored periodic water study with one composition
 ```yaml
 study: water/study.yaml
 output: runs/water
+history: runs/trials.sqlite
 coverage:
   clusters: 8
   steps: 3
@@ -37,7 +40,8 @@ search:
   epochs: [2, 5, 12]
   seeds: [17, 41]
   candidates: 6
-  objective: balanced
+  efficiency: true
+  objective: utility
   physical_penalty: 0.1
   retries: 1
   race:
@@ -58,6 +62,7 @@ campaign:
   ensemble: NVE
   cumulative_drift_meV_atom: 2
   fixed_water: true
+  guard: {}
 burn_in: 10
 precision:
   temperature_K: 5
@@ -66,6 +71,8 @@ precision:
 ```
 
 Run `compact-mlff run project.yaml`. CPU runs stay in the foreground. For GPU 1 set top-level `gpu: 1` and install a matching CUDA build. The CLI submits a logged systemd user service. Optional campaign fields `resident: true` and `graph: auto` enable resident integration and graph tuning. Keep one intensive job per GPU. Use `compact-mlff run project.yaml --resume` after interruption with unchanged source, settings, binaries and inputs. A completed project is verified on resume. Incomplete segments replay from the previous committed restart. Never resubmit an unverified live reference call without reconciling its cost.
+
+The example opts into pruning and physical monitoring. Its thresholds are illustrative. With no reference configured, an unsupported geometry ends sampling and preserves proposals. If MD blocks were written, run `compact-mlff study diagnose runs/water/md runs/water-replay` from the recipe directory. Keep replay output outside the verified project. A separate [transfer screen](REPAIR.md) consumes stored studies directly.
 
 The race and campaign blocks are optional. A campaign requires a neural search and an eligible winner. Use the existing [campaign controls](CAMPAIGN.md) for reference budgets and revision. Stored mode alone issues no DFT calls. The runner does not install software, download models or choose a DFT method on your behalf.
 

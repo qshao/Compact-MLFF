@@ -78,3 +78,5 @@ The rc14 CUDA source compiled on the workstation. No GPU performance claim follo
 ## rc15 audit
 
 The [repair guide](REPAIR.md) describes the development gates. Regression cases cover boundary wrapping, hydrogen sharing, electronic state cache changes, analytic force derivatives, pruning across the three neural families, skin selection and altered replay evidence. The synthetic solid exercised acceptance and rollback. The water incident remains a retrospective stress test. GPU kernel compilation alone gives no evidence of speedup or parity.
+
+The [rc15 verification record](RC15.md) includes the installed-package test counts and the subsequent GPU 1 numerical checks. The rc14 GPU parity checks also completed after the initial build review.

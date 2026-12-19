@@ -47,3 +47,11 @@ The registry checks the chemistry, size and local environment of every query aga
 ## Does uncertainty-guided acquisition save DFT calls?
 
 The [four development pilots](RESULTS.md) found no consistent advantage over random selection at matched budgets. The replay uses stored observations. Generated proposals do not initiate new reference jobs.
+
+## Why did a guarded campaign stop even though the model passed tuning?
+
+Tuning measures error on stored groups. A trajectory can still reach an unsupported geometry. Check campaign.json for the stop reason, inspect the final round and [replay the campaign](CAMPAIGN.md). STOP_UNSUPPORTED can leave proposals without labels. ROLLBACK retains the incumbent after a failed candidate check and keeps the label debit.
+
+## Why are transfer tables empty or marked UNSUPPORTED?
+
+A single phase or empirical formula leaves no second class for comparison. UNSUPPORTED indicates insufficient training coverage after exclusion. Check source groups, elements and electronic states in the [transfer recipe](REPAIR.md). A low development ratio alone cannot qualify unseen chemistry.

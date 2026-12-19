@@ -60,6 +60,17 @@ Start from the first training frame or name a training ID. The campaign checks t
 
 On a configured Linux workstation use `compact-mlff study campaign policy.yaml runs/water-md --gpu 1` for a logged systemd user service with one GPU lease. For an interrupted job repeat the original command with `--resume`. Resume uses completed segments, binary restart files, saved reference receipts and epoch checkpoints. Keep the executable, model, libraries, source code and policy unchanged. An interrupted QE request without a verified receipt needs manual cost reconciliation. The service handles a single physical GPU. CPU commands run in the foreground.
 
+### Diagnose a stopped campaign
+
+For a project with completed LAMMPS blocks, give the command the md subdirectory. For a standalone campaign use its output directory directly. Keep the new replay directory outside the evidence being checked.
+
+```bash
+compact-mlff study diagnose project-result/md replay
+compact-mlff study verify replay
+```
+
+Add `guard: {}` to a new campaign to monitor physical signals in double precision. Guarded repair compares output-layer and full-network updates against prior labels before replay. Without a funded reference, inspect the saved proposals before deciding which structures to label. For nonresident sampling, `skin: auto` compares three neighbor skins on the initial structure. See [guard settings and rollback](REPAIR.md).
+
 ### What triggers a revision
 
 * The controller checks the start and end of each NVE segment. It monitors the largest per-atom distance to training environments and the largest force disagreement from a separate group-jackknife radial estimator. These are uncalibrated indicators. A threshold crossing inside a segment can be missed. Shorten the segment for finer monitoring. Choose thresholds using development groups.
@@ -91,7 +102,7 @@ run 100
 
 Run with `mpiexec -n 2 "$CMLFF_LMP" -in run.in` for two CPU ranks. For a CUDA build replace cpu with cuda and mask exactly one distinct GPU per local rank before launch. The plugin checks visible device UUIDs. Use a scheduler that allocates those devices. Always specify the pair style and coefficients again after read_restart. Direct LAMMPS input bypasses campaign monitoring.
 
-The plugin requires full periodicity, metal units, atomic style, Newton pair communication, all atoms included and no exclusions. It returns global potential energy and virial. It rejects per-atom tallies and hybrid styles. Message-passing models require a single rank and use a global periodic graph. See [rc14 projects](PROJECTS.md) for resident and search options. For radial and angular models each rank computes contributions from its own central atoms and LAMMPS returns ghost forces to their owners. The CUDA path keeps the list on the device between rebuilds, reuses coordinate storage and fuses buffer initialization. LAMMPS still integrates on the host and builds the binned neighbor lists. Each step transfers coordinates and returns results. The separate compact_nve command provides device-resident NVE blocks on one GPU. Multi-GPU scaling remains unverified.
+The plugin requires full periodicity, metal units, atomic style, Newton pair communication, all atoms included and no exclusions. It returns global potential energy and virial. It rejects per-atom tallies and hybrid styles. Message-passing models require a single rank and use a global periodic graph. See [project configuration](PROJECTS.md) for resident and search options. For radial and angular models each rank computes contributions from its own central atoms and LAMMPS returns ghost forces to their owners. The CUDA path keeps the list on the device between rebuilds, reuses coordinate storage and fuses buffer initialization. LAMMPS still integrates on the host and builds the binned neighbor lists. Each step transfers coordinates and returns results. The separate compact_nve command provides device-resident NVE blocks on one GPU. Multi-GPU scaling remains unverified.
 
 ### Measured CPU and GPU scaling
 

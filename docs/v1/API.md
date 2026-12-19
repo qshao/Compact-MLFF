@@ -70,3 +70,20 @@ See [automatic neural training](AUTO.md) for options. Use `api.automate(config, 
 ## Native inference
 
 The [runtime guide](RUNTIME.md) describes compact_mlff.runtime.Native, build, export_bundle and the C header. Native inference works without importing PyTorch. Replaying the numerical qualification procedure requires the original model environment.
+
+## Inspect a transfer fit with ASE
+
+After the [CPU transfer example](TUTORIAL.md#6-screen-a-stored-dataset-for-transfer), inspect a represented geometry using the implementation module below. This lower-level calculator is specific to screen/model.json. It has no registry support check or native export.
+
+```python
+import json
+from pathlib import Path
+from ase.io import read
+from compact_mlff.science.transfer import Transfer
+
+atoms = read("runs/solid/data/pool.extxyz", index=0)
+atoms.calc = Transfer(json.loads(Path("screen/model.json").read_text()))
+print(atoms.get_potential_energy(), atoms.get_forces().shape)
+```
+
+The energy is in eV and the force array has shape (atoms, 3) in eV/Å. A responsive model also requires PyTorch. Keep the stored charge and spin metadata when loading a frame.

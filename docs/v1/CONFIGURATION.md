@@ -2,6 +2,19 @@
 
 Start with `compact-mlff study init demo` or `compact-mlff study init adaptive --example adaptive`. The YAML is the complete input. The offline editor produces equivalent JSON. Validate edits with `compact-mlff study plan demo/study.yaml` before starting a study. For a geometry-only job use the separate schema at the end.
 
+## Which file should I edit?
+
+| Command | Configuration | Where the rc15 controls go |
+|---|---|---|
+| `study run` or `study plan` | Study YAML described below | Data, methods, accuracy, budgets and study models |
+| `run project.yaml` | [Project recipe](PROJECTS.md) referencing a study | Top-level history path, search.efficiency, search.objective, campaign.guard and campaign.skin |
+| `study auto` | [Neural policy](AUTO.md) passed with --policy | Top-level efficiency, candidates and objective. Pass --database separately |
+| `study campaign` | [Campaign recipe](CAMPAIGN.md) | Top-level guard and skin, with a frozen auto directory or inline search |
+| `study diagnose` | Existing campaign directory | Uses the recorded guard or defaults. Supply the matching --library for force response |
+| `study transfer` | [Transfer YAML](TUTORIAL.md#6-screen-a-stored-dataset-for-transfer) | Named studies with study and phase fields, plus optional polar |
+
+The offline study editor covers the study schema. Use separate files for the other commands. Paths in project and transfer recipes resolve relative to the recipe file.
+
 ## Required fields
 
 | Field | Meaning and constraints |

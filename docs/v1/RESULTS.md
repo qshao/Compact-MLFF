@@ -1,5 +1,7 @@
 # Compact-MLFF 1.0.0rc5 · Evidence and limitations
 
+For the current release see [rc15 results and limitations](RC15.md). The measurements below describe earlier experiments.
+
 **Decision** — Keep the controller in offline development. The intervention policy showed no advantage over random selection on these pilots. Do not start new DFT jobs on the strength of this evidence.
 
 [Repeat the classical replays](UNCERTAINTY.md) · [Try the portable workflow](PORTABLE.md) · [Proposed DFT-label experiments](DFT_SUPERVISION.md)

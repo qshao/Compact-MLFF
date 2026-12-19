@@ -1,5 +1,7 @@
 # Native runtime evidence on periodic 64-water bulk liquid
 
+For the current release see [rc15 results and limitations](RC15.md). The measurements below describe earlier experiments.
+
 The rc8 replay passed the numerical development checks. It used the already frozen [rc7 distilled model](AUTO_WATER64.md) and stored Quantum ESPRESSO PBE development data. The original split contained seven training, three tuning and four validation geometries. No independent final data, additional DFT or model refit entered this runtime comparison.
 
 ## Same-model timing

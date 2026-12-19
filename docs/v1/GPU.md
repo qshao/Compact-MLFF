@@ -1,6 +1,6 @@
 # Optional GPU installations
 
-Complete the [CPU check](../../README.md#first-study) first. Each adapter has separate prerequisites. The commands below describe Linux NVIDIA setups based on earlier workstation builds. The public CI exercises CPU studies. These GPU builds were not repeated for this documentation release.
+Complete the [CPU check](../../README.md#first-study) first. Each adapter has separate prerequisites. The commands below describe Linux NVIDIA setups based on earlier workstation builds. The public CI exercises CPU studies. The [rc15 GPU checks](RC15.md) covered native inference and the responsive polar calculator on GPU 1. The external reference engines were not requalified in that test.
 
 ## Host and profiles
 

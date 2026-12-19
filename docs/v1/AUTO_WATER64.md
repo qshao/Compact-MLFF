@@ -1,5 +1,7 @@
 # Automatic training pilot on 64 periodic water molecules
 
+For the current release see [rc15 results and limitations](RC15.md). The measurements below describe earlier experiments.
+
 A single NVIDIA RTX A6000 ran the [water policy](../../configs/auto_water64.json) on 14 stored development frames with a Quantum ESPRESSO PBE target. Seven frames from three groups trained the models. Three frames from one group guided tuning. Four frames from two separate groups evaluated the locked model. No new DFT calls were made. The pilot preceded final CLI, parameter screening and qualification changes. The archived decisions were checked again with the release code.
 
 Six candidates entered successive halving over 3, 8 and 18 epochs. Two teacher architectures and three student variants reached the final comparison with seeds 17, 41 and 73. All four shortlisted proposals passed the teacher filters. Their pseudo-labels provide no independent accuracy evidence.

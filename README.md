@@ -7,25 +7,20 @@
 
 [First study](#first-study) · [Examples](#choose-an-example) · [Configuration](docs/v1/CONFIGURATION.md) · [Python API](docs/v1/API.md) · [GPU setup](docs/v1/GPU.md) · [FAQ](docs/v1/FAQ.md)
 
-**Primary MD engine** · [LAMMPS pair style and monitored campaigns](docs/v1/CAMPAIGN.md) · [Single-rank callback](docs/v1/RUNTIME.md#lammps)
+## Compact-MLFF 1.0.0rc15
 
-**New in 1.0.0rc15** · [Diagnose instability, test repairs and compare transfer](docs/v1/REPAIR.md)
+Start with the [CPU study](#first-study) to check your installation. For a connected workflow, the [project runner](docs/v1/PROJECTS.md) connects coverage analysis, optional neural training and monitored LAMMPS sampling in one YAML file.
 
-**From 1.0.0rc14** · [One-command projects, coverage and monitored model selection](docs/v1/PROJECTS.md)
-
-**From 1.0.0rc13** · [Dataset revision, polar models, CUDA ensembles and sampling](docs/v1/ADVANCED.md)
-
-**From 1.0.0rc12** · [Single-GPU NVE, neural force bounds and live QE revision](docs/v1/SINGLE_GPU.md)
-
-**From 1.0.0rc10** · [Faster native CUDA inference and optional cuPotential checks](docs/v1/ACCELERATORS.md)
-
-**From 1.0.0rc8** · [C++ and CUDA runtime](docs/v1/RUNTIME.md) · [64-water performance](docs/v1/RUNTIME_WATER64.md)
-
-**From 1.0.0rc7** · [Automatic neural training](docs/v1/AUTO.md) · [64-water GPU pilot](docs/v1/AUTO_WATER64.md)
-
-**From 1.0.0rc6** · [Grouped scientific campaigns](docs/v1/SCIENCE.md)
-
-**From 1.0.0rc5** · [Import a dataset](docs/v1/PORTABLE.md) · [Compare acquisition policies](docs/v1/UNCERTAINTY.md) · [Results and limitations](docs/v1/RESULTS.md) · [Additional DFT labels](docs/v1/DFT_SUPERVISION.md)
+| I want to… | Start here |
+|---|---|
+| Prepare development data | [Import trajectories](docs/v1/PORTABLE.md) · [Choose DFT labels](docs/v1/DFT_SUPERVISION.md) |
+| Decide what to label next | [Uncertainty and acquisition](docs/v1/UNCERTAINTY.md) · [Grouped comparisons](docs/v1/SCIENCE.md) |
+| Find a compact model | [Neural search](docs/v1/AUTO.md) · [Pruning and latency tradeoffs](docs/v1/REPAIR.md) |
+| Run molecular dynamics | [LAMMPS campaigns](docs/v1/CAMPAIGN.md) · [Single GPU](docs/v1/SINGLE_GPU.md) · [Ensembles and polar models](docs/v1/ADVANCED.md) |
+| Investigate instability | [Replay a failure, test a repair and check rollback](docs/v1/REPAIR.md) |
+| Assess transfer across chemistry | [CPU transfer example](docs/v1/TUTORIAL.md#6-screen-a-stored-dataset-for-transfer) |
+| Deploy and benchmark | [C++ and CUDA runtime](docs/v1/RUNTIME.md) · [Accelerators](docs/v1/ACCELERATORS.md) |
+| Interpret the evidence | [rc15 results and limits](docs/v1/RC15.md) · [Earlier results](docs/v1/RESULTS.md) |
 
 ## Four research questions
 
@@ -47,7 +42,7 @@ flowchart LR
 
 ## First study
 
-The CPU workflow runs on Linux. CI covers Python 3.11, 3.12 and 3.13. It needs no GPU, downloaded model or electronic structure package. Use a fresh directory and an internet connection for installation.
+Use the extracted rc15 source directory for this version and skip the first two commands below. Cloning instead follows the repository’s default branch. Check the installed version before reproducing a result. The CPU workflow runs on Linux. CI covers Python 3.11, 3.12 and 3.13. It needs no GPU, downloaded model or electronic structure package. Use a fresh directory and an internet connection for installation.
 
 ```bash
 git clone https://github.com/qshao/Compact-MLFF.git
@@ -132,7 +127,7 @@ The adaptive example creates an offline settings editor. Download the edited JSO
 
 ## Scientific scope
 
-Version **1.0.0rc15** is a research preview. No qualified potential is distributed. In an earlier water study a development winner missed the independent dimer force threshold. The small periodic replay showed no advantage for adaptive acquisition. See the [results and limitations](docs/v1/MANUSCRIPT.md) before interpreting a match.
+Version **1.0.0rc15** is a research preview. In a 64-water development replay, the guard stopped at step 50. A separate transfer model exceeded the validation limit by a factor of 1.73. See the [rc15 evidence](docs/v1/RC15.md). No qualified potential is distributed. In an earlier water study a development winner missed the independent dimer force threshold. The small periodic replay showed no advantage for adaptive acquisition. See the [results and limitations](docs/v1/MANUSCRIPT.md) before interpreting a match.
 
 - [Architecture](docs/v1/ARCHITECTURE.md), [plugin guide](docs/v1/PLUGINS.md) and [contributing](CONTRIBUTING.md)
 - [Engineering review](docs/v1/REVIEW.md), [third-party notices](THIRD_PARTY.md) and [citation metadata](CITATION.cff)

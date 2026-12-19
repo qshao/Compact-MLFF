@@ -11,7 +11,7 @@ compact-mlff study diagnose project-result/md replay
 compact-mlff study verify replay
 ```
 
-For a local force response, append `--library build/libcompactmlff.so` to the first command. Its hash must match the campaign. The diagnostic reads saved block endpoints. It cannot recover events between them. Review diagnosis.json and any precursor, terminal and proposal XYZ files before using them. Indices start at zero. Only proposals are intended as new unlabeled candidates.
+For a local force response, append `--library build/libcompactmlff.so` to the first command. Its hash must match the campaign. The diagnostic reads saved block endpoints. It cannot recover events between them. Review diagnosis.json and any precursor, terminal and proposal XYZ files before using them. Indices start at zero. Inspect proposed geometries for overlaps and duplicates before labeling. A proposal file does not contain reference labels.
 
 Enable the same monitor during sampling by adding the following under the existing project campaign block, or at the top level of a standalone campaign.
 
@@ -39,7 +39,7 @@ To permit acquisition configure the matching reference, max_labels and max_cost 
 
 ## P121–P126 · Test composition, phase and state transfer
 
-Create transfer.yaml using compatible [stored studies](PORTABLE.md). For a single-study smoke test remove the second entry and use the synthetic study from the project guide.
+Create transfer.yaml using compatible [stored studies](PORTABLE.md). For a single-study smoke test follow the [CPU transfer example](TUTORIAL.md#6-screen-a-stored-dataset-for-transfer). Set polar to false for a base installation.
 
 ```yaml
 studies:

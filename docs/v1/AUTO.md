@@ -20,7 +20,7 @@ This synthetic example checks the workflow. For real training use [the import gu
 For a prepared periodic water study on a [configured Linux GPU host](GPU.md) with a persistent systemd user manager, run
 
 ```bash
-compact-mlff study auto water/study.yaml runs/water --policy configs/auto_water64.json --gpu 0
+compact-mlff study auto water/study.yaml runs/water --policy configs/auto_water64.json --gpu 1
 compact-mlff study status runs/water
 ```
 
@@ -45,6 +45,21 @@ The default policy uses seeds 17 and 41, six candidates, cumulative epochs 2, 5 
 To add a candidate use a grid entry such as `{"grid":{"small_angle":{"width":12,"depth":1,"lr":0.003}}}`. Unspecified fields inherit angular-16. Increase candidates to include the desired entries and inspect protocol.json for the actual shortlist. Use max_parameters for initial screening, max_bytes for the serialized model, max_gpu_bytes for device tensors and max_ms for P95. Optional native_teachers names configured GPU study models from NEP, qNEP, MACE or MACE-LES. These require the separate backend environments and participate as teachers after tuning checks. The automatic architecture grid covers the built-in residual networks.
 
 Inspect finalists.json, distillation.json, validation.json, scaling.json and auto.json. Compare timing blocks before drawing speed conclusions. Retiming leaves selection unchanged. See [the water pilot](AUTO_WATER64.md).
+
+## Optional efficiency search
+
+Save the following as efficiency.json for a standalone search. In a project, place the same fields under search and put history beside search.
+
+```json
+{"efficiency": true, "candidates": 6, "objective": "utility", "compression_tolerance": 0.005}
+```
+
+```bash
+compact-mlff study auto runs/solid/data/study.yaml runs/efficient --policy efficiency.json --database runs/efficient.sqlite
+compact-mlff study verify runs/efficient
+```
+
+Efficiency mode requires at least four candidates. It adds a shorter residual cutoff, per-stage PyTorch timings and a pruned finalist. The utility objective requires efficiency mode. It combines the worst seeded error ratio, p95 latency and serialized model size. Compare the eligible alternatives and their rejection reasons in finalists.json. The [efficiency guide](REPAIR.md) explains the exact score and the limits of timing comparisons.
 
 ## Independent checks and deployment
 

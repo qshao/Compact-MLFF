@@ -72,3 +72,9 @@ The uncertainty package separates the input contract (protocol), grouped calibra
 The [portable workflow](PORTABLE.md) converts a recipe into a hashed manifest, development files and a checked study configuration. Preflight reports offline readiness separately from external engine prerequisites. The registry binds the winning study to its input hashes and keeps the original model bundle unchanged. Its deployment record adds a local support profile and application metrics. A successful comparison moves the active pointer under a file lock. Rollback selects the previous snapshot. The registry prediction path checks local support before opening the model.
 
 The [adapter examples](../../examples/adapters/portable_fixtures.py) implement trusted readers, calculator factories, CPU trainers and validation checks. These callbacks are separate from [ranking plugins](PLUGINS.md). Discovery reads package metadata. Calling an adapter executes installed code.
+
+## Monitored development and transfer
+
+The project runner in portfolio.workflow connects study inputs, coverage, optional auto.workflow selection and runtime.campaign sampling. The campaign records the active model digest and the last accepted restart. runtime.guard evaluates physical signals at block boundaries. runtime.revision screens candidates and compares guarded repairs before a trial can replace the active model. Replay reads the campaign evidence without a reference engine.
+
+The science.transfer workflow consumes stored development studies independently. It locks the selected ASE model before validation and evaluates exclusions using a fixed local baseline. The native plugin consumes exported neural models. See [rc15 scope and evidence](RC15.md).
