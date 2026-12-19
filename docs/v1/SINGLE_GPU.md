@@ -2,6 +2,34 @@
 
 These are optional extensions to the [LAMMPS campaign](CAMPAIGN.md). Use a clean rebuild of both libcompactmlff and compactplugin from the same source revision. Version 1.0.0rc12 adds the compact_nve command and the cmlff_nve C entry point. Earlier plugins do not provide them.
 
+## CompactOps-MD kernel selection
+
+Rebuild the native library and LAMMPS plugin together with CUDA enabled. Add the following settings to an existing [campaign](CAMPAIGN.md) to test the available CUDA kernels on the starting structure.
+
+```yaml
+resident: true
+resident_kernel: auto
+skin: auto
+graph: auto
+precision: double
+```
+
+| resident_kernel | CUDA execution |
+|---|---|
+| classic | Original width-specialized kernels. The default for resident runs |
+| warp | One warp per site evaluates the hidden layers, activation derivatives and descriptor adjoints |
+| tiled | Shared-memory neighbor rows feed a fused descriptor and neural network kernel |
+| paired | Warp network with one force calculation per unordered pair. Both directed descriptor gradients contribute |
+| auto | Compare the four modes on this GPU and retain classic unless a faster candidate passes the checks |
+
+Auto uses the same initial velocities, 20 warmup steps and three 50-step NVE blocks per kernel. It compares median rates, minimum-image endpoint positions, velocities in ASE units and per-atom drift. A candidate must beat classic by more than 3% and stay below 1e-7 Å, 1e-6 ASE velocity units and 1e-6 meV/atom drift difference. Inspect `resident.json` and the four `kernel-*` directories. Device identity, model and binary hashes are bound to the run. The selection applies to that campaign, including restarts. For another model, box size or GPU, run a new comparison.
+
+Tuning is sequential. The kernel probe uses graph capture when graph is auto and a 0.5 Å skin when skin is auto. Resident skin tuning compares 0.5 and 0.3 Å. Fixed values of 0.3, 0.5 and 0.8 Å are supported when every reciprocal cell height exceeds twice the sum of cutoff and skin. A displacement of half the skin triggers a rebuild. The next probes compare graph replay and optionally mixed neural precision. Choose `precision: auto` only for eligible unguarded campaigns without reference labeling or calibration. Short probes can cost more than a short production run. Pin already qualified settings for repeated work.
+
+With the rebuilt plugin, the optional last two arguments of `compact_md` select the kernel (0 classic, 1 warp, 2 tiled, 3 paired) and skin in Å. For example, `compact_md 50 0 0 1.0 37123 1 1 0.5` uses warp and graph replay for 50 NVE steps. The original six arguments remain valid. The corresponding extended C function is `cmlff_md_ex`. No PyTorch installation is required inside LAMMPS.
+
+The accelerated modes capture four complete steps per replay for NVE and NVT when possible, then execute any remaining steps directly. NPT captures one step and retains the ten-step volume schedule. Resident kernels skip intermediate virial writes. LAMMPS recomputes full energy, forces and virial at block boundaries. Use ordinary LAMMPS integration when per-step observables or fixes are necessary.
+
 ## Keep an NVE block on the GPU
 
 Add `resident: true` to the campaign YAML, build with CUDA enabled, and use a single visible GPU on the Linux workstation. With a compatible study and an available physical GPU 1, run

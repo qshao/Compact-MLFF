@@ -133,7 +133,7 @@ public:
     offsets.clear();
   }
   void advance(int steps, double temp, int baro, double pressure, int seed,
-               int graph) {
+               int graph, int kernel = 0, double skin = .5) {
     int n = atom->nlocal;
     if (!gpu || !model || species.size() != size_t(atom->ntypes + 1) ||
         n != atom->natoms || n < 2 || modify->nfix ||
@@ -156,9 +156,9 @@ public:
     std::vector<double> coords(3 * n);
     for (int i = 0; i < 3 * n; ++i)
       coords[i] = atom->x[i / 3][i % 3] - domain->boxlo[i % 3];
-    if (cmlff_md(model, n, z.data(), coords.data(), atom->v[0], masses.data(),
-                 h, update->dt, force->ftm2v, steps, temp, baro, pressure, seed,
-                 graph))
+    if (cmlff_md_ex(model, n, z.data(), coords.data(), atom->v[0],
+                    masses.data(), h, update->dt, force->ftm2v, steps, temp,
+                    baro, pressure, seed, graph, kernel, skin))
       error->all(FLERR, "CUDA integration failure: {}", cmlff_error());
     for (int i = 0; i < 3 * n; ++i)
       atom->x[i / 3][i % 3] = coords[i] + domain->boxlo[i % 3];
@@ -252,8 +252,8 @@ public:
     int size;
     MPI_Comm_size(world, &size);
     auto *pair = dynamic_cast<Compact *>(force->pair);
-    if ((n != 1 && n != 6) || size != 1 || !pair || !domain->box_exist ||
-        !atom->mass)
+    if ((n != 1 && n != 6 && n != 8) || size != 1 || !pair ||
+        !domain->box_exist || !atom->mass)
       error->all(
           FLERR,
           "Require compact_nve steps with one configured compactmlff rank");
@@ -267,7 +267,7 @@ public:
       pair->advance(integer(0), 0, 0, 0, 1, 0);
     else
       pair->advance(integer(0), real(1), integer(2), real(3), integer(4),
-                    integer(5));
+                    integer(5), n == 8 ? integer(6) : 0, n == 8 ? real(7) : .5);
   }
 };
 void *create_block(void *l) {

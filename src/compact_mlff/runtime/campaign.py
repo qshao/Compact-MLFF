@@ -1,6 +1,7 @@
 """Unified LAMMPS development campaign for verified automatic search winners."""
 
 import fcntl
+import os
 from pathlib import Path
 
 from ase.io import write as export
@@ -12,7 +13,7 @@ from ..study.bundle import device
 from ..study.chemistry import geometry_key
 from ..study.inputs import load_inputs
 from ..study.storage import inventory, read, verify, write
-from . import calibration, guard, lammps
+from . import calibration, guard, lammps, resident
 from . import revision as rev
 from .bridge import Native
 from .campaign_audit import audit, stable, water_check
@@ -107,6 +108,8 @@ def execute(p, out, gpu):
             for f in Path(__file__).parents[1].rglob("*.py")
         },
     )
+    if p["resident_kernel"] == "auto":
+        protocol["device_id"] = os.environ["CUDA_VISIBLE_DEVICES"]
     write(out / "protocol.json", protocol)
     if (out / "CONTENTS.json").exists():
         return audit(out)
@@ -124,6 +127,16 @@ def execute(p, out, gpu):
         temperature=p["temperature_K"],
         seed=p["seed"],
     )
+    if p["skin"] != "auto":
+        args["skin"] = p["skin"]
+    if p["graph"] == "auto":
+        args["graph"] = True
+    if p["resident_kernel"] == "auto":
+        args["resident_kernel"] = resident.probe(
+            out, exe, plugin, active, current, args
+        )
+    elif p["resident_kernel"] != "classic":
+        args["resident_kernel"] = p["resident_kernel"]
     if p["skin"] == "auto":
         args["skin"] = lammps.tune_skin(out, exe, plugin, active, current, args)
     if p["graph"] == "auto":

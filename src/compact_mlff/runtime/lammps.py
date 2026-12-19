@@ -15,6 +15,7 @@ from ..physics.cache import structure_hash
 from ..study.schema import number
 from ..study.storage import inventory, read, write
 from .bridge import Native
+from .resident import KERNELS
 
 
 class ParityError(ValueError):
@@ -53,6 +54,7 @@ def segment(
     graph=False,
     mixed=False,
     skin=0.5,
+    resident_kernel="classic",
 ):
     """One checked segment. Store complete restart state. Compare the first step to CPU."""
     for val in (steps, blocks, ranks, seed):
@@ -108,12 +110,14 @@ def segment(
         ranks=ranks,
         previous=sha256(previous) if previous else None,
     )
-    if (
-        type(skin) not in (int, float)
-        or skin not in (0.3, 0.5, 0.8)
-        or (resident and skin != 0.5)
-    ):
+    if type(skin) not in (int, float) or skin not in (0.3, 0.5, 0.8):
         raise ValueError("Invalid neighbor skin")
+    if resident_kernel not in KERNELS or (
+        not resident and resident_kernel != "classic"
+    ):
+        raise ValueError("Invalid resident kernel")
+    if resident_kernel != "classic":
+        key["resident_kernel"] = resident_kernel
     if skin != 0.5:
         key["skin"] = skin
     done = folder / "segment.json"
@@ -144,9 +148,14 @@ def segment(
     init = "" if previous else f"velocity all create {temperature} {seed} mom yes"
     dynamics = f"fix integrate all nve\nrun {warmup}\n" + f"run {steps}\n" * blocks
     if resident:
+        extra = (
+            f" {KERNELS.index(resident_kernel)} {skin}"
+            if resident_kernel != "classic" or skin != 0.5
+            else ""
+        )
         counts = ([warmup] if warmup else []) + [steps] * blocks
         dynamics = "run 0\n" + "".join(
-            f"compact_md {count} {0 if ensemble == 'NVE' else temperature} {int(ensemble == 'NPT')} {pressure_bar} {(seed - 1 + j) % 899999999 + 1} {int(graph)}\nrun 0\n"
+            f"compact_md {count} {0 if ensemble == 'NVE' else temperature} {int(ensemble == 'NPT')} {pressure_bar} {(seed - 1 + j) % 899999999 + 1} {int(graph)}{extra}\nrun 0\n"
             for j, count in enumerate(counts)
         )
     script = (
@@ -352,13 +361,14 @@ def choose_skin(rows):
 
 
 def tune_skin(out, exe, plugin, model, atoms, args):
-    """Compare nonresident LAMMPS neighbor skins on identical NVE restarts."""
+    """Compare skins on matched NVE probes. Resident boxes may not fit 0.8 Å."""
     from ase.geometry import find_mic
 
     rows = []
-    for skin in (0.5, 0.3, 0.8):
+    skins = (0.5, 0.3) if args.get("resident") else (0.5, 0.3, 0.8)
+    for skin in skins:
         folder = out / f"skin-{skin}"
-        probe = dict(args, skin=skin, steps=20, blocks=3, warmup=10)
+        probe = dict(args, ensemble="NVE", skin=skin, steps=20, blocks=3, warmup=10)
         row = segment(folder, exe, plugin, model, atoms, **probe)
         x = endpoint(folder, atoms)
         if not rows:

@@ -155,7 +155,8 @@ using RNG = curandStatePhilox4_32_10_t;
 struct State {
   int n, cap, bins;
   Box box;
-  double dt, factor, cut, temp, pressure;
+  double dt, factor, cut, temp, pressure, threshold2;
+  int kernel;
   double *x, *v, *mass, *anchor;
   int *ids, *size, *head, *next;
   Site *sites;
@@ -189,6 +190,7 @@ struct State {
     return e;
   }
 };
+#include "resident.hpp"
 __global__ void init_rng(State a, int seed) {
   int i = blockIdx.x * blockDim.x + threadIdx.x;
   if (i <= a.n)
@@ -254,7 +256,7 @@ __global__ void edges_pass(State a, int stage) {
   if (stage == 2 || stage == 4)
     exchange(*a.model, e, a.sites, stage == 4);
   else if (stage == 6)
-    differentiate(*a.model, e, a.sites, a.forces);
+    differentiate(*a.model, e, a.sites, a.forces, !a.kernel);
   else
     describe(*a.model, e, a.sites[i]);
 }
@@ -292,11 +294,11 @@ __global__ void kick(State a, bool move) {
         atomicExch(&a.state->bad, 1);
     }
   }
-  if (move) {
+  if (move && !a.kernel) {
     a.sites[i] = Site{};
     a.forces[i] = Result{};
   }
-  if (d2 >= .0625)
+  if (move && d2 >= a.threshold2)
     atomicExch(&a.state->rebuild, 1);
 }
 // Symmetric log-volume proposals. The Jacobian includes the volume measure.
@@ -359,7 +361,7 @@ struct Stream {
 void resident(GPU *&buffer, const Model &m, const std::vector<int> &z,
               double *x, double *v, const double *mass, double *h, double dt,
               double factor, int steps, double temp, int baro, double pressure,
-              int seed, int graph) {
+              int seed, int graph, int kernel, double skin) {
   int n = z.size(), cap = std::min(n - 1, 256), bins = 1;
   Box box{};
   for (int k = 0; k < 6; k++) {
@@ -372,10 +374,10 @@ void resident(GPU *&buffer, const Model &m, const std::vector<int> &z,
   box.height[1] = h[1] / sqrt(1 + pow(h[5] / h[2], 2));
   box.height[2] = h[2];
   for (int k = 0; k < 3; k++) {
-    if (!(box.height[k] > 2 * (m.cutoff + .5)))
+    if (!(box.height[k] > 2 * (m.cutoff + skin)))
       throw std::runtime_error("Cell too narrow for single-image graph");
     box.dims[k] = int(std::min(
-        128., floor((baro ? .9 : 1.) * box.height[k] / (m.cutoff + .5))));
+        128., floor((baro ? .9 : 1.) * box.height[k] / (m.cutoff + skin))));
     bins *= box.dims[k];
   }
   auto bytes = reinterpret_cast<const unsigned char *>(&m);
@@ -401,9 +403,11 @@ void resident(GPU *&buffer, const Model &m, const std::vector<int> &z,
           box,
           dt,
           factor,
-          m.cutoff + .5,
+          m.cutoff + skin,
           temp,
           pressure,
+          .25 * skin * skin,
+          kernel,
           ptr(dx),
           ptr(dv),
           ptr(dm),
@@ -429,13 +433,27 @@ void resident(GPU *&buffer, const Model &m, const std::vector<int> &z,
     clear_bins<<<(bins + threads - 1) / threads, threads, 0, s>>>(a);
     insert<<<blocks, threads, 0, s>>>(a);
     rows<<<blocks, threads, 0, s>>>(a);
-    if (cleared)
+    if (kernel)
+      reset_rows<<<(n + 3) / 4, 128, 0, s>>>(a, kernel == 2);
+    else if (cleared)
       check_cuda(cudaMemsetAsync(&a.state->rebuild, 0, sizeof(int), s));
     else
       clear_sites<<<blocks, threads, 0, s>>>(a);
     for (int stage = 0; stage <= 6;
          stage += (stage == 1 && m.angular != 2) ? 5 : 1) {
-      if (stage % 2) {
+      if (kernel == 2 && stage <= 1) {
+        if (!stage) {
+          if (m.mode == 1)
+            tile<float><<<n, 128, 0, s>>>(a);
+          else
+            tile<double><<<n, 128, 0, s>>>(a);
+        }
+      } else if (kernel && stage % 2) {
+        if (m.mode == 1)
+          warp_network<float><<<(n + 3) / 4, 128, 0, s>>>(a, stage);
+        else
+          warp_network<double><<<(n + 3) / 4, 128, 0, s>>>(a, stage);
+      } else if (stage % 2) {
         // Dispatch once per stage. Preserve the generic kernel for custom
         // widths.
         switch (m.w) {
@@ -460,7 +478,9 @@ void resident(GPU *&buffer, const Model &m, const std::vector<int> &z,
         default:
           forward<0><<<blocks, threads, 0, s>>>(a, stage);
         }
-      } else
+      } else if (kernel == 3 && stage == 6)
+        pair_force<<<dim3(blocks, cap), threads, 0, s>>>(a);
+      else
         edges_pass<<<dim3(blocks, cap), threads, 0, s>>>(a, stage);
     }
   };
@@ -472,18 +492,21 @@ void resident(GPU *&buffer, const Model &m, const std::vector<int> &z,
   if (temp > 0)
     init_rng<<<(n + threads) / threads, threads, 0, s>>>(a, seed);
   compute();
+  int bundle = graph && kernel && !baro && steps >= 4 ? 4 : 1;
   if (graph) {
     check_cuda(cudaStreamSynchronize(s));
     check_cuda(cudaStreamBeginCapture(s, cudaStreamCaptureModeThreadLocal));
-    step();
+    for (int i = 0; i < bundle; i++)
+      step();
     check_cuda(cudaStreamEndCapture(s, &stream.graph));
     check_cuda(
         cudaGraphInstantiate(&stream.exec, stream.graph, nullptr, nullptr, 0));
   }
   for (int i = 1; i <= steps; i++) {
-    if (graph)
+    if (graph && i + bundle - 1 <= steps) {
       check_cuda(cudaGraphLaunch(stream.exec, s));
-    else
+      i += bundle - 1;
+    } else
       step();
     if (baro && i % 10 == 0) {
       for (int j = 0; j < 2; j++) {

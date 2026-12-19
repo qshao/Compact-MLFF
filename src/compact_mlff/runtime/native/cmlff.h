@@ -41,6 +41,12 @@ int cmlff_md(cmlff_context *, int, const int *, double *, double *,
              const double *, double *cell, double dt, double ftm2v, int steps,
              double temperature, int barostat, double pressure, int seed,
              int graph);
+/* kernel 0 = classic, 1 = warp, 2 = tiled, 3 = paired. Verlet skin in Angstrom.
+ */
+int cmlff_md_ex(cmlff_context *, int, const int *, double *, double *,
+                const double *, double *cell, double dt, double ftm2v,
+                int steps, double temperature, int barostat, double pressure,
+                int seed, int graph, int kernel, double skin);
 void cmlff_free(cmlff_context *);
 #ifdef __cplusplus
 }

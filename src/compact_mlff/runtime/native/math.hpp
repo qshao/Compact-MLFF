@@ -181,8 +181,11 @@ HD inline void site_step(const Model &m, int z, Site &s, int stage) {
 }
 // Directed edge gradient. The pair prior has a half factor, the core
 // matches the training graph's directed sum. v = position[j] - position[i].
+// Paired mode combines both directed gradients for one unordered pair.
+// The opposite displacement reverses the sign of its vector adjoint.
+template <bool Paired = false>
 HD inline void differentiate(const Model &m, const Edge &e, Site *sites,
-                             Result *res) {
+                             Result *res, bool virial = true) {
   Site &s = sites[e.i];
   double r = distance(e);
   if (r >= m.cutoff)
@@ -199,6 +202,10 @@ HD inline void differentiate(const Model &m, const Edge &e, Site *sites,
     energy += 10 * t * t * t * t;
     dr -= 40 * t * t * t;
   }
+  if (Paired) {
+    add(sites[e.j].energy, energy);
+    dr *= 2;
+  }
   add(s.energy, energy);
   if (r < m.c) {
     Basis b(r, m.c, m.k);
@@ -206,16 +213,26 @@ HD inline void differentiate(const Model &m, const Edge &e, Site *sites,
     if (m.angular == 2)
       for (int j = 0; j < m.w; ++j)
         explicit_term += .01 * s.dm[j] * sites[e.j].h[j];
+    if (Paired && m.angular == 2)
+      for (int j = 0; j < m.w; j++)
+        explicit_term += .01 * sites[e.j].dm[j] * s.h[j];
     for (int k = 0; k < m.k; ++k) {
-      int id = e.b * m.k + k;
-      double v = b.value(k), proj = 0;
+      int id = e.b * m.k + k, opposite = e.a * m.k + k;
+      double v = b.value(k), proj = 0, ds = s.ds[id];
+      if (Paired)
+        ds += sites[e.j].ds[opposite];
       if (m.angular) {
+        double dv[3];
+        for (int j = 0; j < 3; j++) {
+          dv[j] = s.dv[id][j];
+          if (Paired)
+            dv[j] -= sites[e.j].dv[opposite][j];
+          proj += dv[j] * e.v[j] / r;
+        }
         for (int j = 0; j < 3; ++j)
-          proj += s.dv[id][j] * e.v[j] / r;
-        for (int j = 0; j < 3; ++j)
-          tangent[j] += v * b.fc * (s.dv[id][j] - proj * e.v[j] / r) / r;
+          tangent[j] += v * b.fc * (dv[j] - proj * e.v[j] / r) / r;
       }
-      dr += (s.ds[id] + proj + explicit_term) * b.deriv(k, v);
+      dr += (ds + proj + explicit_term) * b.deriv(k, v);
     }
   }
   for (int j = 0; j < 3; ++j) {
@@ -229,15 +246,16 @@ HD inline void differentiate(const Model &m, const Edge &e, Site *sites,
 #pragma omp atomic update
     res[e.j].force[j] -= g;
 #endif
-    for (int k = 0; k < 3; ++k)
-      add(res[e.i].vir[3 * k + j], -e.v[k] * g);
+    if (virial)
+      for (int k = 0; k < 3; ++k)
+        add(res[e.i].vir[3 * k + j], -e.v[k] * g);
   }
 }
 #ifdef USE_CUDA
 struct GPU;
 void resident(GPU *&, const Model &, const std::vector<int> &, double *,
               double *, const double *, double *, double, double, int, double,
-              int, double, int, int);
+              int, double, int, int, int, double);
 unsigned long long allocated(const GPU *);
 void release(GPU *);
 void evaluate(GPU *&, const Model &, const std::vector<int> &, const double *,

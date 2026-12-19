@@ -6,7 +6,7 @@ from pathlib import Path
 from ..data.split import sha256
 from ..physics.base import content_hash
 from ..study.storage import inventory, read
-from . import calibration, guard, lammps
+from . import calibration, guard, lammps, resident
 from . import revision as rev
 
 
@@ -81,7 +81,10 @@ def audit(out):
         if p.get("graph") == "auto"
         else p.get("graph")
     )
-    skin = 0.5
+    kernel = p.get("resident_kernel", "classic")
+    if kernel == "auto":
+        kernel = resident.verify(out, protocol)
+    skin = p.get("skin", 0.5)
     if p.get("skin") == "auto":
         scan = read(out / "skin.json")
         skin = lammps.choose_skin(scan["rows"])
@@ -185,6 +188,7 @@ def audit(out):
                     or args["model"] != sha256(folder / "model.cmlff")
                     or (source == "md" and item["rate"] != md["median"])
                     or args.get("skin", 0.5) != skin
+                    or args.get("resident_kernel", "classic") != kernel
                     or args["graph"] != graph
                     or args["mixed"] != mixed
                     or args["previous"] != previous

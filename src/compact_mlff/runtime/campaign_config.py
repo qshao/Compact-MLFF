@@ -8,6 +8,7 @@ from ..study.inputs import development_path
 from ..study.schema import fields, number, read_config
 from ..study.storage import read
 from . import calibration, guard
+from .resident import KERNELS
 
 
 def config(file):
@@ -17,6 +18,7 @@ def config(file):
         guard=None,
         skin=0.5,
         resident=False,
+        resident_kernel="classic",
         fixed_water=False,
         cumulative_drift_meV_atom=None,
         ensemble="NVE",
@@ -56,8 +58,13 @@ def config(file):
         number(p["cumulative_drift_meV_atom"], "cumulative_drift_meV_atom")
         if p["ensemble"] != "NVE":
             raise ValueError("Cumulative drift requires NVE")
+    if p["resident_kernel"] not in (*KERNELS, "auto"):
+        raise ValueError("Invalid resident kernel")
     if not p["resident"] and (
-        p["graph"] or p["ensemble"] != "NVE" or p["precision"] != "double"
+        p["resident_kernel"] != "classic"
+        or p["graph"]
+        or p["ensemble"] != "NVE"
+        or p["precision"] != "double"
     ):
         raise ValueError("Request resident dynamics")
     if p["precision"] == "auto" and ("reference" in p or "calibration" in p):
@@ -70,8 +77,8 @@ def config(file):
         number(p[key], key)
         if p[key] <= 1:
             raise ValueError("Invalid stability margin")
-    if p["skin"] not in (0.5, "auto") or (p["resident"] and p["skin"] == "auto"):
-        raise ValueError("Skin tuning requires nonresident integration")
+    if p["skin"] not in (0.5, "auto", 0.3, 0.8):
+        raise ValueError("Invalid neighbor skin")
     if p["guard"] is not None:
         p["guard"] = guard.settings(p["guard"])
         if p["precision"] != "double" or (

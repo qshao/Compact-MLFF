@@ -436,8 +436,18 @@ int cmlff_md(cmlff_context *c, int n, const int *z, double *x, double *v,
              const double *mass, double *box, double dt, double factor,
              int steps, double temp, int baro, double pressure, int seed,
              int graph) {
+  return cmlff_md_ex(c, n, z, x, v, mass, box, dt, factor, steps, temp, baro,
+                     pressure, seed, graph, 0, .5);
+}
+int cmlff_md_ex(cmlff_context *c, int n, const int *z, double *x, double *v,
+                const double *mass, double *box, double dt, double factor,
+                int steps, double temp, int baro, double pressure, int seed,
+                int graph, int kernel, double skin) {
   try {
 #ifdef USE_CUDA
+    require(kernel >= 0 && kernel <= 3 &&
+                (skin == .3 || skin == .5 || skin == .8),
+            "Invalid resident kernel or skin");
     require(seed > 0 && std::isfinite(temp) && temp >= 0 &&
                 std::isfinite(pressure) &&
                 (baro == 0 || (baro == 1 && temp > 0 && steps % 10 == 0)) &&
@@ -449,7 +459,7 @@ int cmlff_md(cmlff_context *c, int n, const int *z, double *x, double *v,
                 std::isfinite(factor) && steps > 0 && steps <= 100000,
             "Invalid CUDA MD block");
     for (int k = 0; k < 3; k++)
-      require(box[k] > 2 * (c->m.cutoff + .5) && box[k] < 1e9,
+      require(box[k] > 2 * (c->m.cutoff + skin) && box[k] < 1e9,
               "Box must exceed twice cutoff plus skin");
     int counts[119] = {};
     std::vector<int> species(n);
@@ -464,7 +474,7 @@ int cmlff_md(cmlff_context *c, int n, const int *z, double *x, double *v,
     }
     require(!cmlff_composition(c, counts), "Unsupported composition");
     resident(c->buffer, c->m, species, x, v, mass, box, dt, factor, steps, temp,
-             baro, pressure, seed, graph);
+             baro, pressure, seed, graph, kernel, skin);
     return 0;
 #else
     throw std::invalid_argument("Rebuild with CUDA");
