@@ -1,23 +1,33 @@
 """Bounded automatic neural search. Group-disjoint tuning and one locked development evaluation."""
 
+import fcntl
+import json
+import platform
+import sys
 from pathlib import Path
-import fcntl, json, platform, sys
+
 import numpy as np
 from ase.io import write as export
-from ..physics.base import content_hash
-from ..study.storage import inventory, read, write, verify
-from ..study.bundle import device as lease
+
 from ..data.split import sha256
-from ..science import workflow as science, probes
-from ..science.potential import Fits
+from ..physics.base import content_hash
 from ..portable.checks import validate
+from ..science import probes
+from ..science import workflow as science
+from ..science.potential import Fits
+from ..study.bundle import device as lease
+from ..study.storage import inventory, read, verify, write
 from ..uncertainty.revision import reference_audit
-from . import search, measure
+from . import measure, search
 
 
 def settings(options):
     p = dict(
         seeds=[17, 41],
+        curation=None,
+        race=None,
+        retries=1,
+        physical_penalty=0.0,
         epochs=[2, 5, 12],
         eta=2,
         candidates=6,
@@ -105,6 +115,17 @@ def settings(options):
         set(p["native_teachers"])
     ) != len(p["native_teachers"]):
         raise ValueError("Specify unique native teacher names")
+    if (
+        type(p["retries"]) != int
+        or not 0 <= p["retries"] <= 3
+        or type(p["physical_penalty"]) not in (int, float)
+        or not 0 <= p["physical_penalty"] < np.inf
+    ):
+        raise ValueError("Invalid retry budget or physical penalty")
+    if p["curation"] is not None:
+        from ..portfolio.coverage import options as curate
+
+        p["curation"] = curate(p["curation"])
     q = p["qualification"]
     if not isinstance(q, dict) or (
         q
@@ -147,6 +168,21 @@ def setup(config, p, device):
         config, dict(**p["md"], seeds=p["seeds"], attempts=p["attempts"])
     )
     train, tune = split(pool, p["seeds"][0])
+    if p["curation"] is not None:
+        from ..portfolio.coverage import analyze
+
+        protocol["curation"] = analyze(
+            train, tune, valid, frames, protocol, p["curation"]
+        )
+        train = [f for f in train if f.id in protocol["curation"]["retained"]]
+    if p["race"] is not None:
+        from ..runtime.race import preflight
+
+        if not train[0].atoms.pbc.all() or p["native_threads"]:
+            raise ValueError(
+                "LAMMPS timing requires a periodic study and a single timing objective"
+            )
+        protocol["engines"] = preflight(p["race"])
     if p["native_teachers"] and (
         device != "cuda"
         or any(
@@ -169,12 +205,20 @@ def setup(config, p, device):
         train=[f.id for f in train],
         tune=[f.id for f in tune],
     )
+    if p["curation"] is not None or p["race"] is not None:
+        for folder in ("portfolio", "runtime"):
+            protocol["code"].update(
+                {
+                    folder + "/" + f.name: sha256(f)
+                    for f in (Path(__file__).parents[1] / folder).glob("*.py")
+                }
+            )
     protocol["code"].update(
         {"auto/" + f.name: sha256(f) for f in Path(__file__).parent.glob("*.py")}
     )
     if p["native_threads"]:
-        from ..runtime.search import library
         from ..runtime import bridge
+        from ..runtime.search import library
 
         protocol["runtime_sha256"] = sha256(library())
         protocol["code"].update(
@@ -200,6 +244,8 @@ def automate(config, out, options=None, *, gpu=None, resume=False, database=None
     with lease(gpu):
         device = "cpu" if gpu is None else "cuda"
         protocol, train, tune, valid, frames = setup(config, p, device)
+        if p.get("race"):
+            protocol["race_gpu"] = gpu
         out.mkdir(exist_ok=resume, parents=True)
         with (out / "auto.lock").open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -256,7 +302,7 @@ def automate(config, out, options=None, *, gpu=None, resume=False, database=None
 
 
 def execute(out, c, train, tune, valid, frames, device):
-    from . import neural, training, distill
+    from . import distill, neural, training
 
     p = c["auto"]
     cfg = c["policy"]
@@ -279,6 +325,9 @@ def execute(out, c, train, tune, valid, frames, device):
         ),
     )
     data = [distill.reference(f, prior) for f in train]
+    if "curation" in c:
+        for row in data:
+            row["weight"] = c["curation"]["weights"][row["id"]]
     first = p["seeds"][0]
     grid = c["grid"]
 
@@ -316,6 +365,11 @@ def execute(out, c, train, tune, valid, frames, device):
             timings["peak_gpu_bytes"] = max(
                 original["peak_gpu_bytes"], timings["resident_gpu_bytes"]
             )
+        if full and p.get("race"):
+            from ..runtime.race import time_model
+
+            race = time_model(out / "race" / name, c, model, train[0].atoms, device)
+            timings.update(lammps=race, p95_ms=race["p95_ms"])
         memory = sum(
             t.numel() * t.element_size() for t in calc.net.state_dict().values()
         )
@@ -381,6 +435,13 @@ def execute(out, c, train, tune, valid, frames, device):
 
     def synthetic():
         atoms, labels = distill.generate(train, frames, teachers, prior, p)
+        if "curation" in c:
+            from ..portfolio.coverage import ascend
+
+            proposal, _ = ascend(train, frames, c["curation"], cfg["cutoff"])
+            if proposal is not None:
+                atoms.append(proposal)
+                labels.append(distill.label(proposal, teachers, train, prior, p))
         if atoms:
             export(out / "proposals.extxyz", atoms)
         return dict(
@@ -510,6 +571,11 @@ def execute(out, c, train, tune, valid, frames, device):
 
 def reject(row, p):
     failed = []
+    if (
+        p.get("race")
+        and row["timing"]["lammps"]["drift_meV_atom"] > p["race"]["drift_meV_atom"]
+    ):
+        failed.append("LAMMPS drift")
     if row["ratio"] > 1:
         failed.append("tuning")
     if p.get("native_threads") and (
@@ -538,9 +604,20 @@ def decision(out, c, *, create=False):
 
     roles = c["roles"]
     sets = [{roles[k] for k in c[key]} for key in ("train", "tune", "valid")]
-    if len(set.union(*sets)) != sum(map(len, sets)) or set(c["pool"]) != set(
+    original = set(c["pool"]) - set(c["tune"])
+    if "curation" in c:
+        record = c["curation"]
+        if (
+            set(record["weights"]) != original
+            or record["retained"] != c["train"]
+            or record["after"] > record["before"] * (1 + record["tolerance"]) + 1e-10
+        ):
+            raise ValueError("Invalid training reduction")
+    elif set(c["train"]) != original:
+        raise ValueError("Invalid neural data split")
+    if len(set.union(*sets)) != sum(map(len, sets)) or not set(
         c["train"] + c["tune"]
-    ):
+    ) <= set(c["pool"]):
         raise ValueError("Invalid neural data split")
     active = c["recommendation"]["selected"]
     for n, budget in enumerate(p["epochs"]):

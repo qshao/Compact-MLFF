@@ -27,14 +27,14 @@ def settings(atoms, cutoff=5.0, shell=3):
 def charges(x, cell, chi, spec):
     n = len(x)
     sigma = 0.65
-    eye = torch.eye(n, dtype=D)
+    eye = torch.eye(n, dtype=D, device=x.device)
     if spec["periodic"]:
         if spec["charge"] or torch.det(cell) <= 0:
             raise ValueError("Require neutral right-handed periodic cell")
         shell = spec["shell"]
         if type(shell) != int or not 1 <= shell <= 12:
             raise ValueError("Invalid reciprocal shell")
-        indices = torch.arange(-shell, shell + 1, dtype=D)
+        indices = torch.arange(-shell, shell + 1, dtype=D, device=x.device)
         grid = torch.cartesian_prod(indices, indices, indices)
         g = 2 * torch.pi * grid[grid.square().sum(1) > 0] @ torch.linalg.inv(cell).T
         g2 = g.square().sum(1)
@@ -51,7 +51,7 @@ def charges(x, cell, chi, spec):
     return q, chi @ q + 0.5 * q @ H @ q
 
 
-def predict(a, spec, parameters=None):
+def predict(a, spec, parameters=None, device="cpu"):
     pbc = spec["periodic"]
     if (
         not len(a)
@@ -64,22 +64,23 @@ def predict(a, spec, parameters=None):
         raise ValueError("Incompatible state")
     ids = [spec["species"].index(z) for z in a.numbers]
     if parameters is None:
-        parameters = torch.tensor(spec["chi"] + spec["weights"], dtype=D)
+        parameters = torch.tensor(spec["chi"] + spec["weights"], dtype=D, device=device)
     rc = spec["cutoff"]
     if not 0 < rc < 100:
         raise ValueError("Invalid cutoff")
-    xyz = torch.tensor(a.positions, dtype=D, requires_grad=True)
-    strain = torch.zeros((3, 3), dtype=D, requires_grad=True)
-    eye = torch.eye(3, dtype=D)
+    xyz = torch.tensor(a.positions, dtype=D, device=device, requires_grad=True)
+    strain = torch.zeros((3, 3), dtype=D, device=device, requires_grad=True)
+    eye = torch.eye(3, dtype=D, device=device)
     x = xyz @ (eye + strain)
-    cell = torch.tensor(a.cell.array, dtype=D) @ (eye + strain)
+    cell = torch.tensor(a.cell.array, dtype=D, device=device) @ (eye + strain)
     q, ec = charges(x, cell, parameters[ids], spec)
     i, j, S = neighbor_list("ijS", a, rc)
-    v = x[j] - x[i] + torch.tensor(S, dtype=D) @ cell
+    i, j = (torch.as_tensor(index, device=device) for index in (i, j))
+    v = x[j] - x[i] + torch.tensor(S, dtype=D, device=device) @ cell
     r = v.norm(dim=1)
     if (r < 0.15).any():
         raise ValueError("Overlapping atoms")
-    z = torch.tensor(a.numbers, dtype=D)
+    z = torch.tensor(a.numbers, dtype=D, device=device)
     scale = 0.88534 * 0.529177 / (z[i] ** 0.23 + z[j] ** 0.23)
     phi = sum(
         c * torch.exp(-b * r / scale)
@@ -97,8 +98,8 @@ def predict(a, spec, parameters=None):
     radial = switch * torch.exp(-r) * (z[j] ** 0.25)
 
     def reduce(t):
-        return torch.zeros((len(a), *t.shape[1:]), dtype=D).index_add(
-            0, torch.as_tensor(i), t
+        return torch.zeros((len(a), *t.shape[1:]), dtype=D, device=device).index_add(
+            0, torch.as_tensor(i, device=device), t
         )
 
     vec = reduce(radial[:, None] * unit)
@@ -129,7 +130,9 @@ def predict(a, spec, parameters=None):
     if pbc:
         result["stress"] = (ds + ds.T) / (2 * a.get_volume())
     else:
-        result["dipole"] = q @ x
+        result["dipole"] = q @ (
+            x - x.new_tensor(a.info.get("dipole_origin_A", [0.0, 0.0, 0.0]))
+        )
     if not all(torch.isfinite(y).all() for y in result.values()):
         raise ValueError("Nonfinite polar prediction")
     return result
@@ -138,7 +141,8 @@ def predict(a, spec, parameters=None):
 class Polar(Calculator):
     implemented_properties = ["energy", "forces", "stress", "dipole", "charges"]
 
-    def __init__(self, spec):
+    def __init__(self, spec, device="cpu"):
+        self.device = device
         super().__init__()
         self.spec = spec
 
@@ -153,7 +157,8 @@ class Polar(Calculator):
     def calculate(self, atoms=None, properties=("energy",), system_changes=all_changes):
         super().calculate(atoms, properties, system_changes)
         self.results = {
-            k: v.detach().numpy() for k, v in predict(self.atoms, self.spec).items()
+            k: v.detach().cpu().numpy()
+            for k, v in predict(self.atoms, self.spec, device=self.device).items()
         }
         self.results["energy"] = float(self.results["energy"])
         if "stress" in self.results:

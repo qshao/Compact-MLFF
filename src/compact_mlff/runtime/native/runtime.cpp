@@ -356,6 +356,9 @@ unsigned long long cmlff_device_bytes(const cmlff_context *c) {
   return 0;
 }
 
+double cmlff_global_cutoff(const cmlff_context *c) {
+  return c && c->m.periodic ? c->m.cutoff : 0.;
+}
 double cmlff_cutoff(const cmlff_context *c) {
   return c && c->m.periodic && c->m.angular != 2 ? c->m.cutoff : 0.;
 }
@@ -440,10 +443,10 @@ int cmlff_md(cmlff_context *c, int n, const int *z, double *x, double *v,
                 (baro == 0 || (baro == 1 && temp > 0 && steps % 10 == 0)) &&
                 (graph == 0 || graph == 1),
             "Invalid ensemble");
-    require(cmlff_cutoff(c) > 0 && c->gpu && c->m.mode != CMLFF_INT8_WEIGHTS &&
-                n >= 2 && n <= 40000 && z && x && v && mass && box && dt > 0 &&
-                dt < 1 && factor > 0 && std::isfinite(factor) && steps > 0 &&
-                steps <= 100000,
+    require(cmlff_global_cutoff(c) > 0 && c->gpu &&
+                c->m.mode != CMLFF_INT8_WEIGHTS && n >= 2 && n <= 40000 && z &&
+                x && v && mass && box && dt > 0 && dt < 1 && factor > 0 &&
+                std::isfinite(factor) && steps > 0 && steps <= 100000,
             "Invalid CUDA MD block");
     for (int k = 0; k < 3; k++)
       require(box[k] > 2 * (c->m.cutoff + .5) && box[k] < 1e9,
@@ -460,8 +463,8 @@ int cmlff_md(cmlff_context *c, int n, const int *z, double *x, double *v,
                 "Invalid NVE input");
     }
     require(!cmlff_composition(c, counts), "Unsupported composition");
-    resident(c->m, species, x, v, mass, box, dt, factor, steps, temp, baro,
-             pressure, seed, graph);
+    resident(c->buffer, c->m, species, x, v, mass, box, dt, factor, steps, temp,
+             baro, pressure, seed, graph);
     return 0;
 #else
     throw std::invalid_argument("Rebuild with CUDA");

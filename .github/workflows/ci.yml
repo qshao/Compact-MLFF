@@ -43,6 +43,7 @@ jobs:
           python -m pip install ./examples/novelty
           compact-mlff study plugins
           python examples/run_plugin.py trial
+          python examples/qualify_release.py
       - name: Build installed CPU runtime and exercise optional physics
         if: matrix.python == '3.11'
         run: |

@@ -1,0 +1,8 @@
+# Paths are relative to this file. Uses the synthetic solid recipe in portable.py.
+study: demo-solid/data/study.yaml
+output: project-result
+coverage:
+  clusters: 4
+  steps: 3
+  displacement_A: 0.025
+  tolerance: 0.0

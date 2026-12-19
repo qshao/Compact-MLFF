@@ -1,4 +1,4 @@
-# Release engineering review · 1.0.0rc13
+# Release engineering review · 1.0.0rc14
 
 The review covered the study lifecycle, data roles, extension points, restart records, portable installation, optional integrations, licensing and release contents. The findings below distinguish implemented safeguards from remaining work. This is a software review with regression tests. It does not certify the scientific accuracy of the estimators.
 
@@ -68,3 +68,9 @@ Resident integration, independent synthetic calibration groups and the live one-
 The review covered the new sampling, dataset, polar-model and native execution paths. The campaign now distinguishes parity rejection from execution failure, verifies restart and model identity and checks stability at accepted boundaries. Volume moves use the actual box origin. Invalid barostat intervals are rejected by both interfaces. Group and structure checks restrict historical preferences. Tests cover charge conservation, rotation, finite-difference force and strain, auxiliary supervision, disconnected windows, precision rejection and manifest changes.
 
 The water64 development replay selected five of seven training frames with relative-energy supervision. Per-source force RMSE was 190.26 and 187.72 meV/Å. The separate three-step polar fit reached 637.68 meV/Å pooled. Baseline cross-source errors exceeded 749 meV/Å. These results do not support a generalization claim. Single-GPU NVE endpoint position differences stayed below 5 × 10⁻¹⁴ Å versus CPU at 192 and 1,536 atoms. Short tilted NVT/NPT restarts and a 5,184-atom NVE restart passed. Long-run ensemble fidelity remains open.
+
+## rc14 audit
+
+The project runner records group boundaries, proposed structures, timing controls, model-specific tuning and sampling checks. Portable release qualification exercises a synthetic recipe, reloads it and rejects a modified model. A controlled interruption on CPU resumed from a committed LAMMPS restart. The water64 replay returned STOP_TOPOLOGY at step 600 despite cumulative energy drift below 0.01 meV/atom. The workflow preserves the failed endpoint. This demonstrates why energy drift alone is an incomplete stability criterion.
+
+The rc14 CUDA source compiled on the workstation. No GPU performance claim follows from the build. The single-rank message path has CPU LAMMPS evidence. The new polar mode uses CPU neighbor construction and a dense device solve. The project guide describes the distinction between software qualification, development selection and independent application acceptance.

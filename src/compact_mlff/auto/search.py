@@ -176,6 +176,10 @@ def pareto(rows):
 
     def dominates(a, b):
         keys = ("ratio", "p95_ms", "bytes", "peak_gpu_bytes")
+        if "lammps" in a.get("timing",{}):
+            a=dict(a,drift=a["timing"]["lammps"]["drift_meV_atom"])
+            b=dict(b,drift=b["timing"]["lammps"]["drift_meV_atom"])
+            keys+=("drift",)
         return all(a[k] <= b[k] for k in keys) and any(a[k] < b[k] for k in keys)
 
     front = [r for r in valid if not any(dominates(other, r) for other in valid)]

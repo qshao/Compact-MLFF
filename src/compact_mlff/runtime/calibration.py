@@ -16,7 +16,9 @@ from .revision import payload
 
 def configure(p, root):
     c = p["calibration"]
-    fields(c, ["files", "coverage", "limit_meV_A", "floor_meV_A"])
+    fields(c, ["files", "coverage", "limit_meV_A", "floor_meV_A"], ["contact_A"])
+    if "contact_A" in c:
+        number(c["contact_A"], "contact_A")
     for key in ("coverage", "limit_meV_A", "floor_meV_A"):
         number(c[key], key)
     files = c["files"]
@@ -97,7 +99,7 @@ def members(auto, out):
     paths = []
     for file in sorted((auto / "trials").glob("*.json")):
         model = read(file)["result"]["model"]
-        if model["spec"]["family"] not in ("angular", "radial"):
+        if model["spec"]["family"] not in ("angular", "radial", "message"):
             continue
         path = out / ("member-" + file.stem + ".cmlff")
         try:
@@ -132,6 +134,7 @@ class Bound:
                 model=self.digest,
                 committee=[sha256(p) for p in committee],
                 group_scores=scores,
+                contact_A=policy.get("contact_A"),
                 factor=self.factor,
                 coverage=policy["coverage"],
                 units="meV/angstrom",
@@ -146,7 +149,10 @@ class Bound:
             b.calc = calc
             values.append(b.get_forces())
         spread = 1000 * np.linalg.norm(np.std(values, axis=0), axis=1)
-        return values[0], np.maximum(spread, self.policy["floor_meV_A"])
+        scale = np.maximum(spread, self.policy["floor_meV_A"])
+        if "contact_A" in self.policy:
+            scale *= contact_scale(a, self.policy["contact_A"])
+        return values[0], scale
 
     def upper(self, a):
         return self.factor * self.estimate(a)[1]
@@ -158,6 +164,7 @@ def check_receipt(path, model, c, used):
     if (
         record["model"] != model
         or record["coverage"] != c["coverage"]
+        or record.get("contact_A") != c.get("contact_A")
         or len(set(record["committee"])) < 2
         or used.intersection(scores)
         or record["factor"] != quantile(scores, c["coverage"])
@@ -174,3 +181,11 @@ def check_prediction(row, model, c):
         or (upper > c["limit_meV_A"] and not row["trigger"])
     ):
         raise ValueError("Invalid neural monitor prediction")
+
+
+def contact_scale(atoms, radius):
+    from ase.neighborlist import neighbor_list
+
+    i, d = neighbor_list("id", atoms, radius)
+    counts = np.bincount(i, weights=(1 - d / radius) ** 2, minlength=len(atoms))
+    return np.sqrt(1 + counts)

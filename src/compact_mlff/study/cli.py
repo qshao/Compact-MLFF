@@ -20,6 +20,13 @@ def register(commands):
     from ..runtime import cli as runtime_cli
 
     runtime_cli.register(sub)
+    worker = sub.add_parser(
+        "project-worker", help="Internal persistent project service"
+    )
+    worker.add_argument("config", type=Path)
+    worker.add_argument("output", type=Path)
+    worker.add_argument("--gpu", type=int, required=True)
+    worker.add_argument("--resume", action="store_true")
     for action in ("water-properties", "wham"):
         q = sub.add_parser(action)
         q.add_argument("source", type=Path)
@@ -147,14 +154,18 @@ def submit(args):
     from compact_mlff.resources import gpu_inventory
 
     root = project_root()
-    if args.action == "campaign":
+    if args.action == "project":
+        from ..portfolio.workflow import recipe
+
+        cfg, _, plan = load_inputs(recipe(args.config)["study"], check_engines=False)
+    elif args.action == "campaign":
         from ..runtime.campaign import config
 
         cfg, _, plan = load_inputs(config(args.config)["study"], check_engines=False)
     else:
         cfg, _, plan = load_inputs(args.config)
     if (
-        args.action not in ("auto", "runtime", "cupotential", "campaign")
+        args.action not in ("auto", "runtime", "cupotential", "campaign", "project")
         and not plan["gpu"]
     ):
         raise ValueError("Use study run for a CPU study")
@@ -200,7 +211,7 @@ def submit(args):
         "compact_mlff.cli",
         "study",
         args.action + "-worker"
-        if args.action in ("auto", "runtime", "cupotential", "campaign")
+        if args.action in ("auto", "runtime", "cupotential", "campaign", "project")
         else "worker",
         str(args.config.resolve()),
         str(out),
@@ -269,6 +280,21 @@ def submit(args):
 
 
 def dispatch(args):
+    if args.action == "project-worker":
+        from ..portfolio.workflow import recipe, run
+
+        p = recipe(args.config)
+        if (
+            not os.environ.get("INVOCATION_ID")
+            or args.gpu != p.get("gpu")
+            or args.output.resolve() != Path(p["output"])
+        ):
+            raise ValueError("Submit using compact-mlff run")
+        return run(args.config, args.resume)
+    if args.action == "verify" and (args.directory / "project.json").is_file():
+        from ..portfolio.workflow import verify
+
+        return verify(args.directory)
     if args.action in ("water-properties", "wham"):
         from ..science.sampling import water, wham
         from .storage import write

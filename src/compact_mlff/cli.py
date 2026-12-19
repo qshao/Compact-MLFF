@@ -18,6 +18,10 @@ def build_parser():
         installed = "source checkout"
     parser.add_argument("--version", action="version", version=f"compact-mlff {installed}")
     commands = parser.add_subparsers(dest='command', required=True)
+    project = commands.add_parser("run", help="Execute a development project")
+    project.add_argument("config",type=Path)
+    project.add_argument("--resume",action="store_true")
+    project.add_argument("--preflight",action="store_true")
     from .study.cli import register
     register(commands)
     from .portable.cli import register as portable_register
@@ -157,11 +161,24 @@ def dispatch(args):
 def main():
     parser = build_parser()
     args = parser.parse_args()
-    if args.command in ('study', 'portable'):
+    if args.command in ('study', 'portable','run'):
         from .study.cli import dispatch as study
         from subprocess import SubprocessError
         try:
-            if args.command == 'portable':
+            if args.command=="run":
+                from .portfolio.workflow import recipe,preflight,run
+                from .study.cli import submit
+                p=recipe(args.config)
+                if args.preflight:
+                    result=preflight(args.config)
+                elif "gpu" in p:
+                    args.action="project"
+                    args.gpu=p["gpu"]
+                    args.output=Path(p["output"])
+                    result=submit(args)
+                else:
+                    result=run(args.config,args.resume)
+            elif args.command == 'portable':
                 from .portable.cli import dispatch as portable
                 result = portable(args)
             else:

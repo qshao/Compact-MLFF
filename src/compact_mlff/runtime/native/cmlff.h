@@ -22,6 +22,8 @@ unsigned long long cmlff_device_bytes(const cmlff_context *);
    Ghost positions already include image shifts. Pass null offsets and indices
    to reuse the previous list. Caller reverse-communicates ghost forces.
    This entry point supports radial and angular periodic models only. */
+/* Global list cutoff including single-rank message models. */
+double cmlff_global_cutoff(const cmlff_context *);
 double cmlff_cutoff(const cmlff_context *);
 int cmlff_composition(const cmlff_context *, const int counts[119]);
 int cmlff_local(cmlff_context *, int owned, int total, const int *z,

@@ -6,7 +6,20 @@
 #include <thrust/iterator/counting_iterator.h>
 #include <thrust/transform_reduce.h>
 namespace compact {
+struct Workspace {
+  thrust::device_vector<int> indices, size, head, next;
+  thrust::device_vector<double> anchor;
+  thrust::device_vector<Site> sites;
+  thrust::device_vector<Result> forces;
+  size_t bytes() const {
+    return sizeof(int) * (indices.capacity() + size.capacity() +
+                          head.capacity() + next.capacity()) +
+           sizeof(double) * anchor.capacity() +
+           sizeof(Site) * sites.capacity() + sizeof(Result) * forces.capacity();
+  }
+};
 struct GPU {
+  Workspace workspace;
   Model *model = nullptr;
   ~GPU() {
     if (model)
@@ -21,7 +34,8 @@ struct GPU {
 unsigned long long allocated(const GPU *g) {
   if (!g)
     return 0;
-  return sizeof(Model) + g->species.capacity() * sizeof(int) +
+  return g->workspace.bytes() + sizeof(Model) +
+         g->species.capacity() * sizeof(int) +
          g->sites.capacity() * sizeof(Site) +
          g->positions.capacity() * sizeof(double) +
          g->edges.capacity() * sizeof(Edge) +
@@ -228,7 +242,7 @@ __global__ void clear_sites(State a) {
     a.forces[i] = Result{};
   }
 }
-__global__ void edges_pass(State a, bool backward) {
+__global__ void edges_pass(State a, int stage) {
   int i = blockIdx.x * blockDim.x + threadIdx.x;
   if (i >= a.n || blockIdx.y >= a.size[i])
     return;
@@ -237,15 +251,17 @@ __global__ void edges_pass(State a, bool backward) {
     atomicExch(&a.state->bad, 1);
     return;
   }
-  if (backward)
+  if (stage == 2 || stage == 4)
+    exchange(*a.model, e, a.sites, stage == 4);
+  else if (stage == 6)
     differentiate(*a.model, e, a.sites, a.forces);
   else
     describe(*a.model, e, a.sites[i]);
 }
-__global__ void forward(State a) {
+__global__ void forward(State a, int stage) {
   int i = blockIdx.x * blockDim.x + threadIdx.x;
   if (i < a.n)
-    site_step(*a.model, a.z[i], a.sites[i], 1);
+    site_step(*a.model, a.z[i], a.sites[i], stage);
 }
 // Velocity Verlet with an optional exact Ornstein-Uhlenbeck velocity refresh.
 constexpr double kb = 8.617333262145e-5;
@@ -275,6 +291,10 @@ __global__ void kick(State a, bool move) {
       if (!(fabs(d) < .5 * a.box.height[k] * a.state->scale))
         atomicExch(&a.state->bad, 1);
     }
+  }
+  if (move) {
+    a.sites[i] = Site{};
+    a.forces[i] = Result{};
   }
   if (d2 >= .0625)
     atomicExch(&a.state->rebuild, 1);
@@ -336,10 +356,10 @@ struct Stream {
     cudaStreamDestroy(s);
   }
 };
-void resident(const Model &m, const std::vector<int> &z, double *x, double *v,
-              const double *mass, double *h, double dt, double factor,
-              int steps, double temp, int baro, double pressure, int seed,
-              int graph) {
+void resident(GPU *&buffer, const Model &m, const std::vector<int> &z,
+              double *x, double *v, const double *mass, double *h, double dt,
+              double factor, int steps, double temp, int baro, double pressure,
+              int seed, int graph) {
   int n = z.size(), cap = std::min(n - 1, 256), bins = 1;
   Box box{};
   for (int k = 0; k < 6; k++) {
@@ -360,12 +380,19 @@ void resident(const Model &m, const std::vector<int> &z, double *x, double *v,
   }
   auto bytes = reinterpret_cast<const unsigned char *>(&m);
   thrust::device_vector<unsigned char> model(bytes, bytes + sizeof(m));
-  thrust::device_vector<int> types(z.begin(), z.end()), indices(n * cap),
-      size(n), head(bins), next(n);
+  if (!buffer)
+    buffer = new GPU;
+  auto &[indices, size, head, next, anchor, sites, forces] = buffer->workspace;
+  indices.resize(n * cap);
+  size.resize(n);
+  head.resize(bins);
+  next.resize(n);
+  anchor.resize(3 * n);
+  sites.resize(n);
+  forces.resize(n);
+  thrust::device_vector<int> types(z.begin(), z.end());
   thrust::device_vector<double> dx(x, x + 3 * n), dv(v, v + 3 * n),
-      dm(mass, mass + n), anchor(n * 3);
-  thrust::device_vector<Site> sites(n);
-  thrust::device_vector<Result> forces(n);
+      dm(mass, mass + n);
   thrust::device_vector<Control> control(1, Control{1, 1, 0, 0, 1, 1, 0});
   thrust::device_vector<RNG> rng(temp > 0 ? n + 1 : 0);
   State a{n,
@@ -398,18 +425,25 @@ void resident(const Model &m, const std::vector<int> &z, double *x, double *v,
   Stream stream;
   auto s = stream.s;
   check_cuda(cudaDeviceSynchronize());
-  auto compute = [&]() {
+  auto compute = [&](bool cleared = false) {
     clear_bins<<<(bins + threads - 1) / threads, threads, 0, s>>>(a);
     insert<<<blocks, threads, 0, s>>>(a);
     rows<<<blocks, threads, 0, s>>>(a);
-    clear_sites<<<blocks, threads, 0, s>>>(a);
-    edges_pass<<<dim3(blocks, cap), threads, 0, s>>>(a, false);
-    forward<<<blocks, threads, 0, s>>>(a);
-    edges_pass<<<dim3(blocks, cap), threads, 0, s>>>(a, true);
+    if (cleared)
+      check_cuda(cudaMemsetAsync(&a.state->rebuild, 0, sizeof(int), s));
+    else
+      clear_sites<<<blocks, threads, 0, s>>>(a);
+    for (int stage = 0; stage <= 6;
+         stage += (stage == 1 && m.angular != 2) ? 5 : 1) {
+      if (stage % 2)
+        forward<<<blocks, threads, 0, s>>>(a, stage);
+      else
+        edges_pass<<<dim3(blocks, cap), threads, 0, s>>>(a, stage);
+    }
   };
   auto step = [&]() {
     kick<<<blocks, threads, 0, s>>>(a, true);
-    compute();
+    compute(true);
     kick<<<blocks, threads, 0, s>>>(a, false);
   };
   if (temp > 0)

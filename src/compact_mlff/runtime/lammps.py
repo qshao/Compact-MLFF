@@ -234,6 +234,8 @@ write_restart restart.bin
         atoms=len(atoms),
         temperature_K=float(rows[-1, 9]),
         volume_A3=float(rows[-1, 10]),
+        initial_eV_atom=float(rows[1, 2] / len(atoms)),
+        final_eV_atom=float(rows[-1, 2] / len(atoms)),
         pressure_bar=float(rows[-1, 3:6].mean()),
         drift_meV_atom=None
         if ensemble != "NVE"
@@ -296,6 +298,33 @@ def select_precision(out, exe, plugin, model, atoms, args):
             velocity_A_ASE=delta,
             drift_delta=drift,
             selected="mixed" if use else "double",
+        ),
+    )
+    return use
+
+
+def tune_graph(out, exe, plugin, model, atoms, args):
+    """Choose capture on this device only after matched endpoint checks."""
+    from ase.geometry import find_mic
+
+    options = []
+    for capture in [False, True]:
+        folder = out / f"capture-{int(capture)}"
+        probe = dict(args, graph=capture, ensemble="NVE", steps=20, warmup=10, blocks=3)
+        row = segment(folder, exe, plugin, model, atoms, **probe)
+        options.append((row, endpoint(folder, atoms)))
+    (direct, x), (graph, y) = options
+    delta = float(find_mic(x.positions - y.positions, x.cell, pbc=True)[1].max())
+    dv = float(np.max(abs(x.get_velocities() - y.get_velocities())))
+    use = delta < 1e-7 and dv < 1e-6 and graph["median"] > direct["median"] * 1.03
+    write(
+        out / "tuning.json",
+        dict(
+            position_A=delta,
+            velocity_delta=dv,
+            graph=use,
+            direct_rates=direct["steps_per_second"],
+            graph_rates=graph["steps_per_second"],
         ),
     )
     return use

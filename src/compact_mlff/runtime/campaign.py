@@ -25,6 +25,8 @@ def config(file):
     keys = ["study", "lmp", "plugin", "start", "radius", "spread_meV_A"]
     defaults = dict(
         resident=False,
+        fixed_water=False,
+        cumulative_drift_meV_atom=None,
         ensemble="NVE",
         graph=False,
         pressure_bar=1.0,
@@ -54,10 +56,14 @@ def config(file):
     p = {**defaults, **raw}
     if (
         p["ensemble"] not in ("NVE", "NVT", "NPT")
-        or type(p["graph"]) != bool
+        or (type(p["graph"]) != bool and p["graph"] != "auto")
         or p["precision"] not in ("double", "auto")
     ):
         raise ValueError("Invalid dynamics policy")
+    if p["cumulative_drift_meV_atom"] is not None:
+        number(p["cumulative_drift_meV_atom"], "cumulative_drift_meV_atom")
+        if p["ensemble"] != "NVE":
+            raise ValueError("Cumulative drift requires NVE")
     if not p["resident"] and (
         p["graph"] or p["ensemble"] != "NVE" or p["precision"] != "double"
     ):
@@ -72,6 +78,8 @@ def config(file):
         number(p[key], key)
         if p[key] <= 1:
             raise ValueError("Invalid stability margin")
+    if type(p["fixed_water"]) != bool:
+        raise ValueError("Expected boolean fixed_water")
     if type(p["resident"]) is not bool:
         raise ValueError("resident must be boolean")
     for k in {"study", "auto", "lmp", "plugin"} & p.keys():
@@ -182,17 +190,23 @@ def execute(p, out, gpu):
         )
     parent = index[p["start"]]
     current = parent.atoms.copy()
+    topology = None
+    if p["fixed_water"]:
+        from ..physics.water import infer_molecules
+
+        topology = infer_molecules(current)
     base = read(auto / "model" / passport["model"]["file"])
     if (
-        base["spec"]["family"] not in ("radial", "angular")
+        base["spec"]["family"] not in ("radial", "angular", "message")
         or not base["prior"]["periodic"]
     ):
-        raise ValueError("Choose a periodic radial or angular model")
+        raise ValueError("Choose a periodic radial, angular or message model")
     exe, plugin = Path(p["lmp"]), Path(p["plugin"])
     lib = plugin.with_name("libcompactmlff.so")
     protocol = dict(
         policy=p,
         volume_A3=current.get_volume(),
+        topology=[list(t) for t in topology] if topology else None,
         gpu=gpu,
         inputs=plan["files"],
         auto=sha256(auto / "CONTENTS.json"),
@@ -222,6 +236,8 @@ def execute(p, out, gpu):
         temperature=p["temperature_K"],
         seed=p["seed"],
     )
+    if p["graph"] == "auto":
+        args["graph"] = lammps.tune_graph(out, exe, plugin, active, current, args)
     if p["precision"] == "auto":
         args["mixed"] = lammps.select_precision(out, exe, plugin, active, current, args)
     volume = current.get_volume()
@@ -250,6 +266,7 @@ def execute(p, out, gpu):
         scaling[str(n)] = dict(
             atoms=row["atoms"], median=row["median"], rates=row["steps_per_second"]
         )
+    origin = None
     snapshots = []
     history = []
     previous = None
@@ -275,9 +292,22 @@ def execute(p, out, gpu):
             record.update(
                 temperature_K=md["temperature_K"], volume_ratio=md["volume_A3"] / volume
             )
+            if p["cumulative_drift_meV_atom"] is not None:
+                if origin is None:
+                    origin = md["initial_eV_atom"]
+                record["cumulative"] = 1000 * abs(md["final_eV_atom"] - origin)
+            if topology:
+                record["topology_error"] = water_check(suspect, topology)
             if not stable(md, volume, p):
                 status = "STOP_STABILITY"
+            elif record.get("topology_error"):
+                status = "STOP_TOPOLOGY"
             elif record["drift"] is not None and record["drift"] > p["drift_meV_atom"]:
+                status = "STOP_DRIFT"
+            elif (
+                "cumulative" in record
+                and record["cumulative"] > p["cumulative_drift_meV_atom"]
+            ):
                 status = "STOP_DRIFT"
             elif not after["trigger"]:
                 current = suspect
@@ -340,12 +370,22 @@ def execute(p, out, gpu):
                             )
                             last = lammps.endpoint(folder / "trial", current)
                             check = rev.inspect(last, parent, revised, p)
+                            if topology:
+                                record["trial_topology_error"] = water_check(
+                                    last, topology
+                                )
                             record.update(
                                 trial_end=check, trial_drift=test["drift_meV_atom"]
                             )
                             if (
                                 not check["trigger"]
+                                and not record.get("trial_topology_error")
                                 and stable(test, volume, p)
+                                and (
+                                    p["cumulative_drift_meV_atom"] is None
+                                    or test["drift_meV_atom"]
+                                    <= p["cumulative_drift_meV_atom"]
+                                )
                                 and (
                                     test["drift_meV_atom"] is None
                                     or test["drift_meV_atom"] <= p["drift_meV_atom"]
@@ -355,6 +395,7 @@ def execute(p, out, gpu):
                                 active = folder / "trial.cmlff"
                                 previous = folder / "trial/restart.bin"
                                 current = last
+                                origin = test["initial_eV_atom"]
                                 status = "REVISED"
         record.update(decision=status, active=sha256(active))
         write(folder / "decision.json", record)
@@ -385,6 +426,17 @@ def execute(p, out, gpu):
     return audit(out)
 
 
+def water_check(atoms, topology):
+    from ..physics.water import infer_molecules
+
+    try:
+        if infer_molecules(atoms) != tuple(map(tuple, topology)):
+            return "Water connectivity changed"
+    except ValueError as exc:
+        return str(exc)
+    return None
+
+
 def stable(row, volume, p):
     limit = p["max_volume_factor"]
     return (
@@ -409,6 +461,12 @@ def audit(out):
     labels = 0
     debit = 0.0
     status = "COMPLETED"
+    origin = None
+    graph = (
+        read(out / "tuning.json")["graph"]
+        if p.get("graph") == "auto"
+        else p.get("graph")
+    )
     calibrated = "calibration" in p
     groups = set()
     if calibrated:
@@ -424,6 +482,7 @@ def audit(out):
             "CONTINUE",
             "STOP_DRIFT",
             "STOP_STABILITY",
+            "STOP_TOPOLOGY",
             "STOP_BUDGET",
             "STOP_UNSUPPORTED",
             "ROLLBACK",
@@ -451,8 +510,40 @@ def audit(out):
                 args = md["key"]
                 drift = item["drift" if source == "md" else "trial_drift"]
                 passed = stable(md, protocol["volume_A3"], p)
+                if p.get("fixed_water"):
+                    from ase.io import read as read_dump
+
+                    atom = read_dump(
+                        folder / "end.dump",
+                        format="lammps-dump-text",
+                        specorder=["H", "O"],
+                    )
+                    error = water_check(atom, protocol["topology"])
+                    if source == "md" and (
+                        error != item["topology_error"]
+                        or (decision == "STOP_TOPOLOGY") != bool(error and passed)
+                    ):
+                        raise ValueError("Wrong water topology decision")
+                    if source == "trial" and (
+                        error != item["trial_topology_error"]
+                        or (error and decision == "REVISED")
+                    ):
+                        raise ValueError("Invalid revised topology")
+                if p.get("cumulative_drift_meV_atom") is not None:
+                    if origin is None or source == "trial":
+                        origin = md["initial_eV_atom"]
+                    cumulative = 1000 * abs(md["final_eV_atom"] - origin)
+                    if source == "md" and (
+                        item["cumulative"] != cumulative
+                        or (
+                            cumulative > p["cumulative_drift_meV_atom"]
+                            and decision not in ("STOP_DRIFT", "STOP_STABILITY")
+                        )
+                    ):
+                        raise ValueError("Invalid cumulative drift")
                 if (
                     args["ensemble"] != p["ensemble"]
+                    or args["graph"] != graph
                     or args["mixed"] != mixed
                     or args["previous"] != previous
                     or args["model"]

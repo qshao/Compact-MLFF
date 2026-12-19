@@ -1,10 +1,14 @@
 """Progressive, restartable AdamW training with a consistent reference curriculum."""
 
-import os, tempfile, time
+import os
+import tempfile
+import time
+
 import numpy as np
 import torch
-from .neural import Residual, graph, payload
+
 from ..physics.base import content_hash
+from .neural import Residual, graph, payload
 
 
 def atomic_save(path, record):
@@ -16,8 +20,18 @@ def atomic_save(path, record):
     os.replace(stream.name, path)
 
 
-def train(
-    path, spec, prior, train_data, synthetic, budget, seed, device, policy, contract
+def _attempt(
+    path,
+    spec,
+    prior,
+    train_data,
+    synthetic,
+    budget,
+    seed,
+    device,
+    policy,
+    contract,
+    retry,
 ):
     signature = content_hash(
         [contract, spec, prior, seed, [row["id"] for row in train_data + synthetic]]
@@ -60,6 +74,7 @@ def train(
         fraction = (epoch + 1) / total
         lr = (
             spec["lr"]
+            * (0.25**retry)
             * min(1.0, (epoch + 1) / 2)
             * (0.2 + 0.8 * np.cos(fraction * np.pi / 2) ** 2)
         )
@@ -81,19 +96,40 @@ def train(
             ]
             if stress is not None:
                 losses.append(((s - stress) / policy["stress_scale"]).square().mean())
+            if policy.get("physical_penalty", 0):
+                # Penalize residual force beyond the reference scale in the tail.
+                excess = torch.relu(
+                    f.norm(dim=1) - force.norm(dim=1) - policy["force_scale"]
+                )
+                losses.append(
+                    policy["physical_penalty"]
+                    * excess.square().mean()
+                    / policy["force_scale"] ** 2
+                )
             parts = torch.stack(losses)
             # Bounded inverse RMS balancing with stop-gradient.
             weights = parts.detach().clamp_min(0.01).rsqrt().clamp(0.25, 4.0)
-            loss = (parts * weights).sum() * records[j]["weight"] / len(index)
+            wt = records[j]["weight"]
+            if policy.get("curation") is not None:
+                if j < n:
+                    wt = 1 + (wt - 1) * fraction
+                else:
+                    wt *= max(0.0, 1.0 - fraction)
+            loss = (parts * weights).sum() * wt / len(index)
+            if not torch.isfinite(loss):
+                raise FloatingPointError("Nonfinite training loss")
             loss.backward()
             totals.append(loss.detach())
         norm = torch.nn.utils.clip_grad_norm_(
             net.parameters(), 2.0, error_if_nonfinite=True
         )
         opt.step()
+        if not all(torch.isfinite(x).all() for x in net.parameters()):
+            raise FloatingPointError("Nonfinite network update")
         history.append(
             dict(
                 epoch=epoch + 1,
+                retry=retry,
                 lr=float(lr),
                 loss=float(torch.stack(totals).sum()),
                 grad_norm=float(norm),
@@ -114,3 +150,37 @@ def train(
                 ),
             )
     return payload(net), history
+
+
+def train(
+    path, spec, prior, train_data, synthetic, budget, seed, device, policy, contract
+):
+    from ..study.storage import write
+
+    for retry in range(policy.get("retries", 0) + 1):
+        try:
+            return _attempt(
+                path,
+                spec,
+                prior,
+                train_data,
+                synthetic,
+                budget,
+                seed,
+                device,
+                policy,
+                contract,
+                retry,
+            )
+        except (FloatingPointError, RuntimeError) as exc:
+            if (
+                not isinstance(exc, FloatingPointError)
+                and "non-finite" not in str(exc).lower()
+            ):
+                raise
+            write(
+                path.with_suffix(f".{budget}.{retry}.failure.json"),
+                dict(error=str(exc), retry=retry, seed=seed),
+            )
+            if retry == policy.get("retries", 0):
+                raise

@@ -14,6 +14,7 @@
 #include "update.h"
 #include "utils.h"
 #include "version.h"
+#include <algorithm>
 #include <chrono>
 #ifdef PLUGIN_CUDA
 #include <cuda_runtime_api.h>
@@ -111,11 +112,15 @@ public:
     model = cmlff_load(arg[2], gpu, mode, 1);
     if (!model)
       error->one(FLERR, "Compact-MLFF load failed: {}", cmlff_error());
-    if (!cmlff_cutoff(model))
-      error->all(FLERR, "Require periodic radial or angular model");
+    int ranks;
+    MPI_Comm_size(world, &ranks);
+    if (!cmlff_global_cutoff(model) || (!cmlff_cutoff(model) && ranks != 1))
+      error->all(
+          FLERR,
+          "Require periodic model and a single rank for message passing");
     offsets.clear();
   }
-  double init_one(int, int) override { return cmlff_cutoff(model); }
+  double init_one(int, int) override { return cmlff_global_cutoff(model); }
   void init_style() override {
     if (strcmp(update->unit_style, "metal") ||
         strcmp(atom->atom_style, "atomic") || !domain->xperiodic ||
@@ -213,9 +218,18 @@ public:
     }
     f.resize(3 * total);
     double e, v[9];
-    if (cmlff_local(model, n, total, z.data(), atom->x[0],
-                    rebuild ? offsets.data() : nullptr, ids.data(), &e,
-                    f.data(), v))
+    if (!cmlff_cutoff(model)) {
+      // Complete graph on one rank. Periodic images come from the cell.
+      double h[9] = {domain->prd[0], 0, 0,          domain->xy,
+                     domain->prd[1], 0, domain->xz, domain->yz,
+                     domain->prd[2]};
+      std::fill(f.begin(), f.end(), 0.);
+      if (cmlff_compute(model, n, z.data(), atom->x[0], h, 1, &e, f.data(), v))
+        error->one(FLERR, "Compact global evaluation failed: {}",
+                   cmlff_error());
+    } else if (cmlff_local(model, n, total, z.data(), atom->x[0],
+                           rebuild ? offsets.data() : nullptr, ids.data(), &e,
+                           f.data(), v))
       error->one(FLERR, "Compact-MLFF evaluation failed: {}", cmlff_error());
     for (int i = 0; i < total; i++)
       for (int k = 0; k < 3; k++)
