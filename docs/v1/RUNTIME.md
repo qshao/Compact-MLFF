@@ -92,4 +92,4 @@ Double uses FP64 throughout. Mixed uses FP32 neural operations with double geome
 
 ## Cached CUDA execution
 
-Starting with rc9, GPU evaluation uploads the Verlet topology at each rebuild, then transfers coordinates and species for each new geometry. CUDA Thrust schedules the dependent passes on the same stream. Returning energies, forces and virials still synchronizes the call. Rebuild the shared library to use this path. The C ABI and existing exports are unchanged. See [measurements and the optional OpenMM comparison](ACCELERATORS.md).
+Starting with rc10, GPU evaluation uploads the Verlet topology at each rebuild, then transfers coordinates and species for each new geometry. CUDA Thrust schedules the dependent passes on the same stream. Returning energies, forces and virials still synchronizes the call. Rebuild the shared library to use this path. The C ABI and existing exports are unchanged. See [measurements and the optional OpenMM comparison](ACCELERATORS.md).

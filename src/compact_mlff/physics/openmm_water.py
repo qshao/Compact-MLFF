@@ -8,7 +8,6 @@ import numpy as np
 from ase import units
 from ase.calculators.calculator import Calculator, all_changes
 from compact_mlff.data.split import sha256
-from compact_mlff.resources import gpu_session
 from .base import PhysicsResult, content_hash
 from .water import infer_molecules, validate_molecules, validate_water, whole_positions
 
@@ -145,6 +144,8 @@ class OpenMMWater:
         validate_water(atoms)
         molecules = infer_molecules(atoms) if molecules is None else tuple(map(tuple,molecules))
         validate_molecules(atoms,molecules)
+        if self.recipe.platform == "CUDA":
+            from compact_mlff.resources import gpu_session
         with gpu_session() if self.recipe.platform == 'CUDA' else nullcontext():
             (context, _, system), rotation, order = self._context(atoms,molecules)
             context.setPositions((whole_positions(atoms,molecules)@rotation.T)[order]*.1*unit.nanometer)

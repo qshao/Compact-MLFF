@@ -5,8 +5,8 @@
 Rebuild [libcompactmlff](RUNTIME.md) in a new directory and point your application to the resulting shared library. Existing C ABI 1 callers and .cmlff files work unchanged. The following example targets an RTX A6000.
 
 ```bash
-compact-mlff study runtime-build build/rc9 --cuda --architecture 86 --compiler "$(command -v nvcc)"
-export CMLFF_LIBRARY="$PWD/build/rc9/libcompactmlff.so"
+compact-mlff study runtime-build build/rc10 --cuda --architecture 86 --compiler "$(command -v nvcc)"
+export CMLFF_LIBRARY="$PWD/build/rc10/libcompactmlff.so"
 ```
 
 Pass that path to Native or the runtime command. For a dynamically linked LAMMPS callback, ensure the dynamic loader resolves libcompactmlff.so to this build. Verify the path with ldd. The CPU path is unchanged. The CUDA backend caches the directed neighbor indices and periodic shifts. It refreshes them on a cell change, atom count change or displacement of at least 0.25 Å. Between rebuilds it transfers the new positions and species, reconstructs vectors in double precision and uses CUDA Thrust to schedule dependent work without a host barrier after each pass. Retrieving the results remains synchronous. The neighbor list is still constructed on the CPU.
