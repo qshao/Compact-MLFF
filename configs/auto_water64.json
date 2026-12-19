@@ -1,0 +1,1 @@
+{"epochs":[3,8,18],"seeds":[17,41,73],"repeats":30,"replicas":[1,2,8],"candidates":6,"attempts":12,"md":{"water":true,"steps":100,"stride":5,"dt_fs":0.25,"temperature_K":300,"max_drift_meV_atom":1.0}}

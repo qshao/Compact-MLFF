@@ -21,7 +21,15 @@ from .portable.adapters import catalog
 
 from .science.workflow import campaign, verify_campaign
 
+from .auto.workflow import automate, verify_auto
+from .auto.retime import retime
+from .auto.qualification import qualify
+
 __all__ = [
+    "automate",
+    "verify_auto",
+    "retime",
+    "qualify",
     "campaign",
     "verify_campaign",
     "ingest",

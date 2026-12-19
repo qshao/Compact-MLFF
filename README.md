@@ -7,7 +7,9 @@
 
 [First study](#first-study) · [Examples](#choose-an-example) · [Configuration](docs/v1/CONFIGURATION.md) · [Python API](docs/v1/API.md) · [GPU setup](docs/v1/GPU.md) · [FAQ](docs/v1/FAQ.md)
 
-**New in 1.0.0rc6** · [Grouped scientific campaigns](docs/v1/SCIENCE.md)
+**New in 1.0.0rc7** · [Automatic neural training](docs/v1/AUTO.md) · [64-water GPU pilot](docs/v1/AUTO_WATER64.md)
+
+**From 1.0.0rc6** · [Grouped scientific campaigns](docs/v1/SCIENCE.md)
 
 **From 1.0.0rc5** · [Import a dataset](docs/v1/PORTABLE.md) · [Compare acquisition policies](docs/v1/UNCERTAINTY.md) · [Results and limitations](docs/v1/RESULTS.md) · [Additional DFT labels](docs/v1/DFT_SUPERVISION.md)
 
@@ -116,10 +118,10 @@ The adaptive example creates an offline settings editor. Download the edited JSO
 
 ## Scientific scope
 
-Version **1.0.0rc6** is a research preview. No qualified potential is distributed. In an earlier water study a development winner missed the independent dimer force threshold. The small periodic replay showed no advantage for adaptive acquisition. See the [results and limitations](docs/v1/MANUSCRIPT.md) before interpreting a match.
+Version **1.0.0rc7** is a research preview. No qualified potential is distributed. In an earlier water study a development winner missed the independent dimer force threshold. The small periodic replay showed no advantage for adaptive acquisition. See the [results and limitations](docs/v1/MANUSCRIPT.md) before interpreting a match.
 
 - [Architecture](docs/v1/ARCHITECTURE.md), [plugin guide](docs/v1/PLUGINS.md) and [contributing](CONTRIBUTING.md)
 - [Engineering review](docs/v1/REVIEW.md), [third-party notices](THIRD_PARTY.md) and [citation metadata](CITATION.cff)
 - [Releases](https://github.com/qshao/Compact-MLFF/releases) and [issue tracker](https://github.com/qshao/Compact-MLFF/issues)
 
-For a downloaded wheel use `python -m pip install ./compact_mlff-1.0.0rc6-py3-none-any.whl`. The full source ZIP includes notebooks, tests and examples. GPU reference engines and native training packages require separate setup.
+For a downloaded wheel use `python -m pip install ./compact_mlff-1.0.0rc7-py3-none-any.whl`. The full source ZIP includes notebooks, tests and examples. GPU reference engines and native training packages require separate setup.

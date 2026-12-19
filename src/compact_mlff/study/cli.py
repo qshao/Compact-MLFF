@@ -17,10 +17,37 @@ def register(commands):
     sub = commands.add_parser(
         "study", help="Design, fit and inspect a compact force field"
     ).add_subparsers(dest="action", required=True)
-    sub.add_parser("plugins", help="List installed scoring policies without loading them")
-    ui = sub.add_parser("editor", help="Create a local settings editor from a study YAML")
+    sub.add_parser(
+        "plugins", help="List installed scoring policies without loading them"
+    )
+    ui = sub.add_parser(
+        "editor", help="Create a local settings editor from a study YAML"
+    )
     ui.add_argument("config", type=Path)
     ui.add_argument("output", type=Path)
+    qualify = sub.add_parser(
+        "qualify", help="Check a frozen neural campaign and independent evidence"
+    )
+    for key in ("study", "confirmation", "output"):
+        qualify.add_argument(key, type=Path)
+    timing = sub.add_parser(
+        "retime", help="Repeat finalist measurements on CPU without reselection"
+    )
+    for key in ("config", "study", "output"):
+        timing.add_argument(key, type=Path)
+    timing.add_argument("--blocks", type=int, default=6)
+    timing.add_argument("--repeats", type=int, default=50)
+    timing.add_argument("--resume", action="store_true")
+    for action in ("auto", "auto-worker"):
+        auto = sub.add_parser(
+            action, help="Search, distill and qualify compact neural models"
+        )
+        auto.add_argument("config", type=Path)
+        auto.add_argument("output", type=Path)
+        auto.add_argument("--policy", type=Path)
+        auto.add_argument("--gpu", type=int, choices=[0, 1])
+        auto.add_argument("--database", type=Path)
+        auto.add_argument("--resume", action="store_true")
     science = sub.add_parser(
         "science", help="Run grouped development qualification on stored data"
     )
@@ -29,7 +56,8 @@ def register(commands):
     science.add_argument("--policy", type=Path)
     science.add_argument("--resume", action="store_true")
     revision = sub.add_parser(
-        "revise", help="Compare uncertainty, dataset and model revisions on stored labels"
+        "revise",
+        help="Compare uncertainty, dataset and model revisions on stored labels",
     )
     revision.add_argument("config", type=Path)
     revision.add_argument("output", type=Path)
@@ -39,7 +67,9 @@ def register(commands):
     revision.add_argument("--attempts", type=int, default=0)
     revision.add_argument("--keep", type=int, default=4)
     revision.add_argument("--resume", action="store_true")
-    bench = sub.add_parser("benchmark", help="Compare four acquisition policies on stored labels")
+    bench = sub.add_parser(
+        "benchmark", help="Compare four acquisition policies on stored labels"
+    )
     bench.add_argument("config", type=Path)
     bench.add_argument("output", type=Path)
     bench.add_argument("--seeds", type=int, nargs="+", default=[17, 41, 73])
@@ -52,9 +82,13 @@ def register(commands):
     init = sub.add_parser("init", help="Create an editable example")
     init.add_argument("directory", type=Path)
     init.add_argument(
-        "--example", choices=["demo", "molecule", "geometry", "adaptive", "mixture"], default="demo"
+        "--example",
+        choices=["demo", "molecule", "geometry", "adaptive", "mixture"],
+        default="demo",
     )
-    gen = sub.add_parser("generate", help="Create a geometry-only shortlist from pool seeds")
+    gen = sub.add_parser(
+        "generate", help="Create a geometry-only shortlist from pool seeds"
+    )
     gen.add_argument("config", type=Path)
     gen.add_argument("output", type=Path)
     for name in ("plan", "run", "submit", "worker"):
@@ -79,12 +113,18 @@ def submit(args):
 
     root = project_root()
     cfg, _, plan = load_inputs(args.config)
-    if not plan["gpu"]:
+    if args.action != "auto" and not plan["gpu"]:
         raise ValueError("Use study run for a CPU study")
     if args.gpu not in {r["index"] for r in gpu_inventory()}:
         raise ValueError("GPU unavailable")
     busy = subprocess.check_output(
-        ["nvidia-smi", "-i", str(args.gpu), "--query-compute-apps=pid", "--format=csv,noheader"],
+        [
+            "nvidia-smi",
+            "-i",
+            str(args.gpu),
+            "--query-compute-apps=pid",
+            "--format=csv,noheader",
+        ],
         text=True,
     )
     if busy.strip():
@@ -116,17 +156,33 @@ def submit(args):
         "-m",
         "compact_mlff.cli",
         "study",
-        "worker",
+        "auto-worker" if args.action == "auto" else "worker",
         str(args.config.resolve()),
         str(out),
         "--gpu",
         str(args.gpu),
     ]
+    if args.action == "auto":
+        for key in ("policy", "database"):
+            value = getattr(args, key)
+            if value is not None:
+                cmd.extend(["--" + key, str(value.resolve())])
     if args.resume:
         cmd.append("--resume")
     subprocess.run(cmd, check=True)
     receipt = subprocess.check_output(
-        ["systemctl", "--user", "show", name, "-p", "SubState", "-p", "MainPID", "-p", "ExecStart"],
+        [
+            "systemctl",
+            "--user",
+            "show",
+            name,
+            "-p",
+            "SubState",
+            "-p",
+            "MainPID",
+            "-p",
+            "ExecStart",
+        ],
         text=True,
     )
     log.with_suffix(".submission").write_text(receipt)
@@ -134,6 +190,48 @@ def submit(args):
 
 
 def dispatch(args):
+    if args.action == "qualify":
+        from ..auto.qualification import qualify
+
+        return qualify(args.study, args.confirmation, args.output)
+    if args.action == "retime":
+        from ..auto.retime import retime
+
+        return retime(
+            args.config,
+            args.study,
+            args.output,
+            blocks=args.blocks,
+            repeats=args.repeats,
+            resume=args.resume,
+        )
+    if args.action == "verify" and (args.directory / "timing-results.json").exists():
+        from ..auto.retime import verify_timing
+
+        return verify_timing(args.directory)
+    if args.action in ("auto", "auto-worker"):
+        from ..auto.workflow import automate, settings
+
+        policy = read(args.policy) if args.policy else {}
+        settings(policy)
+        if args.action == "auto" and args.gpu is not None:
+            return submit(args)
+        if args.action == "auto-worker" and (
+            args.gpu is None or not os.environ.get("INVOCATION_ID")
+        ):
+            raise ValueError("Use study auto --gpu for persistent services")
+        return automate(
+            args.config,
+            args.output,
+            policy,
+            gpu=args.gpu,
+            resume=args.resume,
+            database=args.database,
+        )
+    if args.action in ("verify", "status") and (args.directory / "auto.json").exists():
+        from ..auto.workflow import verify_auto
+
+        return verify_auto(args.directory)
     if args.action == "science":
         from ..science.workflow import campaign
 
@@ -210,23 +308,39 @@ def dispatch(args):
     if args.action in ("run", "worker"):
         if args.action == "worker" and not os.environ.get("INVOCATION_ID"):
             raise ValueError("Use study submit for persistent GPU work")
-        return run(args.config, args.output.resolve(), getattr(args, "gpu", None), args.resume)
+        return run(
+            args.config, args.output.resolve(), getattr(args, "gpu", None), args.resume
+        )
     if args.action == "status":
         p = args.directory
+        if (p / "auto.lock").exists():
+            return dict(
+                completed=False,
+                round_trials=len(list(p.glob("round-*/*.json"))),
+                checkpoints=len(list(p.glob("checkpoints/*.pt"))),
+            )
         if (p / "protocol.json").exists() and "arms" in read(p / "protocol.json"):
             if (p / "science.json").exists() and (p / "CONTENTS.json").exists():
                 from ..science.workflow import verify_campaign
 
                 report = verify_campaign(p)
-                return dict(completed=True, labels=report["stored_calls"], selection=report["status"])
-            return dict(completed=False, stages=sorted(q.stem for q in p.glob("*.json")))
+                return dict(
+                    completed=True,
+                    labels=report["stored_calls"],
+                    selection=report["status"],
+                )
+            return dict(
+                completed=False, stages=sorted(q.stem for q in p.glob("*.json"))
+            )
         if not p.is_dir():
             raise ValueError("No study directory")
         return dict(
             completed=(p / "CONTENTS.json").exists(),
             labels=len(list(p.glob("labels/*/*/verified.json"))),
             iterations=len(list(p.glob("iteration-*/choice.json"))),
-            selection=read(p / "report.json")["status"] if (p / "report.json").exists() else None,
+            selection=read(p / "report.json")["status"]
+            if (p / "report.json").exists()
+            else None,
         )
     if args.action == "verify" and (args.directory / "revision.json").is_file():
         from ..uncertainty.report import verify_revision

@@ -16,16 +16,17 @@ from .potential import Potential
 from .grouped import metrics
 
 
-def physics(spec, valid, seed):
-    calc = Potential(spec)
+def physics(spec, valid, seed, *, calculator=None):
+    calc = Potential(spec) if calculator is None else calculator
+    precision = "float32" if getattr(calc, "single_precision", False) else "float64"
     a = valid[0].atoms
     periodic = spec["periodic"]
     results = {}
     if periodic:
-        check = numerical_checks(a, calc, seed=seed)
+        check = numerical_checks(a, calc, precision=precision, seed=seed)
         check.pop("stress")
         results["symmetry"] = check
-        results["stress"] = stress_consistency(a, calc)
+        results["stress"] = stress_consistency(a, calc, precision=precision)
     else:
         e, f = evaluate(a, calc)
         b = a.copy()
@@ -37,9 +38,7 @@ def physics(spec, valid, seed):
         ok = (
             abs(er - e) < 1e-7
             and abs(ep - e) < 1e-7
-            and np.allclose(
-                fr, np.column_stack((-f[:, 1], f[:, 0], f[:, 2])), rtol=0, atol=1e-6
-            )
+            and np.allclose(fr, np.column_stack((-f[:, 1], f[:, 0], f[:, 2])), rtol=0, atol=1e-6)
             and np.allclose(fp, f[::-1], rtol=0, atol=1e-6)
         )
         results["symmetry"] = dict(status="PASS" if ok else "FAIL")
@@ -67,11 +66,7 @@ def physics(spec, valid, seed):
         torque = (
             None
             if periodic
-            else float(
-                np.linalg.norm(
-                    np.cross(a.positions - a.positions.mean(0), force).sum(0)
-                )
-            )
+            else float(np.linalg.norm(np.cross(a.positions - a.positions.mean(0), force).sum(0)))
         )
         checks.append(
             dict(
@@ -107,12 +102,8 @@ def transfer(fits, pool, valid, arms, limits):
         if len({f.parent for f in other}) >= 2:
             choice, _ = rank(fits, other, arms, limits)
             arm = arms[choice]
-            rows = fits.errors(
-                [f for f in valid if f.system == name], fits.fit(other, arm), arm
-            )
-            results.append(
-                dict(held_system=name, choice=choice, **metrics(rows, limits))
-            )
+            rows = fits.errors([f for f in valid if f.system == name], fits.fit(other, arm), arm)
+            results.append(dict(held_system=name, choice=choice, **metrics(rows, limits)))
     return results
 
 
@@ -165,19 +156,16 @@ def explore(pool, excluded, models, seed, attempts):
     return [a for score, a in sorted(ranked, key=lambda x: -x[0])[:4]]
 
 
-def run_md(spec, frame, policy, seed):
+def run_md(spec, frame, policy, seed, *, calculator=None):
     a = frame.atoms.copy()
     water = policy["water"]
     topology = infer_molecules(a) if water else None
-    a.calc = Potential(spec)
+    a.calc = Potential(spec) if calculator is None else calculator
     mass = a.get_masses()[:, None]
     v = np.random.default_rng(seed).normal(size=(len(a), 3)) / np.sqrt(mass)
     v -= np.average(v, axis=0, weights=mass[:, 0])
     a.set_velocities(
-        v
-        * np.sqrt(
-            (3 * len(a) - 3) * units.kB * policy["temperature_K"] / np.sum(mass * v * v)
-        )
+        v * np.sqrt((3 * len(a) - 3) * units.kB * policy["temperature_K"] / np.sum(mass * v * v))
     )
     md = VelocityVerlet(a, policy["dt_fs"] * units.fs)
     rows = []
@@ -205,21 +193,15 @@ def run_md(spec, frame, policy, seed):
                 snapshots.append(a.copy())
                 if water:
                     pressure.append(
-                        float(
-                            -np.mean(a.get_stress(include_ideal_gas=True)[:3])
-                            / units.GPa
-                        )
+                        float(-np.mean(a.get_stress(include_ideal_gas=True)[:3]) / units.GPa)
                     )
     except (ValueError, FloatingPointError) as exc:
         failure = str(exc)
-    drift = (
-        drift_uncertainty(*np.array(rows).T[:3], len(a)) if len(rows) >= 10 else None
-    )
+    drift = drift_uncertainty(*np.array(rows).T[:3], len(a)) if len(rows) >= 10 else None
     passed = bool(
         failure is None
         and drift
-        and drift["max_total_energy_excursion_eV_per_atom"] * 1000
-        <= policy["max_drift_meV_atom"]
+        and drift["max_total_energy_excursion_eV_per_atom"] * 1000 <= policy["max_drift_meV_atom"]
     )
     result = dict(
         initial=frame.id,
@@ -237,9 +219,7 @@ def run_md(spec, frame, policy, seed):
         )
         if snapshots:
             result["water"] = water_observations(frame.atoms, snapshots, topology)
-            result["water"]["mean_instantaneous_pressure_GPa"] = float(
-                np.mean(pressure)
-            )
+            result["water"]["mean_instantaneous_pressure_GPa"] = float(np.mean(pressure))
             result["rdf"] = radial_distribution(
                 snapshots,
                 bins=60,
@@ -270,10 +250,6 @@ def water_observations(start, snapshots, topology):
                 pairs += int(np.sum(cos >= np.cos(np.deg2rad(30))))
         donors.append(pairs / len(oxygen))
         msd.append(
-            float(
-                np.mean(
-                    np.sum((a.positions[oxygen] - start.positions[oxygen]) ** 2, axis=1)
-                )
-            )
+            float(np.mean(np.sum((a.positions[oxygen] - start.positions[oxygen]) ** 2, axis=1)))
         )
     return dict(mean_donated_bonds=float(np.mean(donors)), oxygen_msd_A2=msd)

@@ -23,11 +23,7 @@ def locked(root):
 
 
 def snapshot(root, key):
-    if (
-        not isinstance(key, str)
-        or len(key) != 64
-        or any(c not in "0123456789abcdef" for c in key)
-    ):
+    if not isinstance(key, str) or len(key) != 64 or any(c not in "0123456789abcdef" for c in key):
         raise ValueError("Invalid version")
     path = root / key
     if content_hash(inventory(path)) != key:
@@ -65,7 +61,13 @@ def promote(root, run, data, policy):
     ):
         raise ValueError("Require matching stored development method")
     winner = passport["winner"]
-    if (run / "science.json").exists():
+    if (run / "auto.json").exists():
+        from ..auto.workflow import verify_auto
+
+        verify_auto(run)
+        source = {"files": read(run / "protocol.json")["inputs"]}
+        train_ids = winner["train_ids"]
+    elif (run / "science.json").exists():
         from ..science.workflow import verify_campaign
 
         verify_campaign(run)
@@ -78,9 +80,7 @@ def promote(root, run, data, policy):
     else:
         audit(run)
         source = read(run / "contract.json")["plan"]
-        train_ids = read(run / f"iteration-{winner['iteration']}" / "dataset.json")[
-            "train"
-        ]
+        train_ids = read(run / f"iteration-{winner['iteration']}" / "dataset.json")["train"]
     if plan["files"] != source["files"] or plan["domain"] != passport["domain"]:
         raise ValueError("Study differs from data manifest")
     cases = [f.atoms for f in frames if f.role == "valid"]
@@ -99,11 +99,7 @@ def promote(root, run, data, policy):
         for a in cases
     ]
     with locked(root):
-        state = (
-            read(root / "state.json")
-            if (root / "state.json").exists()
-            else dict(history=[])
-        )
+        state = read(root / "state.json") if (root / "state.json").exists() else dict(history=[])
         baseline = None
         if state["history"]:
             old = snapshot(root, state["history"][-1])
@@ -114,9 +110,7 @@ def promote(root, run, data, policy):
                 or prev["method"] != cfg["methods"]
                 or prev["settings"] != manifest["recipe"].get("settings", {})
             ):
-                raise ValueError(
-                    "Freeze validation, policy and method within a registry"
-                )
+                raise ValueError("Freeze validation, policy and method within a registry")
             with open_model(old / "model") as calc:
                 baseline = validate(calc, cases, checks)
             if baseline != prev["metrics"]:
@@ -155,8 +149,7 @@ def promote(root, run, data, policy):
         if (
             not failed
             and state["history"]
-            and inventory(root / state["history"][-1] / "model")
-            == inventory(root / key / "model")
+            and inventory(root / state["history"][-1] / "model") == inventory(root / key / "model")
             and read(root / state["history"][-1] / "manifest.json") == manifest
         ):
             key = state["history"][-1]

@@ -18,7 +18,7 @@ class BundleCalculator(Calculator):
         super().__init__()
         self.passport = passport
         self.engine = engine
-        if passport["model"]["family"] == "science":
+        if passport["model"]["family"] in ("science", "auto"):
             self.implemented_properties = list(engine.implemented_properties)
 
     def calculate(self, atoms=None, properties=("energy", "forces"), system_changes=all_changes):
@@ -40,10 +40,21 @@ def open_model(bundle, gpu=None):
     bundle = Path(bundle).resolve()
     passport = verify(bundle)
     meta = passport["model"]
-    if (meta["family"] in ("pair", "network", "science")) != (gpu is None):
+    if meta["family"] != "auto" and (meta["family"] in ("pair", "network", "science")) != (
+        gpu is None
+    ):
         raise ValueError("Specify --gpu for native neural models only")
     with device(gpu):
-        calc = BundleCalculator(passport, calculator(bundle / meta["file"], meta))
+        if meta["family"] == "auto":
+            from ..auto.neural import NeuralCalculator
+            from .storage import read
+
+            engine = NeuralCalculator(
+                read(bundle / meta["file"], meta["sha256"]), "cpu" if gpu is None else "cuda"
+            )
+        else:
+            engine = calculator(bundle / meta["file"], meta)
+        calc = BundleCalculator(passport, engine)
         try:
             yield calc
         finally:

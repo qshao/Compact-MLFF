@@ -62,3 +62,7 @@ See [portable studies](PORTABLE.md) for schemas and examples. The public namespa
 ## Grouped qualification campaigns
 
 See [campaign design and evidence](SCIENCE.md). Call compact_mlff.api.campaign(config, out, **policy) with a stored development study and a fresh directory. Call compact_mlff.api.verify_campaign(out) before opening an eligible model. The campaign uses CPU regression and cached labels. Only verified development winners can enter the separate confirmation path.
+
+## Automatic training
+
+See [automatic neural training](AUTO.md) for options. Use `api.automate(config, out, options, database=path)`, `api.verify_auto(out)`, `api.retime(config, out, timings, blocks=6, repeats=50)` and `api.qualify(out, confirmation, decision)`. Pass paths as pathlib.Path objects. Use api.open_model as a context manager for a successful bundle.

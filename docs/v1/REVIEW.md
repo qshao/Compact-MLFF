@@ -1,4 +1,4 @@
-# Release engineering review · 1.0.0rc6
+# Release engineering review · 1.0.0rc7
 
 The review covered the study lifecycle, data roles, extension points, restart records, portable installation, optional integrations, licensing and release contents. The findings below distinguish implemented safeguards from remaining work. This is a software review with regression tests. It does not certify the scientific accuracy of the estimators.
 
@@ -42,3 +42,7 @@ The [evidence summary](RESULTS.md) covers stored-data replay, matched acquisitio
 ## Scientific campaigns in 1.0.0rc6
 
 The [campaign](SCIENCE.md) uses a separate conservative model grid and development-only qualification protocol. Its tests cover isolated dipoles, periodic stress, selection independence from validation labels, grouped replay, model reload, reference overlap rejection, interrupted stages, regression gates, budget checks and altered evidence. The numerical consistency checks cannot establish equilibrium or transfer to new thermodynamic states.
+
+## Automatic training in 1.0.0rc7
+
+Tests exercise parameter limits, interrupted training, immutable inputs, teacher ancestry, disjoint groups, selection under perturbed validation labels, withheld export, model reload, conservative derivatives, timing and independent confirmation with a synthetic potential. The [GPU pilot](AUTO_WATER64.md) used stored labels. Optional native teachers require separate integration testing.
