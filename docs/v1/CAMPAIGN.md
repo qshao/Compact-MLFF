@@ -91,15 +91,15 @@ Run with `mpiexec -n 2 "$CMLFF_LMP" -in run.in` for two CPU ranks. For a CUDA bu
 
 The plugin requires full periodicity, metal units, atomic style, Newton pair communication, all atoms included and no exclusions. It returns global potential energy and virial. It rejects per-atom tallies, hybrid styles and message-passing models. Each rank computes contributions from its own central atoms and LAMMPS returns ghost forces to their owners. The CUDA path keeps the list on the device between rebuilds, reuses coordinate storage and fuses buffer initialization. LAMMPS still integrates on the host and builds the binned neighbor lists. Each step transfers coordinates and returns results. Fully device-resident integration and multi-GPU scaling remain unverified.
 
-### Measured CPU scaling
+### Measured CPU and GPU scaling
 
-The archived 64-water system and its eightfold periodic replica ran with one thread per MPI rank. Median steps per second across three 50-step blocks after ten warmup steps follow. The sample is too short to extrapolate to sustained performance.
+The archived 64-water system and its eightfold periodic replica ran with one thread per MPI rank. The GPU column used one MPI rank and physical GPU 1, an RTX A6000. Median steps per second across three 50-step blocks after ten warmup steps follow. The sample is too short to extrapolate to sustained performance.
 
-| Model | Atoms | One rank | Two ranks |
-|---|---:|---:|---:|
-| Radial | 192 | 203.14 | 350.13 |
-| Angular | 192 | 97.22 | 168.23 |
-| Radial | 1,536 | 28.20 | 57.45 |
-| Angular | 1,536 | 13.91 | 27.86 |
+| Model | Atoms | CPU one rank | CPU two ranks | CUDA one rank |
+|---|---:|---:|---:|---:|
+| Radial | 192 | 203.14 | 350.13 | 1,932.68 |
+| Angular | 192 | 97.22 | 168.23 | 984.10 |
+| Radial | 1,536 | 28.20 | 57.45 | 471.26 |
+| Angular | 1,536 | 13.91 | 27.86 | 282.61 |
 
-Against the separate serial CPU evaluator the maximum initial deviations were below 4e-14 eV/atom, 8.1e-14 eV/Å and 6e-11 bar. These tests use the same model weights. The earlier [CUDA timing](ACCELERATORS.md) measured the callback and does not establish plugin throughput.
+Against the separate serial CPU evaluator the maximum initial deviations were below 4e-14 eV/atom, 8.2e-14 eV/Å and 6e-11 bar. After 160 steps, the maximum coordinate difference from the one-rank CPU trajectory was below 4e-14 Å. These tests use the same model weights. The earlier [CUDA timing](ACCELERATORS.md) measured the callback and does not establish plugin throughput.
