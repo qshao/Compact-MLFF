@@ -12,6 +12,7 @@ The Linux Python 3.11 [wheel inventory](docs/v1/requirements-linux-py311.txt) re
 |---|---|---|
 | MACE v0.3.17, GPUMD 5.9.1 | MIT and LGPL-3.0-or-later respectively, additional component notices can apply | External research installations only |
 | LES fadfb0ca3b89ed371e5de6b383f4425defabd4a8 | No clear grant identified in the inspected checkout | No code or weights shipped. Resolve permissions before any redistribution |
+| torch-pme 0.6.0 and s-dftd3 1.7.0 | BSD-3-Clause and LGPL-3.0-or-later respectively | Optional, installed separately for the latent water study |
 | GPU4PySCF/PySCF, Quantum ESPRESSO, xTB, LAMMPS | Separate programs with version-specific builds, libraries and parameter files | Project adapters and an example profile supplied |
 | CUDA, HPC SDK, containers, Torch, OpenMM, Calorine | Separate runtime terms and hardware constraints | Outside the base installation |
 | External water data, trajectories, labels, checkpoints | Source and model rights vary by artifact | Excluded, examples generate synthetic inputs locally |

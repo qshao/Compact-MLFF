@@ -2,6 +2,8 @@
 
 These development tools use stored labels, a single GPU for resident MD and separate model formats. Keep independent confirmation and final data outside these commands.
 
+See the [learned dispersion experiment](LATENT_WATER.md) for the optional periodic water model and controlled comparisons.
+
 ## Compare changes to training data
 
 From the source tree, after installing the package, run this synthetic Morse example.
