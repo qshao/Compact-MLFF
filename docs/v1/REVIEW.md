@@ -1,4 +1,4 @@
-# Release engineering review · 1.0.0rc10
+# Release engineering review · 1.0.0rc11
 
 The review covered the study lifecycle, data roles, extension points, restart records, portable installation, optional integrations, licensing and release contents. The findings below distinguish implemented safeguards from remaining work. This is a software review with regression tests. It does not certify the scientific accuracy of the estimators.
 
@@ -54,3 +54,7 @@ The initial minimum-image implementation rejected a small periodic fixture. The 
 ## Acceleration checks in 1.0.0rc10
 
 The CUDA path retains indices and image shifts until neighbor-list invalidation and reconstructs edge vectors on device. The OpenMM adapter assembles each water molecule in one periodic image before evaluating exceptions. This changes the physics fingerprint. Recheck old reference energies and residuals if molecules crossed periodic boundaries. The [cuPotential test](ACCELERATORS.md) uses a separate process and keeps the original physical model and numerical limits fixed.
+
+## Monitored campaigns in 1.0.0rc11
+
+The pair plugin and the development revision controller are opt-in. The [campaign guide](CAMPAIGN.md) records supported models, timing scope, restart behavior and scientific limits. The two-rank CPU checks cover global energy, ghost forces and configurational pressure. CUDA plugin execution, multi-GPU performance and new QE acquisitions require separate evidence.

@@ -184,3 +184,50 @@ def test_isolated(tmp_path, lib):
         a.pbc = [True, False, True]
         with pytest.raises(ValueError):
             a.get_forces()
+
+
+@pytest.mark.parametrize("family", ["radial", "angular", "message"])
+def test_domain_reverse_communication(lib, tmp_path, family):
+    """Split a triangle between ranks and sum ghost contributions by atom ID."""
+    import ctypes as ct
+
+    path = export_model(model(family), tmp_path / "domain.cmlff")
+    a = sample()
+    with Native(path, lib) as calc:
+        a.calc = calc
+        call = calc.lib.cmlff_local
+        integer = ct.c_int
+        ip = ct.POINTER(integer)
+        dp = ct.POINTER(ct.c_double)
+        call.argtypes = [ct.c_void_p, integer, integer, ip, dp, ip, ip, dp, dp, dp]
+        force = np.zeros((3, 3))
+        virial = np.zeros(9)
+        energy = 0.0
+        for order, owned in [([0, 1, 2], 2), ([2, 0, 1], 1)]:
+            off = (integer * (owned + 1))(*range(0, 2 * owned + 1, 2))
+            idx = (integer * (2 * owned))(
+                *[j for i in range(owned) for j in range(3) if j != i]
+            )
+            z = (integer * 3)(*a.numbers[order])
+            x = (ct.c_double * 9)(*a.positions[order].ravel())
+            e = ct.c_double()
+            f, v = (ct.c_double * 9)(), (ct.c_double * 9)()
+            args = (calc.handle, owned, 3, z, x)
+            outputs = (ct.byref(e), f, v)
+            assert call(*args, None, None, *outputs) != 0
+            result = call(*args, off, idx, *outputs)
+            if family == "message":
+                assert result != 0
+                return
+            assert result == 0
+            assert call(*args, None, None, *outputs) == 0
+            energy += e.value
+            force[order] += np.array(f).reshape(3, 3)
+            virial += np.array(v)
+        assert abs(energy - a.get_potential_energy()) < 1e-10
+        np.testing.assert_allclose(force, a.get_forces(), atol=1e-10)
+        np.testing.assert_allclose(
+            -virial.reshape(3, 3) / a.get_volume(),
+            a.get_stress(voigt=False),
+            atol=1e-10,
+        )

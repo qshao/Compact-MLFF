@@ -205,6 +205,10 @@ struct cmlff_context {
     std::copy(h, h + 9, cell.begin());
     anchor.assign(x, x + 3 * n);
   }
+  int local_size = -1, total_size = -1;
+  std::vector<Result> res;
+  std::vector<Edge> edges;
+  std::vector<Site> site;
   void run(int n, const int *elements, const double *x, const double *h, int p,
            double *energy, double *f, double *v) {
     require(p == m.periodic && n > 0 && n <= 40000 && elements && x && h &&
@@ -225,8 +229,16 @@ struct cmlff_context {
       require(p ? long(count[i]) * m.count[0] == long(count[0]) * m.count[i]
                 : count[i] == m.count[i],
               "Wrong composition");
+    if (local_size != -1) {
+      anchor.clear();
+      local_size = -1;
+    }
     neighbors(n, x, h);
-    std::vector<Result> res(n);
+    evaluate_list(n, z, x, energy, f, v);
+  }
+  void evaluate_list(int n, const std::vector<int> &z, const double *x,
+                     double *energy, double *f, double *v) {
+    res.assign(z.size(), Result{});
     double sum = 0;
 #ifdef USE_CUDA
     if (gpu) {
@@ -240,12 +252,13 @@ struct cmlff_context {
             links[t] = {i, p.j, 0, 0, {p.shift[0], p.shift[1], p.shift[2]}};
           }
       }
-      evaluate(buffer, m, z, x, uploaded ? nullptr : &links, res.data(), sum);
+      evaluate(buffer, m, z, x, uploaded ? nullptr : &links, res.data(), sum,
+               n);
       uploaded = true;
     } else
 #endif
     {
-      std::vector<Edge> edges(pairs.size());
+      edges.resize(pairs.size());
 
       int bad = 0;
 #pragma omp parallel for num_threads(threads) reduction(| : bad)
@@ -260,7 +273,7 @@ struct cmlff_context {
             bad = 1;
         }
       require(!bad, "Atomic overlap");
-      std::vector<Site> site(n);
+      site.assign(n, Site{});
 #pragma omp parallel for num_threads(threads)
       for (int i = 0; i < n; ++i) {
         for (int t = start[i]; t < start[i + 1]; ++t)
@@ -288,7 +301,7 @@ struct cmlff_context {
     *energy = sum + n * m.offset;
     require(std::isfinite(*energy), "Invalid energy");
     std::fill(v, v + 9, 0.);
-    for (int i = 0; i < n; ++i) {
+    for (size_t i = 0; i < z.size(); ++i) {
       for (int k = 0; k < 3; ++k) {
         f[3 * i + k] = res[i].force[k];
         require(std::isfinite(f[3 * i + k]), "Invalid force");
@@ -341,4 +354,67 @@ unsigned long long cmlff_device_bytes(const cmlff_context *c) {
     return allocated(c->buffer);
 #endif
   return 0;
+}
+
+double cmlff_cutoff(const cmlff_context *c) {
+  return c && c->m.periodic && c->m.angular != 2 ? c->m.cutoff : 0.;
+}
+int cmlff_composition(const cmlff_context *c, const int *counts) {
+  if (!c || !counts)
+    return -1;
+  auto &m = c->m;
+  for (int k = 1; k <= 118; k++) {
+    int i = int(std::find(m.z, m.z + m.ns, k) - m.z);
+    if (i == m.ns ? counts[k] != 0
+                  : (counts[k] <= 0 || 1LL * counts[k] * m.count[0] !=
+                                           1LL * counts[m.z[0]] * m.count[i]))
+      return -1;
+  }
+  return 0;
+}
+int cmlff_local(cmlff_context *c, int owned, int total, const int *elements,
+                const double *x, const int *off, const int *idx, double *energy,
+                double *f, double *v) {
+  try {
+    require(cmlff_cutoff(c) > 0 && owned > 0 && owned <= total &&
+                total <= 2000000 && elements && x && energy && f && v,
+            "Invalid domain or unsupported model");
+    std::vector<int> z(total);
+    for (int i = 0; i < total; i++) {
+      z[i] = int(std::find(c->m.z, c->m.z + c->m.ns, elements[i]) - c->m.z);
+      require(z[i] < c->m.ns, "Unknown species");
+      for (int k = 0; k < 3; k++)
+        require(std::abs(x[3 * i + k]) < 1e9, "Invalid coordinate");
+    }
+    if (off) {
+      c->local_size = -1;
+      c->anchor.clear();
+      require(off[0] == 0 && off[owned] >= 0 && off[owned] <= 20000000 &&
+                  (!off[owned] || idx),
+              "Invalid neighbor count");
+      c->start.assign(off, off + owned + 1);
+      c->pairs.clear();
+      for (int i = 0; i < owned; i++) {
+        require(off[i] <= off[i + 1] && off[i + 1] <= off[owned],
+                "Invalid row");
+        for (int j = off[i]; j < off[i + 1]; j++) {
+          require(idx[j] >= 0 && idx[j] < total && idx[j] != i,
+                  "Invalid neighbor");
+          c->pairs.push_back({idx[j], {}});
+        }
+      }
+      c->local_size = owned;
+      c->total_size = total;
+#ifdef USE_CUDA
+      c->uploaded = false;
+#endif
+    }
+    require(c->local_size == owned && c->total_size == total,
+            "Missing domain rebuild");
+    c->evaluate_list(owned, z, x, energy, f, v);
+    return 0;
+  } catch (const std::exception &e) {
+    error = e.what();
+    return -1;
+  }
 }

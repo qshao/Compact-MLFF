@@ -1,0 +1,201 @@
+"""Checked LAMMPS segments and repeatable strong/size scaling measurements."""
+
+import os
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+import numpy as np
+from ase.io import read as atoms_read
+from ase.io import write as atoms_write
+
+from ..data.split import sha256
+from ..physics.cache import structure_hash
+from ..study.schema import number
+from ..study.storage import inventory, read, write
+from .bridge import Native
+
+
+def tools(exe, plugin):
+    lib = plugin.with_name("libcompactmlff.so")
+    if not re.fullmatch(r"[A-Za-z0-9_./+-]+", str(plugin)):
+        raise ValueError("Use a plugin path without LAMMPS metacharacters")
+    if not os.access(exe, os.X_OK):
+        raise ValueError("Executable LAMMPS required")
+    return {p.name: sha256(p) for p in (exe, plugin, lib)}
+
+
+def segment(
+    folder,
+    exe,
+    plugin,
+    model,
+    atoms,
+    *,
+    gpu,
+    steps,
+    dt,
+    seed,
+    temperature,
+    previous=None,
+    blocks=1,
+    warmup=0,
+    mpi=None,
+    ranks=1,
+):
+    """One NVE segment. Store complete restart state. Compare the first step to CPU."""
+    for val in (steps, blocks, ranks, seed):
+        number(val, "integer execution parameter", True)
+    if type(warmup) != int or warmup < 0:
+        raise ValueError("Invalid warmup")
+    number(dt, "dt")
+    number(temperature, "temperature")
+    folder = Path(folder)
+    symbols = sorted(set(atoms.get_chemical_symbols()))
+    if (
+        not atoms.pbc.all()
+        or np.any(np.triu(atoms.cell.array, 1) != 0)
+        or np.any(atoms.cell.array.diagonal() <= 0)
+    ):
+        raise ValueError("Require a periodic restricted LAMMPS cell")
+    if gpu is not None and ranks != 1:
+        raise ValueError(
+            "Use an external rank-specific GPU launcher for distributed CUDA"
+        )
+    key = dict(
+        binary=tools(exe, plugin),
+        model=sha256(model),
+        structure=structure_hash(atoms),
+        gpu=gpu,
+        steps=steps,
+        dt=dt,
+        seed=seed,
+        temperature=temperature,
+        blocks=blocks,
+        warmup=warmup,
+        ranks=ranks,
+        previous=sha256(previous) if previous else None,
+    )
+    done = folder / "segment.json"
+    if done.exists():
+        item = read(done)
+        files = inventory(folder)
+        files.pop("segment.json")
+        if item["key"] != key or files != item["files"]:
+            raise ValueError("Changed LAMMPS segment")
+        return item
+    folder.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(model, folder / "model.cmlff")
+    if previous:
+        shutil.copyfile(previous, folder / "previous.bin")
+        load = "read_restart previous.bin"
+    else:
+        atoms_write(
+            folder / "atoms.data",
+            atoms,
+            format="lammps-data",
+            masses=True,
+            specorder=symbols,
+        )
+        load = "read_data atoms.data"
+    cmd = [str(exe), "-in", "run.in", "-log", "none"]
+    if ranks != 1:
+        cmd = [str(mpi), "-n", str(ranks), *cmd]
+    init = "" if previous else f"velocity all create {temperature} {seed} mom yes"
+    script = (
+        f"""plugin load {plugin}
+units metal
+atom_style atomic
+{load}
+pair_style compactmlff {"cpu" if gpu is None else "cuda"}
+pair_coeff * * model.cmlff {" ".join(symbols)}
+neighbor 0.5 bin
+neigh_modify every 1 delay 0 check yes
+timestep {dt * 0.001}
+thermo {steps}
+thermo_style custom step pe etotal pxx pyy pzz pxy pxz pyz
+thermo_modify format float %.17g
+run 0
+write_dump all custom initial.dump id type x y z fx fy fz modify sort id format float %.17g
+{init}
+fix integrate all nve
+run {warmup}
+"""
+        + f"run {steps}\n" * blocks
+        + """write_dump all custom end.dump id type x y z vx vy vz modify sort id format float %.17g
+write_restart restart.bin
+"""
+    )
+    (folder / "run.in").write_text(script)
+    env = dict(os.environ, OMP_NUM_THREADS="1")
+    if gpu is None:
+        env["CUDA_VISIBLE_DEVICES"] = ""
+    with (folder / "run.log").open("w") as out:
+        subprocess.run(
+            cmd, cwd=folder, env=env, stdout=out, stderr=subprocess.STDOUT, check=True
+        )
+    text = (folder / "run.log").read_text()
+    rows = np.asarray(
+        [
+            list(map(float, line.split()))
+            for line in text.splitlines()
+            if len(line.split()) == 9 and line.split()[0].isdigit()
+        ]
+    )
+    rates = list(map(float, re.findall(r"([\d.eE+-]+) timesteps/s", text)))[-blocks:]
+    if (
+        len(rates) != blocks
+        or min(rates) <= 0
+        or len(rows) < 3
+        or not np.isfinite(rows).all()
+        or rows[-1, 0] - rows[0, 0] != steps * blocks + warmup
+        or "Total wall time" not in text
+    ):
+        raise ValueError("Incomplete dynamics")
+    initial = atoms_read(
+        folder / "initial.dump", format="lammps-dump-text", specorder=symbols
+    )
+    actual = initial.get_forces()
+    with Native(model, plugin.with_name("libcompactmlff.so")) as calc:
+        initial.calc = calc
+        diff = float(abs(initial.get_forces() - actual).max())
+        de = float(abs(initial.get_potential_energy() - rows[0, 1]) / len(atoms))
+        dp = (
+            None
+            if previous
+            else float(
+                abs(
+                    -initial.get_stress()[[0, 1, 2, 5, 4, 3]] * 1.6021765e6
+                    - rows[0, 3:]
+                ).max()
+            )
+        )
+    if (
+        not np.isfinite(diff)
+        or diff > 1e-7
+        or de > 1e-8
+        or (dp is not None and dp > 1e-4)
+    ):
+        raise ValueError(f"LAMMPS parity failed {de} {diff} {dp}")
+    result = dict(
+        key=key,
+        files=inventory(folder),
+        force_error=diff,
+        energy_error=de,
+        pressure_error_bar=dp,
+        steps_per_second=rates,
+        median=float(np.median(rates)),
+        atoms=len(atoms),
+        drift_meV_atom=float(1000 * abs(rows[-1, 2] - rows[1, 2]) / len(atoms)),
+    )
+    write(done, result)
+    return result
+
+
+def endpoint(folder, atoms):
+    return atoms_read(
+        folder / "end.dump",
+        format="lammps-dump-text",
+        specorder=sorted(set(atoms.get_chemical_symbols())),
+    )

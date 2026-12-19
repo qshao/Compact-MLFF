@@ -1,0 +1,368 @@
+"""Unified LAMMPS development campaign for verified automatic search winners."""
+
+import fcntl
+from math import isclose
+from pathlib import Path
+
+from ase.io import write as export
+
+from ..auto.measure import errors
+from ..auto.workflow import automate, settings, verify_auto
+from ..data.split import sha256
+from ..physics.base import content_hash
+from ..study.bundle import device
+from ..study.chemistry import geometry_key
+from ..study.inputs import load_inputs
+from ..study.schema import fields, number, read_config
+from ..study.storage import inventory, read, verify, write
+from . import lammps
+from . import revision as rev
+from .bridge import Native
+
+
+def config(file):
+    raw = read_config(file)
+    keys = ["study", "lmp", "plugin", "start", "radius", "spread_meV_A"]
+    defaults = dict(
+        segments=3,
+        steps=50,
+        dt_fs=0.25,
+        temperature_K=300,
+        seed=37123,
+        drift_meV_atom=1.0,
+        attempts=4,
+        displacement_A=0.05,
+        min_contact_A=0.5,
+        epochs=5,
+        max_labels=0,
+        max_cost=0,
+        replicas=[],
+        blocks=3,
+    )
+    fields(raw, keys, [*defaults, "reference", "auto", "search"])
+    if ("auto" in raw) == ("search" in raw):
+        raise ValueError("Specify one frozen auto directory or inline search policy")
+    if "search" in raw and settings(raw["search"])["native_threads"]:
+        raise ValueError("For native-timed search run study auto first")
+    p = {**defaults, **raw}
+    for k in {"study", "auto", "lmp", "plugin"} & p.keys():
+        p[k] = str((Path(file).resolve().parent / p[k]).resolve())
+    for k in ["segments", "steps", "seed", "attempts", "epochs", "blocks"]:
+        number(p[k], k, True)
+    for k in [
+        "radius",
+        "spread_meV_A",
+        "dt_fs",
+        "temperature_K",
+        "min_contact_A",
+        "displacement_A",
+        "drift_meV_atom",
+    ]:
+        number(p[k], k)
+    if (
+        not 0.01 <= p["displacement_A"] <= 0.5
+        or p["min_contact_A"] < 0.35
+        or p["seed"] >= 900000000
+    ):
+        raise ValueError("Invalid seed or displacement/contact limits")
+    if not isinstance(p["replicas"], list) or any(
+        type(n) != int or not 1 <= n <= 8 for n in p["replicas"]
+    ):
+        raise ValueError("Invalid cubic replica counts")
+    if "reference" in p:
+        number(p["max_labels"], "max_labels", True)
+        number(p["max_cost"], "max_cost")
+    elif p["max_labels"] != 0 or p["max_cost"] != 0:
+        raise ValueError("Require a reference for a nonzero budget")
+    return p
+
+
+def run(file, out, gpu=None, resume=False):
+    p = config(file)
+    out = Path(out).resolve()
+    if "auto" in p and out.is_relative_to(Path(p["auto"])):
+        raise ValueError("Keep outputs outside the frozen automatic study")
+    if resume and not (
+        (out / "protocol.json").exists() or (out / "request.json").exists()
+    ):
+        raise ValueError("Missing campaign checkpoint")
+    out.mkdir(parents=True, exist_ok=resume)
+    with (out / "campaign.lock").open("a") as lock, device(gpu):
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        write(out / "request.json", dict(policy=p, gpu=gpu))
+        if "search" in p:
+            search = out / "search"
+            if not (search / "CONTENTS.json").exists():
+                automate(
+                    p["study"],
+                    search,
+                    p["search"],
+                    gpu=gpu,
+                    resume=(search / "protocol.json").exists(),
+                )
+            p = dict(p, auto=str(search))
+        return execute(p, out, gpu)
+
+
+def execute(p, out, gpu):
+    auto = Path(p["auto"])
+    result = verify_auto(auto)
+    source = read(auto / "protocol.json")
+    cfg, frames, plan = load_inputs(p["study"], check_engines=False)
+    if (
+        not result["winner"]
+        or source["inputs"] != plan["files"]
+        or cfg["scope"] != "development"
+    ):
+        raise ValueError("Need matching development study and winner")
+    passport = verify(auto / "model")
+    index = {f.id: f for f in frames}
+    train = [index[k] for k in source["train"]]
+    tune = [index[k] for k in source["tune"]]
+    if p["start"] == "first" and train:
+        p = dict(p, start=train[0].id)
+    if (
+        p["start"] not in source["train"]
+        or not tune
+        or any(f.role != "pool" for f in train + tune)
+        or {f.parent for f in train} & {f.parent for f in tune}
+        or len({f.parent for f in train}) < 2
+        or source["train"] != passport["winner"]["train_ids"]
+    ):
+        raise ValueError(
+            "Require disjoint training and tuning groups and a training start"
+        )
+    parent = index[p["start"]]
+    current = parent.atoms.copy()
+    base = read(auto / "model" / passport["model"]["file"])
+    if (
+        base["spec"]["family"] not in ("radial", "angular")
+        or not base["prior"]["periodic"]
+    ):
+        raise ValueError("Choose a periodic radial or angular model")
+    exe, plugin = Path(p["lmp"]), Path(p["plugin"])
+    lib = plugin.with_name("libcompactmlff.so")
+    protocol = dict(
+        policy=p,
+        gpu=gpu,
+        inputs=plan["files"],
+        auto=sha256(auto / "CONTENTS.json"),
+        tools=lammps.tools(exe, plugin),
+        code={
+            str(f.relative_to(Path(__file__).parents[1])): sha256(f)
+            for f in Path(__file__).parents[1].rglob("*.py")
+        },
+    )
+    write(out / "protocol.json", protocol)
+    if (out / "CONTENTS.json").exists():
+        return audit(out)
+    book = rev.ledger(out, p, cfg, train, gpu)
+    active = out / "initial.cmlff"
+    rev.payload(active, base)
+    args = dict(
+        gpu=gpu,
+        steps=p["steps"],
+        dt=p["dt_fs"],
+        temperature=p["temperature_K"],
+        seed=p["seed"],
+    )
+    scaling = {}
+    for n in p["replicas"]:
+        if len(current) * n**3 > 40000:
+            raise ValueError("Replica exceeds native parity capacity")
+        row = lammps.segment(
+            out / f"scale-{n}",
+            exe,
+            plugin,
+            active,
+            current.repeat(n),
+            **args,
+            blocks=p["blocks"],
+            warmup=10,
+        )
+        scaling[str(n)] = dict(
+            atoms=row["atoms"], median=row["median"], rates=row["steps_per_second"]
+        )
+    history = []
+    previous = None
+    risk = rev.monitor(train, cfg)
+    seen = [geometry_key(f.atoms) for f in frames]
+    status = "COMPLETED"
+    for i in range(p["segments"]):
+        folder = out / f"round-{i}"
+        folder.mkdir(exist_ok=True)
+        before = rev.inspect(current, parent, risk, p)
+        record = dict(start=before, model=sha256(active), round=i)
+        status = "CONTINUE"
+        suspect = current
+        if not before["trigger"]:
+            md = lammps.segment(
+                folder / "md", exe, plugin, active, current, **args, previous=previous
+            )
+            suspect = lammps.endpoint(folder / "md", current)
+            after = rev.inspect(suspect, parent, risk, p)
+            record.update(end=after, drift=md["drift_meV_atom"], rate=md["median"])
+            if record["drift"] > p["drift_meV_atom"]:
+                status = "STOP_DRIFT"
+            elif not after["trigger"]:
+                current = suspect
+                previous = folder / "md/restart.bin"
+        if status == "CONTINUE" and (before["trigger"] or record["end"]["trigger"]):
+            options = rev.propose(suspect, parent, risk, p, seen.copy(), p["seed"] + i)
+            rev.shortlist(folder, options)
+            status = "STOP_UNSUPPORTED"
+            if book and options:
+                b, _ = options[0]
+                if (
+                    len(book.used) >= p["max_labels"]
+                    or book.debit + len(b) * p["reference"]["cost"] > p["max_cost"]
+                ):
+                    status = "STOP_BUDGET"
+                else:
+                    acquired = rev.acquire(book, b, parent, risk)
+                    export(folder / "addition.extxyz", acquired.atoms, format="extxyz")
+                    write(
+                        folder / "geometry.json",
+                        dict(
+                            numbers=b.numbers.tolist(),
+                            positions=b.positions.tolist(),
+                            cell=b.cell.array.tolist(),
+                            group=parent.parent,
+                        ),
+                    )
+                    train.append(acquired)
+                    seen.append(geometry_key(b))
+                    record.update(acquired=acquired.id)
+                    with Native(active, lib) as calc:
+                        old = errors(calc, tune, cfg["accuracy"])
+                    new = rev.retrain(
+                        folder, base, train, tune, lib, cfg, p, p["seed"] + i
+                    )
+                    record.update(incumbent=old, candidate=new)
+                    status = "ROLLBACK"
+                    if rev.improves(old, new):
+                        revised = rev.monitor(train, cfg)
+                        support = rev.inspect(suspect, parent, revised, p)
+                        record["recheck"] = support
+                        if not support["trigger"]:
+                            test = lammps.segment(
+                                folder / "trial",
+                                exe,
+                                plugin,
+                                folder / "trial.cmlff",
+                                current,
+                                **args,
+                                previous=previous,
+                            )
+                            last = lammps.endpoint(folder / "trial", current)
+                            check = rev.inspect(last, parent, revised, p)
+                            record.update(
+                                trial_end=check, trial_drift=test["drift_meV_atom"]
+                            )
+                            if (
+                                not check["trigger"]
+                                and test["drift_meV_atom"] <= p["drift_meV_atom"]
+                            ):
+                                risk = revised
+                                active = folder / "trial.cmlff"
+                                previous = folder / "trial/restart.bin"
+                                current = last
+                                status = "REVISED"
+        record.update(decision=status, active=sha256(active))
+        write(folder / "decision.json", record)
+        history.append(record)
+        if status not in ("CONTINUE", "REVISED"):
+            break
+    report = dict(
+        status="COMPLETED" if status in ("CONTINUE", "REVISED") else status,
+        active=str(active.relative_to(out)),
+        history=history,
+        scaling=scaling,
+        label_calls=len(book.used) if book else 0,
+        debit=book.debit if book else 0,
+        scope="development",
+        application_validated=False,
+        uncertainty="uncalibrated radial proxy and descriptor distance",
+    )
+    write(out / "campaign.json", report)
+    write(out / "CONTENTS.json", inventory(out))
+    return audit(out)
+
+
+def audit(out):
+    out = Path(out)
+    if inventory(out) != read(out / "CONTENTS.json"):
+        raise ValueError("Changed campaign evidence")
+    r = read(out / "campaign.json")
+    p = read(out / "protocol.json")["policy"]
+    active = "initial.cmlff"
+    labels = 0
+    debit = 0.0
+    status = "COMPLETED"
+    for i, item in enumerate(r["history"]):
+        if status != "COMPLETED" or item["round"] != i or i >= p["segments"]:
+            raise ValueError("Invalid round sequence")
+        decision = item["decision"]
+        if decision not in (
+            "REVISED",
+            "CONTINUE",
+            "STOP_DRIFT",
+            "STOP_BUDGET",
+            "STOP_UNSUPPORTED",
+            "ROLLBACK",
+        ):
+            raise ValueError("Unknown decision")
+        if decision not in ("REVISED", "CONTINUE"):
+            status = decision
+        if decision == "CONTINUE" and (
+            item["start"]["trigger"]
+            or item["end"]["trigger"]
+            or item["drift"] > p["drift_meV_atom"]
+        ):
+            raise ValueError("Unsafe continuation")
+        path = out / f"round-{i}"
+        if item != read(path / "decision.json") or item["model"] != sha256(
+            out / active
+        ):
+            raise ValueError("Changed decision chain")
+        if "acquired" in item:
+            labels += 1
+            acquisition = item["acquired"]
+            if acquisition != "md-" + read(path / "proposals.json")[0]["geometry"]:
+                raise ValueError("Wrong acquisition")
+            receipt = read(out / "labels" / "target" / acquisition / "verified.json")
+            point = receipt["point"]
+            if (
+                content_hash(point) != receipt["digest"]
+                or point["binding"]["id"] != acquisition
+                or point["binding"]["role"] != "pool"
+                or decision not in ("REVISED", "ROLLBACK")
+            ):
+                raise ValueError("Invalid label receipt")
+            debit += len(point["forces"]) * p["reference"]["cost"]
+        elif decision in ("REVISED", "ROLLBACK"):
+            raise ValueError("Missing acquisition")
+        if item["decision"] == "REVISED":
+            if (
+                not rev.improves(item["incumbent"], item["candidate"])
+                or item["recheck"]["trigger"]
+                or item["trial_end"]["trigger"]
+                or item["trial_drift"] > p["drift_meV_atom"]
+            ):
+                raise ValueError("Unqualified development revision")
+            active = f"round-{i}/trial.cmlff"
+        if item["active"] != sha256(out / active):
+            raise ValueError("Incorrect rollback or promotion")
+    if (
+        not r["history"]
+        or status != r["status"]
+        or (status == "COMPLETED" and len(r["history"]) != p["segments"])
+        or not isclose(debit, r["debit"])
+        or r["active"] != active
+        or labels != r["label_calls"]
+        or labels > p["max_labels"]
+        or r["debit"] > p["max_cost"]
+        or r["application_validated"] is not False
+    ):
+        raise ValueError("Incorrect campaign receipt")
+    return dict(verified=True, **r)

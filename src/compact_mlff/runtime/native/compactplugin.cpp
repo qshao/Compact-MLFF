@@ -1,0 +1,193 @@
+// Native LAMMPS pair style. LAMMPS handles halo exchange and reverse forces.
+#include "atom.h"
+#include "cmlff.h"
+#include "domain.h"
+#include "error.h"
+#include "force.h"
+#include "lammpsplugin.h"
+#include "memory.h"
+#include "neigh_list.h"
+#include "neighbor.h"
+#include "pair.h"
+#include "update.h"
+#include "version.h"
+#ifdef PLUGIN_CUDA
+#include <cuda_runtime_api.h>
+#endif
+#include <algorithm>
+#include <cstdlib>
+#include <cstring>
+#include <sstream>
+#include <vector>
+
+namespace {
+using namespace LAMMPS_NS;
+int element(const char *name) {
+  std::istringstream names(
+      "H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co "
+      "Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb "
+      "Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re "
+      "Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es "
+      "Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og");
+  std::string s;
+  for (int z = 1; names >> s; z++)
+    if (s == name || std::to_string(z) == name)
+      return z;
+  return 0;
+}
+class Compact final : public Pair {
+  cmlff_context *model = nullptr;
+  int gpu = 0;
+  std::vector<int> species, z, offsets, ids;
+  std::vector<double> f;
+
+public:
+  explicit Compact(LAMMPS *l) : Pair(l) {
+    single_enable = 0;
+    restartinfo = 0;
+    manybody_flag = 1;
+    no_virial_fdotr_compute = 1;
+  }
+  ~Compact() override {
+    cmlff_free(model);
+    if (allocated) {
+      memory->destroy(setflag);
+      memory->destroy(cutsq);
+    }
+  }
+  void settings(int n, char **arg) override {
+    if (n != 1 || (strcmp(arg[0], "cpu") && strcmp(arg[0], "cuda")))
+      error->all(FLERR, "Use pair_style compactmlff cpu|cuda");
+    gpu = !strcmp(arg[0], "cuda");
+    if (gpu) {
+      // Require one explicitly masked physical device per rank on each host.
+#ifdef PLUGIN_CUDA
+      int visible = 0;
+      cudaDeviceProp props{};
+      if (cudaGetDeviceCount(&visible) != cudaSuccess || visible != 1 ||
+          cudaGetDeviceProperties(&props, 0) != cudaSuccess)
+        error->one(FLERR, "Mask exactly one CUDA device per rank");
+      MPI_Comm node;
+      MPI_Comm_split_type(world, MPI_COMM_TYPE_SHARED, 0, MPI_INFO_NULL, &node);
+      int count;
+      MPI_Comm_size(node, &count);
+      std::vector<cudaUUID_t> masks(count);
+      MPI_Allgather(&props.uuid, sizeof(cudaUUID_t), MPI_BYTE, masks.data(),
+                    sizeof(cudaUUID_t), MPI_BYTE, node);
+      MPI_Comm_free(&node);
+      if (std::count_if(masks.begin(), masks.end(), [&](const auto &u) {
+            return !memcmp(&u, &props.uuid, sizeof(u));
+          }) > 1)
+        error->one(FLERR, "Multiple local ranks on one GPU");
+#else
+      error->all(FLERR, "Rebuild with CUDA enabled");
+#endif
+    }
+  }
+  void coeff(int n, char **arg) override {
+    int size = atom->ntypes + 1;
+    if (n != size + 2 || strcmp(arg[0], "*") || strcmp(arg[1], "*"))
+      error->all(FLERR, "Use pair_coeff * * model.cmlff element ...");
+    if (!allocated) {
+      memory->create(setflag, size, size, "compact:setflag");
+      memory->create(cutsq, size, size, "compact:cutsq");
+      allocated = 1;
+    }
+    species.resize(size);
+    for (int i = 1; i < size; i++) {
+      species[i] = element(arg[i + 2]);
+      if (!species[i])
+        error->all(FLERR, "Unknown element");
+      for (int j = i; j < size; j++)
+        setflag[i][j] = 1;
+    }
+    cmlff_free(model);
+    model = cmlff_load(arg[2], gpu, CMLFF_DOUBLE, 1);
+    if (!model)
+      error->one(FLERR, "Compact-MLFF load failed: {}", cmlff_error());
+    if (!cmlff_cutoff(model))
+      error->all(FLERR, "Require periodic radial or angular model");
+    offsets.clear();
+  }
+  double init_one(int, int) override { return cmlff_cutoff(model); }
+  void init_style() override {
+    if (strcmp(update->unit_style, "metal") ||
+        strcmp(atom->atom_style, "atomic") || !domain->xperiodic ||
+        !domain->yperiodic || !domain->zperiodic || !force->newton_pair ||
+        neighbor->exclude || neighbor->includegroup || domain->dimension != 3 ||
+        force->pair != this)
+      error->all(FLERR, "Require standalone atomic 3D periodic metal units, "
+                        "newton on, no exclusions");
+    neighbor->add_request(this, NeighConst::REQ_FULL);
+    offsets.clear();
+  }
+  void compute(int ef, int vf) override {
+    ev_init(ef, vf);
+    if (eflag_atom || vflag_atom || cvflag_atom)
+      error->all(FLERR, "Compact-MLFF provides global energy and virial only");
+    int n = atom->nlocal, total = n + atom->nghost;
+    if (list->inum != n || atom->natoms > 2000000000)
+      error->one(FLERR, "Incomplete full list or oversized system");
+    int counts[119] = {};
+    z.resize(total);
+    for (int i = 0; i < total; i++) {
+      z[i] = species[atom->type[i]];
+      if (i < n)
+        counts[z[i]]++;
+    }
+    MPI_Allreduce(MPI_IN_PLACE, counts, 119, MPI_INT, MPI_SUM, world);
+    if (cmlff_composition(model, counts))
+      error->all(FLERR, "Unsupported composition");
+    if (!n) {
+      offsets.clear();
+      return;
+    }
+    bool rebuild = neighbor->ago == 0 || offsets.empty();
+    if (rebuild) {
+      offsets.resize(n + 1);
+      ids.clear();
+      for (int i = 0; i < n; i++) {
+        offsets[i] = ids.size();
+        for (int j = 0; j < list->numneigh[i]; j++) {
+          if (ids.size() >= 20000000)
+            error->one(FLERR, "Excessive neighbor count");
+          ids.push_back(list->firstneigh[i][j] & NEIGHMASK);
+        }
+      }
+      offsets[n] = ids.size();
+    }
+    f.resize(3 * total);
+    double e, v[9];
+    if (cmlff_local(model, n, total, z.data(), atom->x[0],
+                    rebuild ? offsets.data() : nullptr, ids.data(), &e,
+                    f.data(), v))
+      error->one(FLERR, "Compact-MLFF evaluation failed: {}", cmlff_error());
+    for (int i = 0; i < total; i++)
+      for (int k = 0; k < 3; k++)
+        atom->f[i][k] += f[3 * i + k];
+    if (eflag_global)
+      eng_vdwl += e;
+    if (vflag_global) {
+      for (int k = 0; k < 3; k++)
+        virial[k] += v[4 * k];
+      virial[3] += (v[1] + v[3]) / 2;
+      virial[4] += (v[2] + v[6]) / 2;
+      virial[5] += (v[5] + v[7]) / 2;
+    }
+  }
+};
+void *create_pair(void *l) {
+  return static_cast<Pair *>(new Compact(static_cast<LAMMPS *>(l)));
+}
+} // namespace
+extern "C" void lammpsplugin_init(void *lmp, void *handle, void *reg) {
+  lammpsplugin_t p{};
+  p.version = LAMMPS_VERSION;
+  p.style = "pair";
+  p.name = "compactmlff";
+  p.info = "Compact-MLFF domain-decomposed FP64";
+  p.author = "Compact-MLFF contributors";
+  p.creator.v1 = create_pair;
+  p.handle = handle;
+  reinterpret_cast<lammpsplugin_regfunc>(reg)(&p, lmp);
+}

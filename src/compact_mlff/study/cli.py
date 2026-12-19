@@ -20,6 +20,12 @@ def register(commands):
     from ..runtime import cli as runtime_cli
 
     runtime_cli.register(sub)
+    for key in ("campaign", "campaign-worker"):
+        q = sub.add_parser(key, help="Run a monitored LAMMPS development campaign")
+        q.add_argument("config", type=Path)
+        q.add_argument("output", type=Path)
+        q.add_argument("--gpu", type=int, choices=[0, 1])
+        q.add_argument("--resume", action="store_true")
     for key in ("cupotential", "cupotential-worker"):
         q = sub.add_parser(
             key, help="Measure optional NVIDIA OpenMM plugin on water tuning frames"
@@ -126,8 +132,16 @@ def submit(args):
     from compact_mlff.resources import gpu_inventory
 
     root = project_root()
-    cfg, _, plan = load_inputs(args.config)
-    if args.action not in ("auto", "runtime", "cupotential") and not plan["gpu"]:
+    if args.action == "campaign":
+        from ..runtime.campaign import config
+
+        cfg, _, plan = load_inputs(config(args.config)["study"], check_engines=False)
+    else:
+        cfg, _, plan = load_inputs(args.config)
+    if (
+        args.action not in ("auto", "runtime", "cupotential", "campaign")
+        and not plan["gpu"]
+    ):
         raise ValueError("Use study run for a CPU study")
     if args.gpu not in {r["index"] for r in gpu_inventory()}:
         raise ValueError("GPU unavailable")
@@ -171,7 +185,7 @@ def submit(args):
         "compact_mlff.cli",
         "study",
         args.action + "-worker"
-        if args.action in ("auto", "runtime", "cupotential")
+        if args.action in ("auto", "runtime", "cupotential", "campaign")
         else "worker",
         str(args.config.resolve()),
         str(out),
@@ -240,6 +254,20 @@ def submit(args):
 
 
 def dispatch(args):
+    if args.action in ("campaign", "campaign-worker"):
+        from ..runtime.campaign import run
+
+        if args.action == "campaign" and args.gpu is not None:
+            return submit(args)
+        if args.action == "campaign-worker" and (
+            not os.environ.get("INVOCATION_ID") or args.gpu is None
+        ):
+            raise ValueError("Submit using study campaign --gpu")
+        return run(args.config, args.output, args.gpu, args.resume)
+    if args.action == "verify" and (args.directory / "campaign.json").exists():
+        from ..runtime.campaign import audit
+
+        return audit(args.directory)
     if args.action == "cupotential":
         return submit(args)
     if args.action == "cupotential-worker":

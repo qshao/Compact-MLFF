@@ -236,6 +236,6 @@ struct GPU;
 unsigned long long allocated(const GPU *);
 void release(GPU *);
 void evaluate(GPU *&, const Model &, const std::vector<int> &, const double *,
-              const std::vector<Edge> *, Result *, double &);
+              const std::vector<Edge> *, Result *, double &, int);
 #endif
 } // namespace compact

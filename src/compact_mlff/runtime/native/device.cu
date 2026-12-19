@@ -28,6 +28,17 @@ unsigned long long allocated(const GPU *g) {
          g->results.capacity() * sizeof(Result);
 }
 void release(GPU *g) { delete g; }
+// Fuse clearing site accumulators and owned/ghost force buffers.
+struct Clear {
+  Site *s;
+  Result *f;
+  int owned;
+  __device__ void operator()(int i) const {
+    if (i < owned)
+      s[i] = Site{};
+    f[i] = Result{};
+  }
+};
 struct Step {
   Model *m;
   Site *s;
@@ -67,7 +78,7 @@ template <class T> T *ptr(thrust::device_vector<T> &v) {
 }
 void evaluate(GPU *&g, const Model &m, const std::vector<int> &z,
               const double *x, const std::vector<Edge> *links, Result *res,
-              double &energy) {
+              double &energy, int owned) {
   if (!g) {
     g = new GPU;
   }
@@ -87,12 +98,15 @@ void evaluate(GPU *&g, const Model &m, const std::vector<int> &z,
   if (links)
     g->edges.assign(links->begin(), links->end());
   g->positions.assign(x, x + 3 * z.size());
-  g->sites.assign(z.size(), Site{});
-  g->results.assign(z.size(), Result{});
+  g->sites.resize(owned);
+  g->results.resize(z.size());
+  thrust::for_each_n(thrust::cuda::par_nosync,
+                     thrust::counting_iterator<int>(0), int(z.size()),
+                     Clear{ptr(g->sites), ptr(g->results), owned});
   for (int k = 0; k <= 6; k += (k == 1 && m.angular != 2) ? 5 : 1)
     thrust::for_each_n(
         thrust::cuda::par_nosync, thrust::counting_iterator<int>(0),
-        int(k % 2 ? z.size() : g->edges.size()),
+        int(k % 2 ? owned : g->edges.size()),
         Step{g->model, ptr(g->sites), ptr(g->results), ptr(g->species),
              ptr(g->edges), ptr(g->positions), k});
   energy = thrust::transform_reduce(g->sites.begin(), g->sites.end(), Energy{},

@@ -1,4 +1,4 @@
-# Third-party review for 1.0.0rc10
+# Third-party review for 1.0.0rc11
 
 The MIT license in LICENSE covers the project's own code. The release contains Python, C++ and CUDA sources and a local settings editor. The project wheel does not bundle dependency wheels, engine binaries, containers, pseudopotentials, GPU libraries, datasets or pretrained parameters.
 
@@ -46,6 +46,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-The optional inference library builds locally using CMake, OpenMP and OpenSSL libcrypto. The CUDA option also needs the NVIDIA toolkit and Thrust. The LAMMPS callback example requires a separately installed LAMMPS library. Review the terms of linked components before distributing a compiled runtime or executable. The portable archives contain the source files only.
+The optional inference library builds locally using CMake, OpenMP and OpenSSL libcrypto. The CUDA option also needs the NVIDIA toolkit and Thrust. The LAMMPS pair plugin and callback use a separately installed LAMMPS library. The plugin also requires matching MPI libraries. Review the terms of linked components before distributing a compiled runtime or executable. The portable archives contain the source files only.
 
 NVIDIA cuPotential and the nv-openmm-plugin wheel are separately licensed optional dependencies. Review [the component licenses](https://github.com/NVIDIA/cuPotential/blob/main/LICENSE) before use or redistribution. No NVIDIA plugin or runtime binaries are included in the portable release.

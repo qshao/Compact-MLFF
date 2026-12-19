@@ -4,7 +4,7 @@ type: software
 title: Compact-MLFF
 authors:
   - name: Compact-MLFF contributors
-version: "1.0.0rc10"
+version: "1.0.0rc11"
 license: MIT
 repository-code: "https://github.com/qshao/Compact-MLFF"
 keywords:

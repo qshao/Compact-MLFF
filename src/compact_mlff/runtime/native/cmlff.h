@@ -18,6 +18,15 @@ int cmlff_compute(cmlff_context *, int n, const int *z, const double *xyz,
                   double *forces, double *virial);
 /* Resident CUDA buffers, excluding context and transient allocations. */
 unsigned long long cmlff_device_bytes(const cmlff_context *);
+/* Distributed full lists. Each directed row belongs to one local atom.
+   Ghost positions already include image shifts. Pass null offsets and indices
+   to reuse the previous list. Caller reverse-communicates ghost forces.
+   This entry point supports radial and angular periodic models only. */
+double cmlff_cutoff(const cmlff_context *);
+int cmlff_composition(const cmlff_context *, const int counts[119]);
+int cmlff_local(cmlff_context *, int owned, int total, const int *z,
+                const double *xyz, const int *offsets, const int *indices,
+                double *energy, double *forces, double *virial);
 void cmlff_free(cmlff_context *);
 #ifdef __cplusplus
 }

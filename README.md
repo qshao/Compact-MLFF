@@ -7,6 +7,8 @@
 
 [First study](#first-study) · [Examples](#choose-an-example) · [Configuration](docs/v1/CONFIGURATION.md) · [Python API](docs/v1/API.md) · [GPU setup](docs/v1/GPU.md) · [FAQ](docs/v1/FAQ.md)
 
+**Primary MD engine** · [LAMMPS pair style and monitored campaigns](docs/v1/CAMPAIGN.md) · [Single-rank callback](docs/v1/RUNTIME.md#lammps)
+
 **New in 1.0.0rc10** · [Faster native CUDA inference and optional cuPotential checks](docs/v1/ACCELERATORS.md)
 
 **From 1.0.0rc8** · [C++ and CUDA runtime](docs/v1/RUNTIME.md) · [64-water performance](docs/v1/RUNTIME_WATER64.md)
