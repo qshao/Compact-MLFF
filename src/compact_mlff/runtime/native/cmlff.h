@@ -27,6 +27,12 @@ int cmlff_composition(const cmlff_context *, const int counts[119]);
 int cmlff_local(cmlff_context *, int owned, int total, const int *z,
                 const double *xyz, const int *offsets, const int *indices,
                 double *energy, double *forces, double *virial);
+/* Single-device orthogonal periodic NVE. Positions and velocities are
+   updated in place at block boundaries. Metal units (Angstrom, ps, amu).
+   ftm2v is the host engine's metal force-to-acceleration conversion. */
+int cmlff_nve(cmlff_context *, int n, const int *z, double *xyz,
+              double *velocity, const double *mass, const double *length,
+              double dt, double ftm2v, int steps);
 void cmlff_free(cmlff_context *);
 #ifdef __cplusplus
 }

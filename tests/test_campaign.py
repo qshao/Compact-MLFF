@@ -132,3 +132,70 @@ def test_campaign_restart_and_rollback(tmp_path):
     (out / "round-0/md/restart.bin").write_bytes(b"bad")
     with pytest.raises(ValueError, match="Changed campaign"):
         campaign.audit(out)
+
+
+def test_calibration_boundaries(tmp_path):
+    from compact_mlff.runtime import calibration as cal
+    import numpy as np
+    from ase.io import write as export
+
+    cfg, frames = fixture(tmp_path)
+    with pytest.raises(ValueError, match="Insufficient"):
+        cal.quantile(dict.fromkeys(range(18), 1.0), 0.95)
+    assert cal.quantile(dict(enumerate(range(19))), 0.95) == 18
+    assert cal.quantile(dict(enumerate(range(99))), 0.95) == 94
+    with pytest.raises(ValueError, match="Invalid"):
+        cal.quantile({"a": np.nan}, 0.5)
+    path = tmp_path / "cal.extxyz"
+    a = frames[0].atoms
+    a.info.update(role="calibration", units="ase", converged=True)
+    target = cfg["methods"][cfg["target"]]["id"]
+    spec = dict(files=[path], coverage=0.5)
+    export(path, a)
+    with pytest.raises(ValueError, match="disjoint"):
+        cal.partitions(spec, frames, target)
+    a.info["group_id"] = "unused"
+    export(path, a)
+    with pytest.raises(ValueError, match="Repeated"):
+        cal.partitions(spec, frames, target)
+    with pytest.raises(ValueError, match="prediction"):
+        cal.check_prediction(
+            dict(neural_upper_meV_A=30, neural_model="m", trigger=False),
+            "m",
+            dict(limit_meV_A=10),
+        )
+
+
+def test_resident_requires_gpu(tmp_path):
+    file = tmp_path / "resident.json"
+    write(file, dict(policy(), resident=True))
+    with pytest.raises(ValueError, match="--gpu"):
+        campaign.run(file, tmp_path / "out")
+
+
+def test_qe_provenance_and_raw(tmp_path):
+    from ase.io.espresso import units
+
+    method = dict(engine="qe", settings={}, file_sha256={})
+    write(tmp_path / "development/method.json", method)
+    file = tmp_path / "qe.json"
+    write(
+        file,
+        dict(policy(), reference=dict(engine="qe", cost=1, provenance="development/method.json")),
+    )
+    p = campaign.config(file)
+    cfg, frames = fixture(tmp_path)
+    with pytest.raises(ValueError, match="provenance"):
+        revision.ledger(tmp_path, p, cfg, frames, 1)
+    xml = tmp_path / "scratch/pwscf.save/data-file-schema.xml"
+    xml.parent.mkdir(parents=True)
+    (tmp_path / "pw.in").write_text("fixture")
+    xml.write_text(
+        "<root><output><convergence_achieved>true</convergence_achieved><total_energy><etot>1</etot></total_energy><forces>1 0 0</forces></output></root>"
+    )
+    data = dict(
+        energy_eV=units.Hartree, forces_eV_per_A=[[units.Hartree / units.Bohr, 0, 0]]
+    )
+    assert revision.qe_xml(tmp_path, data)["max_force_diff_eV_A"] == 0
+    with pytest.raises(ValueError, match="differs"):
+        revision.qe_xml(tmp_path, dict(data, energy_eV=0))

@@ -1,4 +1,4 @@
-# Release engineering review · 1.0.0rc11
+# Release engineering review · 1.0.0rc12
 
 The review covered the study lifecycle, data roles, extension points, restart records, portable installation, optional integrations, licensing and release contents. The findings below distinguish implemented safeguards from remaining work. This is a software review with regression tests. It does not certify the scientific accuracy of the estimators.
 
@@ -58,3 +58,7 @@ The CUDA path retains indices and image shifts until neighbor-list invalidation 
 ## Monitored campaigns in 1.0.0rc11
 
 The pair plugin and the development revision controller are opt-in. The [campaign guide](CAMPAIGN.md) records supported models, timing scope, restart behavior and scientific limits. The two-rank CPU checks cover global energy, ghost forces and configurational pressure. Single-GPU execution passed on GPU 1 for 192 and 1,536 atoms. Multi-GPU performance and new QE acquisitions require separate evidence.
+
+## Single-GPU development in 1.0.0rc12
+
+Resident integration, independent synthetic calibration groups and the live one-label QE rollback are documented in the [single-GPU guide](SINGLE_GPU.md). The water calculation has unresolved floating-point warnings. No application qualification changed.

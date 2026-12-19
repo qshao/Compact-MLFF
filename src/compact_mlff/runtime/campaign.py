@@ -12,10 +12,10 @@ from ..data.split import sha256
 from ..physics.base import content_hash
 from ..study.bundle import device
 from ..study.chemistry import geometry_key
-from ..study.inputs import load_inputs
+from ..study.inputs import development_path, load_inputs
 from ..study.schema import fields, number, read_config
 from ..study.storage import inventory, read, verify, write
-from . import lammps
+from . import calibration, lammps
 from . import revision as rev
 from .bridge import Native
 
@@ -24,6 +24,7 @@ def config(file):
     raw = read_config(file)
     keys = ["study", "lmp", "plugin", "start", "radius", "spread_meV_A"]
     defaults = dict(
+        resident=False,
         segments=3,
         steps=50,
         dt_fs=0.25,
@@ -39,12 +40,14 @@ def config(file):
         replicas=[],
         blocks=3,
     )
-    fields(raw, keys, [*defaults, "reference", "auto", "search"])
+    fields(raw, keys, [*defaults, "reference", "auto", "search", "calibration"])
     if ("auto" in raw) == ("search" in raw):
         raise ValueError("Specify one frozen auto directory or inline search policy")
     if "search" in raw and settings(raw["search"])["native_threads"]:
         raise ValueError("For native-timed search run study auto first")
     p = {**defaults, **raw}
+    if type(p["resident"]) is not bool:
+        raise ValueError("resident must be boolean")
     for k in {"study", "auto", "lmp", "plugin"} & p.keys():
         p[k] = str((Path(file).resolve().parent / p[k]).resolve())
     for k in ["segments", "steps", "seed", "attempts", "epochs", "blocks"]:
@@ -70,15 +73,32 @@ def config(file):
     ):
         raise ValueError("Invalid cubic replica counts")
     if "reference" in p:
+        ref = p["reference"]
+        if isinstance(ref, dict) and "provenance" in ref:
+            fields(ref, ["engine", "cost", "provenance"])
+            archive = read(
+                development_path(Path(file).resolve().parent / ref["provenance"])
+            )
+            fields(archive, ["engine", "settings", "file_sha256"])
+            if ref["engine"] != "qe" or archive["engine"] != "qe":
+                raise ValueError("Require QE provenance")
+            p["reference"] = dict(
+                engine="qe", cost=ref["cost"], settings=archive["settings"]
+            )
+            p["archived_method"] = content_hash(archive)
         number(p["max_labels"], "max_labels", True)
         number(p["max_cost"], "max_cost")
     elif p["max_labels"] != 0 or p["max_cost"] != 0:
         raise ValueError("Require a reference for a nonzero budget")
+    if "calibration" in p:
+        calibration.configure(p, Path(file).resolve().parent)
     return p
 
 
 def run(file, out, gpu=None, resume=False):
     p = config(file)
+    if p["resident"] and gpu is None:
+        raise ValueError("Use --gpu for resident NVE")
     out = Path(out).resolve()
     if "auto" in p and out.is_relative_to(Path(p["auto"])):
         raise ValueError("Keep outputs outside the frozen automatic study")
@@ -148,6 +168,9 @@ def execute(p, out, gpu):
         inputs=plan["files"],
         auto=sha256(auto / "CONTENTS.json"),
         tools=lammps.tools(exe, plugin),
+        calibration_hashes=[
+            sha256(Path(f)) for f in p.get("calibration", {}).get("files", [])
+        ],
         code={
             str(f.relative_to(Path(__file__).parents[1])): sha256(f)
             for f in Path(__file__).parents[1].rglob("*.py")
@@ -162,10 +185,19 @@ def execute(p, out, gpu):
     args = dict(
         gpu=gpu,
         steps=p["steps"],
+        resident=p["resident"],
         dt=p["dt_fs"],
         temperature=p["temperature_K"],
         seed=p["seed"],
     )
+    risk = rev.monitor(train, cfg)
+    if "calibration" in p:
+        c = p["calibration"]
+        batches = calibration.partitions(c, frames, cfg["methods"][cfg["target"]]["id"])
+        committee = calibration.members(auto, out)
+        risk.bound = calibration.Bound(
+            c, active, committee, lib, batches[0], out / "calibration.json"
+        )
     scaling = {}
     for n in p["replicas"]:
         if len(current) * n**3 > 40000:
@@ -185,8 +217,9 @@ def execute(p, out, gpu):
         )
     history = []
     previous = None
-    risk = rev.monitor(train, cfg)
     seen = [geometry_key(f.atoms) for f in frames]
+    if "calibration" in p:
+        seen.extend(geometry_key(a) for batch in batches for _, a in batch)
     status = "COMPLETED"
     for i in range(p["segments"]):
         folder = out / f"round-{i}"
@@ -242,6 +275,15 @@ def execute(p, out, gpu):
                     status = "ROLLBACK"
                     if rev.improves(old, new):
                         revised = rev.monitor(train, cfg)
+                        if "calibration" in p:
+                            revised.bound = calibration.Bound(
+                                c,
+                                folder / "trial.cmlff",
+                                committee,
+                                lib,
+                                batches[len(book.used)],
+                                folder / "calibration.json",
+                            )
                         support = rev.inspect(suspect, parent, revised, p)
                         record["recheck"] = support
                         if not support["trigger"]:
@@ -282,7 +324,9 @@ def execute(p, out, gpu):
         debit=book.debit if book else 0,
         scope="development",
         application_validated=False,
-        uncertainty="uncalibrated radial proxy and descriptor distance",
+        uncertainty="group-calibrated neural force bound plus radial and distance guards"
+        if "calibration" in p
+        else "uncalibrated radial proxy and descriptor distance",
     )
     write(out / "campaign.json", report)
     write(out / "CONTENTS.json", inventory(out))
@@ -299,6 +343,12 @@ def audit(out):
     labels = 0
     debit = 0.0
     status = "COMPLETED"
+    calibrated = "calibration" in p
+    groups = set()
+    if calibrated:
+        calibration.check_receipt(
+            out / "calibration.json", sha256(out / active), p["calibration"], groups
+        )
     for i, item in enumerate(r["history"]):
         if status != "COMPLETED" or item["round"] != i or i >= p["segments"]:
             raise ValueError("Invalid round sequence")
@@ -325,6 +375,20 @@ def audit(out):
             out / active
         ):
             raise ValueError("Changed decision chain")
+        if calibrated:
+            for key in ("start", "end", "trial_end", "recheck"):
+                if key not in item:
+                    continue
+                expected = (
+                    sha256(path / "trial.cmlff")
+                    if key in ("trial_end", "recheck")
+                    else item["model"]
+                )
+                if key == "recheck":
+                    calibration.check_receipt(
+                        path / "calibration.json", expected, p["calibration"], groups
+                    )
+                calibration.check_prediction(item[key], expected, p["calibration"])
         if "acquired" in item:
             labels += 1
             acquisition = item["acquired"]
@@ -339,6 +403,8 @@ def audit(out):
                 or decision not in ("REVISED", "ROLLBACK")
             ):
                 raise ValueError("Invalid label receipt")
+            if p["reference"]["engine"] == "qe":
+                rev.check_qe(out, acquisition, point)
             debit += len(point["forces"]) * p["reference"]["cost"]
         elif decision in ("REVISED", "ROLLBACK"):
             raise ValueError("Missing acquisition")

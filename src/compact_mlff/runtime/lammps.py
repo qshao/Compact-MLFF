@@ -43,6 +43,7 @@ def segment(
     warmup=0,
     mpi=None,
     ranks=1,
+    resident=False,
 ):
     """One NVE segment. Store complete restart state. Compare the first step to CPU."""
     for val in (steps, blocks, ranks, seed):
@@ -63,7 +64,17 @@ def segment(
         raise ValueError(
             "Use an external rank-specific GPU launcher for distributed CUDA"
         )
+    if resident and (
+        gpu is None
+        or ranks != 1
+        or not atoms.cell.orthorhombic
+        or max(steps, warmup) > 100000
+    ):
+        raise ValueError(
+            "Resident integration requires one CUDA rank, orthogonal cell and bounded blocks"
+        )
     key = dict(
+        resident=resident,
         binary=tools(exe, plugin),
         model=sha256(model),
         structure=structure_hash(atoms),
@@ -103,6 +114,12 @@ def segment(
     if ranks != 1:
         cmd = [str(mpi), "-n", str(ranks), *cmd]
     init = "" if previous else f"velocity all create {temperature} {seed} mom yes"
+    dynamics = f"fix integrate all nve\nrun {warmup}\n" + f"run {steps}\n" * blocks
+    if resident:
+        counts = ([warmup] if warmup else []) + [steps] * blocks
+        dynamics = "run 0\n" + "".join(
+            f"compact_nve {count}\nrun 0\n" for count in counts
+        )
     script = (
         f"""plugin load {plugin}
 units metal
@@ -119,10 +136,8 @@ thermo_modify format float %.17g
 run 0
 write_dump all custom initial.dump id type x y z fx fy fz modify sort id format float %.17g
 {init}
-fix integrate all nve
-run {warmup}
 """
-        + f"run {steps}\n" * blocks
+        + dynamics
         + """write_dump all custom end.dump id type x y z vx vy vz modify sort id format float %.17g
 write_restart restart.bin
 """
@@ -144,6 +159,13 @@ write_restart restart.bin
         ]
     )
     rates = list(map(float, re.findall(r"([\d.eE+-]+) timesteps/s", text)))[-blocks:]
+    if resident:
+        rates = list(
+            map(
+                float,
+                re.findall(r"Compact resident NVE ([0-9.eE+-]+) timesteps/s", text),
+            )
+        )[-blocks:]
     if (
         len(rates) != blocks
         or min(rates) <= 0

@@ -418,3 +418,39 @@ int cmlff_local(cmlff_context *c, int owned, int total, const int *elements,
     return -1;
   }
 }
+
+int cmlff_nve(cmlff_context *c, int n, const int *z, double *x, double *v,
+              const double *mass, const double *box, double dt, double factor,
+              int steps) {
+  try {
+#ifdef USE_CUDA
+    require(cmlff_cutoff(c) > 0 && c->gpu && c->m.mode == CMLFF_DOUBLE &&
+                n >= 2 && n <= 4096 && z && x && v && mass && box && dt > 0 &&
+                dt < 1 && factor > 0 && std::isfinite(factor) && steps > 0 &&
+                steps <= 100000,
+            "Invalid CUDA NVE block");
+    for (int k = 0; k < 3; k++)
+      require(box[k] > 2 * (c->m.cutoff + .5) && box[k] < 1e9,
+              "Box must exceed twice cutoff plus skin");
+    int counts[119] = {};
+    std::vector<int> species(n);
+    for (int i = 0; i < n; i++) {
+      require(z[i] >= 1 && z[i] <= 118 && mass[i] > 0 && std::isfinite(mass[i]),
+              "Invalid mass or element");
+      counts[z[i]]++;
+      species[i] = int(std::find(c->m.z, c->m.z + c->m.ns, z[i]) - c->m.z);
+      for (int k = 3 * i; k < 3 * i + 3; k++)
+        require(std::abs(x[k]) < 1e9 && std::abs(v[k]) < 1e9,
+                "Invalid NVE input");
+    }
+    require(!cmlff_composition(c, counts), "Unsupported composition");
+    resident(c->m, species, x, v, mass, box, dt, factor, steps);
+    return 0;
+#else
+    throw std::invalid_argument("Rebuild with CUDA");
+#endif
+  } catch (const std::exception &e) {
+    error = e.what();
+    return -1;
+  }
+}

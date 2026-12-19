@@ -1,16 +1,20 @@
 // Native LAMMPS pair style. LAMMPS handles halo exchange and reverse forces.
 #include "atom.h"
 #include "cmlff.h"
+#include "command.h"
 #include "domain.h"
 #include "error.h"
 #include "force.h"
 #include "lammpsplugin.h"
 #include "memory.h"
+#include "modify.h"
 #include "neigh_list.h"
 #include "neighbor.h"
 #include "pair.h"
 #include "update.h"
+#include "utils.h"
 #include "version.h"
+#include <chrono>
 #ifdef PLUGIN_CUDA
 #include <cuda_runtime_api.h>
 #endif
@@ -121,6 +125,37 @@ public:
     neighbor->add_request(this, NeighConst::REQ_FULL);
     offsets.clear();
   }
+  void advance(int steps) {
+    int n = atom->nlocal;
+    if (!gpu || !model || species.size() != size_t(atom->ntypes + 1) ||
+        n != atom->natoms || n < 2 || domain->triclinic || modify->nfix ||
+        strcmp(update->unit_style, "metal") ||
+        strcmp(atom->atom_style, "atomic") || !domain->xperiodic ||
+        !domain->yperiodic || !domain->zperiodic || domain->dimension != 3 ||
+        steps <= 0 || steps > 100000)
+      error->all(FLERR,
+                 "compact_nve requires one CUDA rank, periodic orthogonal "
+                 "atomic metal box, no fixes and 1..100000 steps");
+    std::vector<double> masses(n);
+    z.resize(n);
+    for (int i = 0; i < n; i++) {
+      z[i] = species[atom->type[i]];
+      masses[i] = atom->mass[atom->type[i]];
+    }
+    auto begin = std::chrono::steady_clock::now();
+    if (cmlff_nve(model, n, z.data(), atom->x[0], atom->v[0], masses.data(),
+                  domain->prd, update->dt, force->ftm2v, steps))
+      error->all(FLERR, "CUDA NVE failure: {}", cmlff_error());
+    for (int i = 0; i < n; i++)
+      domain->remap(atom->x[i], atom->image[i]);
+    offsets.clear();
+    update->reset_timestep(update->ntimestep + steps, true);
+    double elapsed =
+        std::chrono::duration<double>(std::chrono::steady_clock::now() - begin)
+            .count();
+    utils::logmesg(lmp, "Compact resident NVE {} timesteps/s\n",
+                   steps / elapsed);
+  }
   void compute(int ef, int vf) override {
     ev_init(ef, vf);
     if (eflag_atom || vflag_atom || cvflag_atom)
@@ -176,6 +211,23 @@ public:
     }
   }
 };
+class Block final : public Command {
+public:
+  using Command::Command;
+  void command(int n, char **args) override {
+    int size;
+    MPI_Comm_size(world, &size);
+    auto *pair = dynamic_cast<Compact *>(force->pair);
+    if (n != 1 || size != 1 || !pair || !domain->box_exist || !atom->mass)
+      error->all(
+          FLERR,
+          "Require compact_nve steps with one configured compactmlff rank");
+    pair->advance(utils::inumeric(FLERR, args[0], false, lmp));
+  }
+};
+void *create_block(void *l) {
+  return static_cast<Command *>(new Block(static_cast<LAMMPS *>(l)));
+}
 void *create_pair(void *l) {
   return static_cast<Pair *>(new Compact(static_cast<LAMMPS *>(l)));
 }
@@ -189,5 +241,10 @@ extern "C" void lammpsplugin_init(void *lmp, void *handle, void *reg) {
   p.author = "Compact-MLFF contributors";
   p.creator.v1 = create_pair;
   p.handle = handle;
+  reinterpret_cast<lammpsplugin_regfunc>(reg)(&p, lmp);
+  p.style = "command";
+  p.name = "compact_nve";
+  p.info = "Compact-MLFF single-GPU NVE";
+  p.creator.v1 = create_block;
   reinterpret_cast<lammpsplugin_regfunc>(reg)(&p, lmp);
 }

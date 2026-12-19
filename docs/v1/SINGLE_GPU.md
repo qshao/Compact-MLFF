@@ -1,0 +1,84 @@
+# Single-GPU NVE, neural force bounds and live QE revision
+
+These are optional extensions to the [LAMMPS campaign](CAMPAIGN.md). Use a clean rebuild of both libcompactmlff and compactplugin from the same source revision. Version 1.0.0rc12 adds the compact_nve command and the cmlff_nve C entry point. Earlier plugins do not provide them.
+
+## Keep an NVE block on the GPU
+
+Add `resident: true` to the campaign YAML, build with CUDA enabled, and use a single visible GPU on the Linux workstation. With a compatible study and an available physical GPU 1, run
+
+```bash
+compact-mlff study campaign policy.yaml runs/resident --gpu 1
+# After the service completes
+compact-mlff study verify runs/resident
+```
+
+The default remains ordinary LAMMPS integration. Resident mode uses one LAMMPS rank, FP64 radial or angular inference, periodic orthogonal boxes, atomic style and metal units. Use 2 to 4,096 atoms, positive masses, and box lengths strictly exceeding twice the sum of the model cutoff and the 0.5 Å neighbor skin. A row holds at most 256 neighbors including the skin. Overflow, near-overlaps below 0.35 Å or invalid states abort the block. The device rebuild checks displacements against 0.25 Å and scans all pairs on rebuild. This favors compact systems.
+
+LAMMPS prepares the initial state and supplies masses, the timestep and the force conversion. CUDA executes both velocity Verlet kicks, the drift, minimum-image neighbor rebuilds and all force evaluations inside a block. Positions, velocities, forces and neighbor indices stay on the GPU during those steps. LAMMPS retrieves the endpoint, updates image flags, recomputes observables and writes a restart. Campaign monitoring and restart recovery occur at segment boundaries. A process interruption replays the incomplete segment. No intermediate thermostat, constraint, fix, dump or uncertainty callback runs inside the block. Shorten the segment if earlier intervention is important.
+
+For direct LAMMPS input, keep the plugin and pair setup from the guide, use `pair_style compactmlff cuda`, then use the following sequence without any fixes.
+
+```text
+timestep 0.00025
+velocity all create 300 37123 mom yes
+run 0
+compact_nve 50
+run 0
+write_restart next.bin
+```
+
+### Development measurements
+
+A single RTX A6000 ran the same radial and angular weights and starting structures as the preceding plugin checks. Each measurement used 10 warmup steps followed by three blocks of 50 steps at 0.25 fs. Rates are median steps per second.
+
+| Model | Atoms | Earlier LAMMPS CUDA run loop | Resident block |
+|---|---:|---:|---:|
+| Radial | 192 | 1,933 | 3,342 |
+| Angular | 192 | 984 | 1,485 |
+| Radial | 1,536 | 471 | 898 |
+| Angular | 1,536 | 283 | 410 |
+
+The resident timer includes the device allocation, transfers at block boundaries and integration command. It excludes surrounding run-zero evaluations, file I/O, monitoring, labeling and training. The earlier column used LAMMPS loop timing. The two timings were collected separately. Measure the entire campaign before estimating wall-time savings. After 160 steps, maximum position differences against one CPU rank were below 4.7e-14 Å modulo periodic images. Maximum velocity differences were below 1.6e-11 Å/ps. A separate 64-water run passed two 20-step segments including a restart. These are short numerical checks.
+
+## Calibrate the deployed neural force predictor
+
+To try a complete synthetic example with no DFT calls, use the environment variables and installation from the campaign guide.
+
+```bash
+python examples/campaign.py synthetic "$CMLFF_LMP" "$CMLFF_PLUGIN" --calibrate
+compact-mlff study campaign synthetic/campaign.json runs/calibrated
+compact-mlff study verify runs/calibrated
+```
+
+To use existing data, add a calibration section to your policy. The following example permits monitoring only. With revision enabled, provide one independent file for the initial model and one for each possible revision, up to the smaller of max_labels and segments.
+
+```yaml
+calibration:
+  files: [calibration-0.extxyz]
+  coverage: 0.95
+  floor_meV_A: 1.0
+  limit_meV_A: 100
+```
+
+Each frame must have ASE forces in eV/Å, matching state, atom count and composition, and metadata `role=calibration scope=development units=ase converged=T`, the same method ID as the stored study, and a group_id identifying its trajectory. Use genuinely independent groups, without overlap with training, tuning, validation, other calibration files or final confirmation. Retain whole trajectories in one group. The loader rejects repeated geometries and reused group IDs. Statistical independence cannot be established from IDs alone.
+
+The deployed model supplies the point estimate. The spread is the Euclidean norm of the componentwise standard deviations of its force and those from up to three distinct exportable training trials in filename order, with a positive floor. The score is the maximum force-vector error divided by this local scale over all atoms and frames of each calibration group. At coverage c, the multiplier is sorted score number ceil((group count + 1) × c), starting at one. A finite 95% bound needs at least 19 independent groups. Too few groups stop execution. The upper bound, radial spread and descriptor distance can each trigger intervention. Check calibration.json and the round decisions for the model digest, scores, multiplier and predicted maximum.
+
+This is a group split-conformal procedure for a fixed predictor under exchangeability. Shifted chemistry, adaptive MD, repeated monitoring and model selection can invalidate nominal coverage. The synthetic exercise recalibrated after both updates using 19 fresh groups per model. All 100 additional synthetic draws fell inside the initial bound. The water study lacks enough independent groups. Its controller used the radial and distance checks alone.
+
+## Recover the exact QE recipe
+
+For a verified development calculation, save just the provenance object from its result.json as qe-provenance.json. Keep its original settings and file hashes. A campaign accepts the following optional policy fields.
+
+```yaml
+max_labels: 1
+max_cost: 192
+reference:
+  engine: qe
+  cost: 1
+  provenance: qe-provenance.json
+```
+
+This example budgets one new label for 192 atoms. The archived provenance hash, stored method ID and currently resolved GPUReference fingerprint must all match. The implementation fingerprint includes absolute paths. Moving a checkout or changing an adapter may require returning to the exact original environment. Keep the raw calculation and its XML. The controller checks XML convergence and compares the XML energy and forces against the exported label before training. It requires absolute differences below 1e-6 eV and 1e-6 eV/Å respectively. Verification repeats the checks. Retain the logs for scientific review.
+
+In the 64-water exercise, the exact original QE 7.6 PBE recipe used 75/600 Ry cutoffs and Gamma-only sampling. One flagged endpoint converged in 32 iterations. The shutdown log included IEEE invalid, division-by-zero and inexact warnings. The XML and text results agreed within 5.77e-8 eV and 1.29e-7 eV/Å. This check establishes consistency of the exports. It does not explain the warnings. The retrained candidate slightly worsened tuning force RMSE from 202.52 to 202.59 meV/Å. The controller returned ROLLBACK and retained the original active model. Keep the new label as development evidence and review the raw calculation before broader reuse.

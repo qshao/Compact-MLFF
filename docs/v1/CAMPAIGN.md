@@ -2,6 +2,8 @@
 
 Use `compact-mlff study campaign` to fit or load a periodic model, sample configurations with LAMMPS, screen unsupported environments, and optionally revise the training set and force field. All decisions are development decisions. The campaign never imports a final confirmation file or promotes an application model.
 
+See [single-GPU and calibration options](SINGLE_GPU.md) for resident integration, calibrated neural force bounds and archived QE provenance.
+
 ## Build the native pair style
 
 Use a trusted source checkout, Python 3.11 or newer, the neural extra, a C++17 compiler, MPI, OpenMP, OpenSSL development headers and CMake. These Linux commands assume a clean LAMMPS source tree at `$LMP_SRC` and a shared SMALLBIG build. Use matching MPI, compiler, LAMMPS sources, libraries and executable. The tested version was 22 Jul 2025 Update 4 with MPICH 4.3.2.
@@ -89,7 +91,7 @@ run 100
 
 Run with `mpiexec -n 2 "$CMLFF_LMP" -in run.in` for two CPU ranks. For a CUDA build replace cpu with cuda and mask exactly one distinct GPU per local rank before launch. The plugin checks visible device UUIDs. Use a scheduler that allocates those devices. Always specify the pair style and coefficients again after read_restart. Direct LAMMPS input bypasses campaign monitoring.
 
-The plugin requires full periodicity, metal units, atomic style, Newton pair communication, all atoms included and no exclusions. It returns global potential energy and virial. It rejects per-atom tallies, hybrid styles and message-passing models. Each rank computes contributions from its own central atoms and LAMMPS returns ghost forces to their owners. The CUDA path keeps the list on the device between rebuilds, reuses coordinate storage and fuses buffer initialization. LAMMPS still integrates on the host and builds the binned neighbor lists. Each step transfers coordinates and returns results. Fully device-resident integration and multi-GPU scaling remain unverified.
+The plugin requires full periodicity, metal units, atomic style, Newton pair communication, all atoms included and no exclusions. It returns global potential energy and virial. It rejects per-atom tallies, hybrid styles and message-passing models. Each rank computes contributions from its own central atoms and LAMMPS returns ghost forces to their owners. The CUDA path keeps the list on the device between rebuilds, reuses coordinate storage and fuses buffer initialization. LAMMPS still integrates on the host and builds the binned neighbor lists. Each step transfers coordinates and returns results. The separate compact_nve command provides device-resident NVE blocks on one GPU. Multi-GPU scaling remains unverified.
 
 ### Measured CPU and GPU scaling
 
