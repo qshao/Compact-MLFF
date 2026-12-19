@@ -15,7 +15,7 @@ Start with the [CPU study](#first-study) to check your installation. For a conne
 |---|---|
 | Prepare development data | [Import trajectories](docs/v1/PORTABLE.md) · [Choose DFT labels](docs/v1/DFT_SUPERVISION.md) |
 | Decide what to label next | [Uncertainty and acquisition](docs/v1/UNCERTAINTY.md) · [Grouped comparisons](docs/v1/SCIENCE.md) |
-| Find a compact model | [Neural search](docs/v1/AUTO.md) · [Pruning and latency tradeoffs](docs/v1/REPAIR.md) |
+| Find a compact model | [Neural search](docs/v1/AUTO.md) · [CompactOps](docs/v1/COMPACTOPS.md) · [Pruning and latency tradeoffs](docs/v1/REPAIR.md) |
 | Run molecular dynamics | [LAMMPS campaigns](docs/v1/CAMPAIGN.md) · [Single GPU](docs/v1/SINGLE_GPU.md) · [Ensembles and polar models](docs/v1/ADVANCED.md) |
 | Investigate instability | [Replay a failure, test a repair and check rollback](docs/v1/REPAIR.md) |
 | Assess transfer across chemistry | [CPU transfer example](docs/v1/TUTORIAL.md#6-screen-a-stored-dataset-for-transfer) |

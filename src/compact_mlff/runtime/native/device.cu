@@ -436,12 +436,30 @@ void resident(GPU *&buffer, const Model &m, const std::vector<int> &z,
     for (int stage = 0; stage <= 6;
          stage += (stage == 1 && m.angular != 2) ? 5 : 1) {
       if (stage % 2) {
-        if (m.w == 8)
+        // Dispatch once per stage. Preserve the generic kernel for custom
+        // widths.
+        switch (m.w) {
+        case 6:
+          forward<6><<<blocks, threads, 0, s>>>(a, stage);
+          break;
+        case 8:
           forward<8><<<blocks, threads, 0, s>>>(a, stage);
-        else if (m.w == 16)
+          break;
+        case 12:
+          forward<12><<<blocks, threads, 0, s>>>(a, stage);
+          break;
+        case 16:
           forward<16><<<blocks, threads, 0, s>>>(a, stage);
-        else
+          break;
+        case 24:
+          forward<24><<<blocks, threads, 0, s>>>(a, stage);
+          break;
+        case 32:
+          forward<32><<<blocks, threads, 0, s>>>(a, stage);
+          break;
+        default:
           forward<0><<<blocks, threads, 0, s>>>(a, stage);
+        }
       } else
         edges_pass<<<dim3(blocks, cap), threads, 0, s>>>(a, stage);
     }

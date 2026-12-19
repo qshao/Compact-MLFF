@@ -7,6 +7,7 @@ def settings(options):
     p = dict(
         seeds=[17, 41],
         curation=None,
+        compactops=None,
         race=None,
         retries=1,
         physical_penalty=0.0,
@@ -39,6 +40,21 @@ def settings(options):
     if not isinstance(options, dict) or set(options) - set(p):
         raise ValueError("Unsupported neural search policy")
     p.update(options)
+    if p["compactops"] is not None:
+        c = p["compactops"]
+        defaults = dict(
+            backend="torch", batch_size=8, graph=False, cache_bytes=512 * 1024**2
+        )
+        if not isinstance(c, dict) or set(c) - set(defaults):
+            raise ValueError("Invalid compactops options")
+        c = {**defaults, **c}
+        if (
+            c["backend"] not in ("torch", "cuda", "auto")
+            or type(c["graph"]) != bool
+            or any(type(c[k]) != int or c[k] < 1 for k in ("batch_size", "cache_bytes"))
+        ):
+            raise ValueError("Invalid compactops controls")
+        p["compactops"] = c
     if (
         p["objective"]
         not in ("fastest", "smallest", "accurate", "balanced", "memory", "utility")

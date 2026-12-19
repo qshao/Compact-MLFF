@@ -67,6 +67,26 @@ def setup(config, p, device):
         train=[f.id for f in train],
         tune=[f.id for f in tune],
     )
+    if p["compactops"] is not None:
+        import compactops
+        from compactops.native import library
+
+        ops = p["compactops"]
+        if device != "cuda" and (ops["backend"] == "cuda" or ops["graph"]):
+            raise ValueError("Select a CUDA device for CUDA operators or graphs")
+        protocol["code"].update(
+            {
+                "compactops/" + f.name: sha256(f)
+                for f in Path(compactops.__file__).parent.glob("*.py")
+            }
+        )
+        if device == "cuda" and ops["backend"] != "torch":
+            try:
+                protocol["compactops_library"] = sha256(Path(library()._name))
+            except (ValueError, OSError):
+                if ops["backend"] == "cuda":
+                    raise
+                protocol["compactops_library"] = None
     if p["curation"] is not None or p["race"] is not None:
         for folder in ("portfolio", "runtime"):
             protocol["code"].update(

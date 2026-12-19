@@ -1,5 +1,6 @@
 """Submit persistent single-GPU studies and record the service receipt."""
 
+import os
 import subprocess
 import sys
 import uuid
@@ -78,6 +79,11 @@ def submit(args):
         "--gpu",
         str(args.gpu),
     ]
+    if args.action in ("auto", "project") and os.environ.get("COMPACTOPS_LIBRARY"):
+        path = Path(os.environ["COMPACTOPS_LIBRARY"]).resolve(strict=True)
+        cmd.insert(
+            cmd.index(sys.executable), "--setenv=COMPACTOPS_LIBRARY=" + str(path)
+        )
     if args.action == "auto":
         if args.policy and read(args.policy).get("native_threads"):
             from ..runtime.search import library

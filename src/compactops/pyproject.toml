@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "compact-mlff-ops"
+version = "0.1.0"
+description = "Fixed-geometry FP64 operators for compact residual force fields"
+requires-python = ">=3.11"
+dependencies = ["torch>=2.5,<3"]
+license = "MIT"
+license-files = ["LICENSE"]
+
+[tool.setuptools]
+packages = ["compactops"]
+package-dir = {compactops = "."}
+
+[tool.setuptools.package-data]
+compactops = ["*.cu", "*.h"]

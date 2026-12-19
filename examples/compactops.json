@@ -1,0 +1,13 @@
+{
+  "compactops": {
+    "backend": "auto",
+    "batch_size": 8,
+    "cache_bytes": 536870912,
+    "graph": true
+  },
+  "epochs": [1, 2],
+  "candidates": 3,
+  "attempts": 3,
+  "repeats": 3,
+  "md": {"dt_fs": 0.1, "steps": 10, "temperature_K": 10}
+}

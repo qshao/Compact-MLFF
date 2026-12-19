@@ -36,6 +36,8 @@ def _attempt(
     signature = content_hash(
         [contract, spec, prior, seed, [row["id"] for row in train_data + synthetic]]
     )
+    if policy.get("compactops") is not None:
+        signature = content_hash([signature, policy["compactops"]])
     torch.manual_seed(seed)
     net = Residual(spec, prior).to(device=device, dtype=torch.float64)
     if policy.get("_initial") is not None:
@@ -75,6 +77,11 @@ def _attempt(
         )
         for r in records
     ]
+    packed = None
+    if policy.get("compactops") is not None and start < budget:
+        from .packed import PackedTrainer
+
+        packed = PackedTrainer(net, graphs, y, policy)
     total = policy["epochs"][-1]
     for epoch in range(start, budget):
         begin = time.monotonic()
@@ -93,40 +100,48 @@ def _attempt(
         np.random.default_rng(seed + epoch).shuffle(index)
         opt.zero_grad(set_to_none=True)
         totals = []
+        factors = [0.0] * len(records)
         for j in index:
-            e, f, s = net(graphs[j], True)
-            target, force, stress = y[j]
-            # Normalize by declared units. Reduce the influence of noisy pseudo-labels.
-            losses = [
-                ((e - target) / len(f) / policy["energy_scale"]) ** 2,
-                ((f - force) / policy["force_scale"]).square().mean(),
-            ]
-            if stress is not None:
-                losses.append(((s - stress) / policy["stress_scale"]).square().mean())
-            if policy.get("physical_penalty", 0):
-                # Penalize residual force beyond the reference scale in the tail.
-                excess = torch.relu(
-                    f.norm(dim=1) - force.norm(dim=1) - policy["force_scale"]
-                )
-                losses.append(
-                    policy["physical_penalty"]
-                    * excess.square().mean()
-                    / policy["force_scale"] ** 2
-                )
-            parts = torch.stack(losses)
-            # Bounded inverse RMS balancing with stop-gradient.
-            weights = parts.detach().clamp_min(0.01).rsqrt().clamp(0.25, 4.0)
             wt = records[j]["weight"]
             if policy.get("curation") is not None:
                 if j < n:
                     wt = 1 + (wt - 1) * fraction
                 else:
                     wt *= max(0.0, 1.0 - fraction)
-            loss = (parts * weights).sum() * wt / len(index)
-            if not torch.isfinite(loss):
-                raise FloatingPointError("Nonfinite training loss")
-            loss.backward()
-            totals.append(loss.detach())
+            factors[j] = wt
+        if packed is not None:
+            totals.append(packed.backward([w / len(index) for w in factors]))
+        else:
+            for j in index:
+                e, f, s = net(graphs[j], True)
+                target, force, stress = y[j]
+                # Normalize by declared units. Reduce the influence of noisy pseudo-labels.
+                losses = [
+                    ((e - target) / len(f) / policy["energy_scale"]) ** 2,
+                    ((f - force) / policy["force_scale"]).square().mean(),
+                ]
+                if stress is not None:
+                    losses.append(
+                        ((s - stress) / policy["stress_scale"]).square().mean()
+                    )
+                if policy.get("physical_penalty", 0):
+                    # Penalize residual force beyond the reference scale in the tail.
+                    excess = torch.relu(
+                        f.norm(dim=1) - force.norm(dim=1) - policy["force_scale"]
+                    )
+                    losses.append(
+                        policy["physical_penalty"]
+                        * excess.square().mean()
+                        / policy["force_scale"] ** 2
+                    )
+                parts = torch.stack(losses)
+                # Bounded inverse RMS balancing with stop-gradient.
+                weights = parts.detach().clamp_min(0.01).rsqrt().clamp(0.25, 4.0)
+                loss = (parts * weights).sum() * factors[j] / len(index)
+                if not torch.isfinite(loss):
+                    raise FloatingPointError("Nonfinite training loss")
+                loss.backward()
+                totals.append(loss.detach())
         norm = torch.nn.utils.clip_grad_norm_(
             net.parameters(), 2.0, error_if_nonfinite=True
         )
@@ -143,6 +158,7 @@ def _attempt(
                 real=n,
                 teacher=len(index) - n,
                 seconds=time.monotonic() - begin,
+                **({"compactops": packed.report} if packed is not None else {}),
             )
         )
         if (epoch + 1) % policy["checkpoint"] == 0 or epoch + 1 == budget:
