@@ -23,3 +23,7 @@ Validate the wheel in a new environment outside the source tree. Follow the CPU 
 5. Include test commands and observed results in the proposed change. Distinguish local tests from hardware and scientific validation. Report sensitive issues privately to maintainers before sharing reproducing data.
 
 For a pull request, branch from main, keep each change focused and include the smallest useful regression test. For a bug report include the software version, operating system, reproduction steps and observed output. Remove credentials, user paths and private data from all reports. Use the [Python API](docs/v1/API.md) for external integrations. Compatibility for internal implementation modules is limited.
+
+## Add a reader, calculator, trainer or application check
+
+Start from the [adapter package](examples/adapters/pyproject.toml) and follow the [callable contracts](docs/v1/PORTABLE.md#contribute-an-adapter). Include a small CPU fixture, explicit units, a physical invariance check and a failure case. Keep validation labels out of trainer callbacks. Use the [ranking API](docs/v1/PLUGINS.md) for changes that only score existing candidates.

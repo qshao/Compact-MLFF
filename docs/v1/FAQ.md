@@ -31,3 +31,19 @@ The base wheel supplies adapters. Install and check the separate [engine prerequ
 ## What should I include in a bug report?
 
 Include the package version, Python version, OS, smallest synthetic reproduction and sanitized error. Remove usernames, credentials, host paths and private data. A failed scientific check is worth reporting with its method, units and thresholds.
+
+## Why did an import stop before training?
+
+Check `compact-mlff portable inspect DIRECTORY` for quarantine reasons, the next action and readiness. Review the units and trajectory groups in the source recipe. Create a new import after correcting the source. See the [import contract](PORTABLE.md#import-contract).
+
+## Does the model learn from stress and molecular dipoles?
+
+The importer preserves these fields when supplied. The distributed study trainers fit energies and forces. The [additional-label proposal](DFT_SUPERVISION.md) explains how to compare new losses and which conventions to record.
+
+## Why does prediction abstain?
+
+The registry checks the chemistry, size and local environment of every query against the training examples. Inspect the reasons and atom distances. Requiring an interval also triggers abstention because the registry has no validated prediction intervals. The grouped bounds from a [revision experiment](UNCERTAINTY.md) belong to that experiment and estimator.
+
+## Does uncertainty-guided acquisition save DFT calls?
+
+The [four development pilots](RESULTS.md) found no consistent advantage over random selection at matched budgets. The replay uses stored observations. Generated proposals do not initiate new reference jobs.

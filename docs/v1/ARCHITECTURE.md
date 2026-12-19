@@ -66,3 +66,9 @@ The CPU entry point loads optional engine code only when needed for the selected
 ## Stored-label revision
 
 The uncertainty package separates the input contract (protocol), grouped calibration (risk), candidate ranking and targeted proposals (selection), diagnosis and controlled fits (revision), the replay loop (replay), and evidence checks (report and audit). Each arm shares an initial training draw. A score record is persisted before evaluating acquired labels. The independent confirmation reader checks the frozen export against the original protocol and screens all development inputs and generated proposals for overlap. See [revision workflows](UNCERTAINTY.md).
+
+## Portable development lifecycle
+
+The [portable workflow](PORTABLE.md) converts a recipe into a hashed manifest, development files and a checked study configuration. Preflight reports offline readiness separately from external engine prerequisites. The registry binds the winning study to its input hashes and keeps the original model bundle unchanged. Its deployment record adds a local support profile and application metrics. A successful comparison moves the active pointer under a file lock. Rollback selects the previous snapshot. The registry prediction path checks local support before opening the model.
+
+The [adapter examples](../../examples/adapters/portable_fixtures.py) implement trusted readers, calculator factories, CPU trainers and validation checks. These callbacks are separate from [ranking plugins](PLUGINS.md). Discovery reads package metadata. Calling an adapter executes installed code.

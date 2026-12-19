@@ -34,3 +34,7 @@ The public Python entry point is [compact_mlff.api](API.md). Policy validation, 
 | Optional native training expected a missing LES recipe | The portable tree carries the charge-only settings. No external LES code or weights are supplied |
 
 The review used source inspection, static checks and local tests. It did not execute every hardware path. Some legacy research modules still have unused imports, implicit zip length handling and loop-scoped simulation callbacks flagged by static analysis. These are outside the supported portable study path. Use only trusted local configurations, plugin distributions and checkpoints. A party able to change all records can replace the complete evidence chain.
+
+## Checks added since 1.0.0rc3
+
+The [evidence summary](RESULTS.md) covers stored-data replay, matched acquisition costs, the portable importer, interruption recovery, model rollback and abstention. The local Linux Python 3.11 wheel passed 129 tests. Device-lock tests used local file locks. The new portable examples used synthetic labels. The [DFT supervision proposal](DFT_SUPERVISION.md) is a research plan.

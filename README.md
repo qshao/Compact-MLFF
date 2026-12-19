@@ -6,8 +6,8 @@
 **Design a compact machine-learned force field within a labeling budget.** Start with structures from classical MD, a trained potential or a geometry generator. Request reference energies and forces for selected structures, compare small models and see which ones meet your limits.
 
 [First study](#first-study) · [Examples](#choose-an-example) · [Configuration](docs/v1/CONFIGURATION.md) · [Python API](docs/v1/API.md) · [GPU setup](docs/v1/GPU.md) · [FAQ](docs/v1/FAQ.md)
-[Import data, check engines and compare model versions](docs/v1/PORTABLE.md)
 
+**New in 1.0.0rc5** · [Import a dataset](docs/v1/PORTABLE.md) · [Compare acquisition policies](docs/v1/UNCERTAINTY.md) · [Results and limitations](docs/v1/RESULTS.md) · [Additional DFT labels](docs/v1/DFT_SUPERVISION.md)
 
 ## Four research questions
 
@@ -66,6 +66,21 @@ python -m pytest -q
 | Install a ranking algorithm | `python -m pip install ./examples/novelty` |
 
 The [materials walkthrough](docs/v1/MATERIALS.md) explains both classical datasets. The [tutorial](docs/v1/TUTORIAL.md) continues each starter through fitting and verification and shows how to supply your own DFT data. Run the [first study notebook](examples/first_study.ipynb) or the [materials notebook](examples/materials.ipynb) interactively with `python -m pip install jupyterlab` followed by `jupyter lab`.
+
+## Bring your own data
+
+Try a small, synthetic periodic example before importing your own development trajectories. These commands run locally on a CPU and make no DFT calls.
+
+```bash
+python examples/portable.py runs/solid solid
+compact-mlff portable import runs/solid/recipe.json runs/solid/data
+compact-mlff portable preflight runs/solid/data
+compact-mlff study run runs/solid/data/study.yaml runs/solid/run
+compact-mlff study verify runs/solid/run
+compact-mlff portable promote runs/solid/registry runs/solid/run runs/solid/data runs/solid/policy.json
+```
+
+Check `ready` before fitting and `accepted` before using the registry. The [portable workflow](docs/v1/PORTABLE.md) covers source formats, quarantined records, application checks, guarded prediction and rollback. The registry selects development models. Independent confirmation is a separate step.
 
 ## Should you add data or change the model?
 
