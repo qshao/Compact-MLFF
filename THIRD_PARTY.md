@@ -1,4 +1,4 @@
-# Third-party review for 1.0.0rc4
+# Third-party review for 1.0.0rc5
 
 The MIT license in LICENSE covers the project's own code. The release contains Python source and a local settings editor. The project wheel does not bundle dependency wheels, engine binaries, containers, pseudopotentials, GPU libraries, datasets or pretrained parameters.
 

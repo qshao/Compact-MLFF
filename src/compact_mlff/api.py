@@ -13,7 +13,21 @@ from .uncertainty.replay import revise
 from .uncertainty.report import verify_revision
 from .uncertainty.risk import RiskModel, reliability
 
+from .portable.ingest import ingest, dataset
+from .portable.preflight import preflight
+from .portable.registry import promote, rollback, predict
+from .portable.checks import validate as application_checks
+from .portable.adapters import catalog
+
 __all__ = [
+    "ingest",
+    "dataset",
+    "preflight",
+    "promote",
+    "rollback",
+    "predict",
+    "application_checks",
+    "catalog",
     "revise",
     "verify_revision",
     "RiskModel",

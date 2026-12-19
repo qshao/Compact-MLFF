@@ -20,6 +20,8 @@ def build_parser():
     commands = parser.add_subparsers(dest='command', required=True)
     from .study.cli import register
     register(commands)
+    from .portable.cli import register as portable_register
+    portable_register(commands)
     commands.add_parser('doctor', help='Inspect environment and test CUDA availability')
 
     coverage = commands.add_parser('coverage', help='Verify and summarize an iterative development run')
@@ -155,11 +157,15 @@ def dispatch(args):
 def main():
     parser = build_parser()
     args = parser.parse_args()
-    if args.command=='study':
+    if args.command in ('study', 'portable'):
         from .study.cli import dispatch as study
         from subprocess import SubprocessError
         try:
-            result = study(args)
+            if args.command == 'portable':
+                from .portable.cli import dispatch as portable
+                result = portable(args)
+            else:
+                result = study(args)
         except (ValueError, OSError, RuntimeError, KeyError, TypeError, SubprocessError, ImportError) as exc:
             parser.error(str(exc))
     else:

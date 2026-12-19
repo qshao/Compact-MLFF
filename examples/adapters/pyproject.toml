@@ -1,0 +1,15 @@
+[build-system]
+requires=["setuptools>=68"]
+build-backend="setuptools.build_meta"
+[project]
+name="compact-portable-fixtures"
+version="1.0"
+dependencies=["compact-mlff"]
+[project.entry-points."compact_mlff.adapters.v1.reader"]
+fixture="portable_fixtures:reader"
+[project.entry-points."compact_mlff.adapters.v1.calculator"]
+fixture="portable_fixtures:calculator"
+[project.entry-points."compact_mlff.adapters.v1.trainer"]
+fixture="portable_fixtures:trainer"
+[project.entry-points."compact_mlff.adapters.v1.check"]
+fixture="portable_fixtures:check"
