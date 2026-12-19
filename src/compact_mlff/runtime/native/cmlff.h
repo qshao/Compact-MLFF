@@ -29,6 +29,14 @@ int cmlff_composition(const cmlff_context *, const int counts[119]);
 int cmlff_local(cmlff_context *, int owned, int total, const int *z,
                 const double *xyz, const int *offsets, const int *indices,
                 double *energy, double *forces, double *virial);
+/* Single-rank message models. Provide a full symmetric LAMMPS list.
+   owner[total] maps periodic copies to owned indices. Rebuild on changes
+   to cell, list or atom ordering. Null offsets reuse the last mapping.
+   f[3*total] returns folded forces and zeroes for all ghost sites. */
+int cmlff_message_list(cmlff_context *c, int owned, int total,
+                       const int *elements, const double *x, const int *off,
+                       const int *idx, const int *owner, double *energy,
+                       double *f, double *v);
 /* Single-device orthogonal periodic NVE. Positions and velocities are
    updated in place at block boundaries. Metal units (Angstrom, ps, amu).
    ftm2v is the host engine's metal force-to-acceleration conversion. */

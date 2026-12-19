@@ -231,3 +231,72 @@ def test_domain_reverse_communication(lib, tmp_path, family):
             a.get_stress(voigt=False),
             atol=1e-10,
         )
+
+
+@pytest.mark.parametrize("length", [3.8, 10.0])
+def test_message_image_list(lib, tmp_path, length):
+    """Fold image forces, including triclinic and periodic self interactions."""
+    import ctypes as ct
+    from ase.neighborlist import neighbor_list
+
+    a = sample()
+    a.cell = np.eye(3) * length
+    a.cell[1, 0] = 0.45
+    a.positions[0, 0] += length
+    path = export_model(model("message"), tmp_path / "message.cmlff")
+    with Native(path, lib) as direct, Native(path, lib) as supplied:
+        a.calc = direct
+        call = supplied.lib.cmlff_message_list
+        integer = ct.c_int
+        ip = np.ctypeslib.ndpointer(dtype=np.int32, flags="C_CONTIGUOUS")
+        dp = np.ctypeslib.ndpointer(dtype=np.float64, flags="C_CONTIGUOUS")
+        call.argtypes = [
+            ct.c_void_p,
+            integer,
+            integer,
+            ip,
+            dp,
+            *([ct.POINTER(integer)] * 3),
+            dp,
+            dp,
+            dp,
+        ]
+        for cell_delta in [0.0, 0.08]:
+            a.cell[1, 0] += cell_delta
+            i, j, S = neighbor_list("ijS", a, 4.5)
+            off = np.r_[0, np.cumsum(np.bincount(i, minlength=len(a)))].astype(np.int32)
+            owner = np.r_[np.arange(len(a)), j].astype(np.int32)
+            ids = np.arange(len(a), len(owner), dtype=np.int32)
+            z = a.numbers[owner].astype(np.int32)
+            e = np.zeros(1)
+            f = np.zeros((len(owner), 3))
+            vir = np.zeros((3, 3))
+
+            def ptr(v):
+                return v.ctypes.data_as(ct.POINTER(integer))
+
+            for reuse in (False, True):
+                a.positions[2, 1] += 0.001
+                x = np.vstack((a.positions, a.positions[j] + S @ a.cell.array))
+                args = (supplied.handle, len(a), len(x), z, x)
+                if not reuse:
+                    invalid = owner.copy()
+                    invalid[-1] = len(a)
+                    assert call(*args, ptr(off), ptr(ids), ptr(invalid), e, f, vir) != 0
+                links = (
+                    (None, None, None) if reuse else (ptr(off), ptr(ids), ptr(owner))
+                )
+                assert call(*args, *links, e, f, vir) == 0
+                np.testing.assert_allclose(
+                    e[0], a.get_potential_energy(), atol=1e-11, rtol=1e-12
+                )
+                np.testing.assert_allclose(
+                    f[: len(a)], a.get_forces(), atol=1e-11, rtol=1e-12
+                )
+                assert not np.any(f[len(a) :])
+                np.testing.assert_allclose(
+                    -vir / a.get_volume(),
+                    a.get_stress(voigt=False),
+                    atol=1e-11,
+                    rtol=1e-12,
+                )

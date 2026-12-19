@@ -14,8 +14,9 @@
 #include "update.h"
 #include "utils.h"
 #include "version.h"
-#include <algorithm>
+#include <array>
 #include <chrono>
+#include <unordered_map>
 #ifdef PLUGIN_CUDA
 #include <cuda_runtime_api.h>
 #endif
@@ -45,6 +46,26 @@ class Compact final : public Pair {
   int gpu = 0, mode = CMLFF_DOUBLE;
   std::vector<int> species, z, offsets, ids;
   std::vector<double> f;
+  std::vector<int> owners;
+  std::array<double, 6> image_cell{};
+  // One rank owns every physical atom, including the origin of every ghost.
+  void map_images(int n, int total) {
+    std::unordered_map<tagint, int> local;
+    local.reserve(n);
+    owners.resize(total);
+    for (int i = 0; i < n; i++) {
+      if (!local.emplace(atom->tag[i], i).second)
+        error->one(FLERR, "Duplicate Compact-MLFF atom tag");
+      owners[i] = i;
+    }
+    for (int i = n; i < total; i++) {
+      auto it = local.find(atom->tag[i]);
+      if (it == local.end())
+        error->one(FLERR, "Missing Compact-MLFF periodic image owner");
+      owners[i] = it->second;
+    }
+    std::copy_n(domain->h, 6, image_cell.begin());
+  }
 
 public:
   explicit Compact(LAMMPS *l) : Pair(l) {
@@ -202,8 +223,15 @@ public:
       offsets.clear();
       return;
     }
-    bool rebuild = neighbor->ago == 0 || offsets.empty();
-    if (rebuild) {
+    bool message = !cmlff_cutoff(model);
+    bool use_images = message && atom->tag_enable;
+    bool rebuild = neighbor->ago == 0 || offsets.size() != size_t(n + 1) ||
+                   (use_images && (owners.size() != size_t(total) ||
+                                   !std::equal(image_cell.begin(),
+                                               image_cell.end(), domain->h)));
+    if (use_images && rebuild)
+      map_images(n, total);
+    if (rebuild && (!message || use_images)) {
       offsets.resize(n + 1);
       ids.clear();
       for (int i = 0; i < n; i++) {
@@ -218,7 +246,13 @@ public:
     }
     f.resize(3 * total);
     double e, v[9];
-    if (!cmlff_cutoff(model)) {
+    if (use_images) {
+      if (cmlff_message_list(model, n, total, z.data(), atom->x[0],
+                             rebuild ? offsets.data() : nullptr, ids.data(),
+                             owners.data(), &e, f.data(), v))
+        error->one(FLERR, "Compact image list failed: {}", cmlff_error());
+    } else if (message) {
+      offsets.clear();
       // Complete graph on one rank. Periodic images come from the cell.
       double h[9] = {domain->prd[0], 0, 0,          domain->xy,
                      domain->prd[1], 0, domain->xz, domain->yz,

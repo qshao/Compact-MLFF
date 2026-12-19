@@ -375,12 +375,16 @@ int cmlff_composition(const cmlff_context *c, const int *counts) {
   }
   return 0;
 }
-int cmlff_local(cmlff_context *c, int owned, int total, const int *elements,
-                const double *x, const int *off, const int *idx, double *energy,
-                double *f, double *v) {
+static int evaluate_domain(cmlff_context *c, int owned, int total,
+                           const int *elements, const double *x, const int *off,
+                           const int *idx, const int *owner, double *energy,
+                           double *f, double *v, bool messages) {
   try {
-    require(cmlff_cutoff(c) > 0 && owned > 0 && owned <= total &&
-                total <= 2000000 && elements && x && energy && f && v,
+    require((messages ? (cmlff_global_cutoff(c) > 0 && c->m.angular == 2 &&
+                         owned <= 40000)
+                      : cmlff_cutoff(c) > 0) &&
+                owned > 0 && owned <= total && total <= 2000000 && elements &&
+                x && energy && f && v,
             "Invalid domain or unsupported model");
     std::vector<int> z(total);
     for (int i = 0; i < total; i++) {
@@ -388,6 +392,12 @@ int cmlff_local(cmlff_context *c, int owned, int total, const int *elements,
       require(z[i] < c->m.ns, "Unknown species");
       for (int k = 0; k < 3; k++)
         require(std::abs(x[3 * i + k]) < 1e9, "Invalid coordinate");
+    }
+    if (messages) {
+      int counts[119] = {};
+      for (int i = 0; i < owned; i++)
+        counts[elements[i]]++;
+      require(!cmlff_composition(c, counts), "Unsupported message composition");
     }
     if (off) {
       c->local_size = -1;
@@ -403,7 +413,17 @@ int cmlff_local(cmlff_context *c, int owned, int total, const int *elements,
         for (int j = off[i]; j < off[i + 1]; j++) {
           require(idx[j] >= 0 && idx[j] < total && idx[j] != i,
                   "Invalid neighbor");
-          c->pairs.push_back({idx[j], {}});
+          int image = idx[j];
+          Pair pair{image, {}};
+          if (messages && image >= owned) {
+            require(owner && owner[image] >= 0 && owner[image] < owned,
+                    "Missing periodic owner");
+            pair.j = owner[image];
+            require(z[image] == z[pair.j], "Image species mismatch");
+            for (int k = 0; k < 3; k++)
+              pair.shift[k] = x[3 * image + k] - x[3 * pair.j + k];
+          }
+          c->pairs.push_back(pair);
         }
       }
       c->local_size = owned;
@@ -414,12 +434,32 @@ int cmlff_local(cmlff_context *c, int owned, int total, const int *elements,
     }
     require(c->local_size == owned && c->total_size == total,
             "Missing domain rebuild");
+    // Every image shares the hidden state of its owner. Collect forces
+    // directly there so LAMMPS reverse communication sees zero ghost force.
+    if (messages)
+      z.resize(owned);
     c->evaluate_list(owned, z, x, energy, f, v);
+    if (messages)
+      std::fill(f + 3 * owned, f + 3 * total, 0.);
     return 0;
   } catch (const std::exception &e) {
     error = e.what();
     return -1;
   }
+}
+
+int cmlff_local(cmlff_context *c, int owned, int total, const int *elements,
+                const double *x, const int *off, const int *idx, double *energy,
+                double *f, double *v) {
+  return evaluate_domain(c, owned, total, elements, x, off, idx, nullptr,
+                         energy, f, v, false);
+}
+int cmlff_message_list(cmlff_context *c, int owned, int total,
+                       const int *elements, const double *x, const int *off,
+                       const int *idx, const int *owner, double *energy,
+                       double *f, double *v) {
+  return evaluate_domain(c, owned, total, elements, x, off, idx, owner, energy,
+                         f, v, true);
 }
 
 int cmlff_nve(cmlff_context *c, int n, const int *z, double *x, double *v,

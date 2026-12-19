@@ -31,6 +31,16 @@ With the rebuilt plugin, the optional last two arguments of `compact_md` select 
 
 The accelerated modes capture four complete steps per replay for NVE and NVT when possible, then execute any remaining steps directly. NPT captures one step and retains the ten-step volume schedule. Resident kernels skip intermediate virial writes. LAMMPS recomputes full energy, forces and virial at block boundaries. Use ordinary LAMMPS integration when per-step observables or fixes are necessary.
 
+## Which neighbor list is used?
+
+For ordinary MD and the `run 0` evaluations surrounding resident blocks, use LAMMPS `neighbor 0.5 bin` and `neigh_modify every 1 delay 0 check yes`. LAMMPS owns the cell bins, full neighbor list and rebuild decisions. The plugin already uses that list for radial and angular models. With atom IDs enabled it now also uses it for single-rank message models. Rebuild both native components together to enable this automatically.
+
+Each periodic ghost maps to the physical atom with the same tag. The plugin preserves the shift of each image, including multiple images of one atom. Messages share the owner's hidden state. Forces return directly to their owners and the ghost entries are zeroed to avoid counting a force twice. The plugin refreshes the mapping on rebuilds and cell changes. Message models still require a single rank. With IDs disabled they fall back to the internal periodic search.
+
+The C interface `cmlff_message_list` accepts a full symmetric list and image owners. Supply all rows again if the cell, image assignments, neighbor list or atom order changes. Between rebuilds, null offsets reuse the last list and shifts. The standalone `cmlff_compute` entry point remains available without LAMMPS.
+
+Inside `compact_md`, positions and cell updates live on the GPU. The plugin uses its own linked cells there because a host list can become stale before the block ends. Resident rates exclude the surrounding LAMMPS calculations. Use process wall time to measure the effect of sharing lists at block boundaries.
+
 ## Larger periodic systems
 
 Set `resident_kernel: half` to run the half neighbor list explicitly, or use `auto` to compare it with the other kernels. Rebuild the plugin and library together before using the five-way selector. The original default and the first four kernel numbers stay unchanged. Archived four-way campaigns remain verifiable.
