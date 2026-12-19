@@ -1,4 +1,4 @@
-# Release engineering review · 1.0.0rc8
+# Release engineering review · 1.0.0rc9
 
 The review covered the study lifecycle, data roles, extension points, restart records, portable installation, optional integrations, licensing and release contents. The findings below distinguish implemented safeguards from remaining work. This is a software review with regression tests. It does not certify the scientific accuracy of the estimators.
 
@@ -50,3 +50,7 @@ Tests exercise parameter limits, interrupted training, immutable inputs, teacher
 ## Native runtime in 1.0.0rc8
 
 The initial minimum-image implementation rejected a small periodic fixture. The revised implementation enumerates all potentially interacting images for short cell heights. Tests cover skew cells, image shifts, small cells, isolated geometries, partial boundary rejection, malformed files, electronic state, model derivatives, compiled timing and verification of runtime decisions. Native execution remains optional. The same-platform shared object must be built locally from trusted source.
+
+## Acceleration checks in 1.0.0rc9
+
+The CUDA path retains indices and image shifts until neighbor-list invalidation and reconstructs edge vectors on device. The OpenMM adapter assembles each water molecule in one periodic image before evaluating exceptions. This changes the physics fingerprint. Recheck old reference energies and residuals if molecules crossed periodic boundaries. The [cuPotential test](ACCELERATORS.md) uses a separate process and keeps the original physical model and numerical limits fixed.

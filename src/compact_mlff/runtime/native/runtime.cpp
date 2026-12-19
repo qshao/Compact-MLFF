@@ -100,6 +100,7 @@ struct cmlff_context {
   std::vector<int> start;
 #ifdef USE_CUDA
   GPU *buffer = nullptr;
+  bool uploaded = false;
   ~cmlff_context() { release(buffer); }
 #endif
   void neighbors(int n, const double *x, const double *h) {
@@ -116,6 +117,9 @@ struct cmlff_context {
     if (!rebuild)
       return;
     anchor.clear();
+#ifdef USE_CUDA
+    uploaded = false;
+#endif
     double inv[9] = {}, span[3] = {};
     bool multi = false;
     double radius = m.cutoff + .5;
@@ -222,28 +226,40 @@ struct cmlff_context {
                 : count[i] == m.count[i],
               "Wrong composition");
     neighbors(n, x, h);
-    std::vector<Edge> edges(pairs.size());
     std::vector<Result> res(n);
-    int bad = 0;
-#pragma omp parallel for num_threads(threads) reduction(| : bad)
-    for (int i = 0; i < n; ++i)
-      for (int t = start[i]; t < start[i + 1]; ++t) {
-        int j = pairs[t].j;
-        Edge &e = edges[t];
-        e = {i, j, z[i], z[j], {}};
-        for (int k = 0; k < 3; ++k)
-          e.v[k] = x[3 * j + k] - x[3 * i + k] + pairs[t].shift[k];
-        if (distance(e) < .35)
-          bad = 1;
-      }
-    require(!bad, "Atomic overlap");
     double sum = 0;
 #ifdef USE_CUDA
-    if (gpu)
-      evaluate(buffer, m, z, edges, res.data(), sum);
-    else
+    if (gpu) {
+      // Transfer indices and periodic shifts only when the Verlet list changes.
+      std::vector<Edge> links;
+      if (!uploaded) {
+        links.resize(pairs.size());
+        for (int i = 0; i < n; ++i)
+          for (int t = start[i]; t < start[i + 1]; ++t) {
+            const Pair &p = pairs[t];
+            links[t] = {i, p.j, 0, 0, {p.shift[0], p.shift[1], p.shift[2]}};
+          }
+      }
+      evaluate(buffer, m, z, x, uploaded ? nullptr : &links, res.data(), sum);
+      uploaded = true;
+    } else
 #endif
     {
+      std::vector<Edge> edges(pairs.size());
+
+      int bad = 0;
+#pragma omp parallel for num_threads(threads) reduction(| : bad)
+      for (int i = 0; i < n; ++i)
+        for (int t = start[i]; t < start[i + 1]; ++t) {
+          int j = pairs[t].j;
+          Edge &e = edges[t];
+          e = {i, j, z[i], z[j], {}};
+          for (int k = 0; k < 3; ++k)
+            e.v[k] = x[3 * j + k] - x[3 * i + k] + pairs[t].shift[k];
+          if (distance(e) < .35)
+            bad = 1;
+        }
+      require(!bad, "Atomic overlap");
       std::vector<Site> site(n);
 #pragma omp parallel for num_threads(threads)
       for (int i = 0; i < n; ++i) {

@@ -47,3 +47,14 @@ def validate_molecules(atoms, molecules):
     _, lengths = find_mic(np.asarray(bonds), atoms.cell, pbc=True)
     if np.any(lengths < .5) or np.any(lengths > 1.6):
         raise ValueError('Fixed-water O-H validity envelope [0.5,1.6] Angstrom exceeded')
+
+
+def whole_positions(atoms, molecules):
+    """Put each hydrogen in its oxygen's image for nonperiodic PME exceptions."""
+    positions = atoms.positions.copy()
+    indices = np.asarray(molecules, dtype=int)
+    oxygen = np.repeat(indices[:, 0], 2)
+    hydrogen = indices[:, 1:].reshape(-1)
+    bonds, _ = find_mic(positions[hydrogen] - positions[oxygen], atoms.cell, pbc=True)
+    positions[hydrogen] = positions[oxygen] + bonds
+    return positions

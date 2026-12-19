@@ -20,6 +20,17 @@ def register(commands):
     from ..runtime import cli as runtime_cli
 
     runtime_cli.register(sub)
+    for key in ("cupotential", "cupotential-worker"):
+        q = sub.add_parser(
+            key, help="Measure optional NVIDIA OpenMM plugin on water tuning frames"
+        )
+        for name in ("config", "output"):
+            q.add_argument(name, type=Path)
+        for name in ("study", "python"):
+            q.add_argument("--" + name, type=Path, required=True)
+        q.add_argument("--replicate", type=int, default=1, choices=[1, 2, 3, 4])
+        q.add_argument("--gpu", type=int, choices=[0, 1], required=True)
+        q.add_argument("--resume", action="store_true")
     sub.add_parser(
         "plugins", help="List installed scoring policies without loading them"
     )
@@ -116,7 +127,7 @@ def submit(args):
 
     root = project_root()
     cfg, _, plan = load_inputs(args.config)
-    if args.action not in ("auto", "runtime") and not plan["gpu"]:
+    if args.action not in ("auto", "runtime", "cupotential") and not plan["gpu"]:
         raise ValueError("Use study run for a CPU study")
     if args.gpu not in {r["index"] for r in gpu_inventory()}:
         raise ValueError("GPU unavailable")
@@ -159,7 +170,9 @@ def submit(args):
         "-m",
         "compact_mlff.cli",
         "study",
-        args.action + "-worker" if args.action in ("auto", "runtime") else "worker",
+        args.action + "-worker"
+        if args.action in ("auto", "runtime", "cupotential")
+        else "worker",
         str(args.config.resolve()),
         str(out),
         "--gpu",
@@ -176,6 +189,17 @@ def submit(args):
             value = getattr(args, key)
             if value is not None:
                 cmd.extend(["--" + key, str(value.resolve())])
+    if args.action == "cupotential":
+        cmd.extend(
+            [
+                "--study",
+                str(args.study.resolve()),
+                "--python",
+                str(args.python.absolute()),
+                "--replicate",
+                str(args.replicate),
+            ]
+        )
     if args.action == "runtime":
         cmd.extend(
             [
@@ -216,6 +240,26 @@ def submit(args):
 
 
 def dispatch(args):
+    if args.action == "cupotential":
+        return submit(args)
+    if args.action == "cupotential-worker":
+        if not os.environ.get("INVOCATION_ID"):
+            raise ValueError("Submit using study cupotential")
+        from ..physics.cupotential import benchmark
+
+        return benchmark(
+            args.config,
+            args.study,
+            args.output,
+            args.python,
+            gpu=args.gpu,
+            replicate=args.replicate,
+            resume=args.resume,
+        )
+    if args.action == "verify" and (args.directory / "cupotential.json").exists():
+        from ..physics.cupotential import verify
+
+        return verify(args.directory)
     if args.action.startswith("runtime") or (
         args.action == "verify" and (args.directory / "runtime.json").is_file()
     ):

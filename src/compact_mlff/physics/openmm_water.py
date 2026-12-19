@@ -10,7 +10,7 @@ from ase.calculators.calculator import Calculator, all_changes
 from compact_mlff.data.split import sha256
 from compact_mlff.resources import gpu_session
 from .base import PhysicsResult, content_hash
-from .water import infer_molecules, validate_molecules, validate_water
+from .water import infer_molecules, validate_molecules, validate_water, whole_positions
 
 
 @dataclass(frozen=True)
@@ -57,6 +57,7 @@ class OpenMMWater:
             'adapter_sha256': sha256(__file__),
             'topology_code_sha256': sha256(Path(__file__).with_name('water.py')),
             'topology_policy': 'Unique minimum-image O-H mapping; fixed during MD; reject ambiguous/reactive geometries',
+            'image_policy': 'Reassemble molecules by minimum-image O-H vectors for PME exceptions',
             'cell_policy': 'ASE lower-triangular standard form with positions and forces rotated consistently',
             'energy_convention': 'Native MM interaction energy zero; no DFT atomic offsets or additional corrections',
             'units': {'energy': 'eV', 'forces': 'eV/angstrom'},
@@ -146,7 +147,7 @@ class OpenMMWater:
         validate_molecules(atoms,molecules)
         with gpu_session() if self.recipe.platform == 'CUDA' else nullcontext():
             (context, _, system), rotation, order = self._context(atoms,molecules)
-            context.setPositions((atoms.positions@rotation.T)[order]*.1*unit.nanometer)
+            context.setPositions((whole_positions(atoms,molecules)@rotation.T)[order]*.1*unit.nanometer)
             state = context.getState(getEnergy=True,getForces=True)
             energy = state.getPotentialEnergy().value_in_unit(unit.kilojoule_per_mole)*units.kJ/units.mol
             forces_mm = state.getForces(asNumpy=True).value_in_unit(unit.kilojoule_per_mole/unit.nanometer)

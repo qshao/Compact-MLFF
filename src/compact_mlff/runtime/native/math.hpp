@@ -235,7 +235,7 @@ HD inline void differentiate(const Model &m, const Edge &e, Site *sites,
 struct GPU;
 unsigned long long allocated(const GPU *);
 void release(GPU *);
-void evaluate(GPU *&, const Model &, const std::vector<int> &,
-              const std::vector<Edge> &, Result *, double &);
+void evaluate(GPU *&, const Model &, const std::vector<int> &, const double *,
+              const std::vector<Edge> *, Result *, double &);
 #endif
 } // namespace compact

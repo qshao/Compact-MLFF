@@ -16,12 +16,14 @@ struct GPU {
   thrust::device_vector<Result> results;
   thrust::device_vector<int> species;
   thrust::device_vector<Edge> edges;
+  thrust::device_vector<double> positions;
 };
 unsigned long long allocated(const GPU *g) {
   if (!g)
     return 0;
   return sizeof(Model) + g->species.capacity() * sizeof(int) +
          g->sites.capacity() * sizeof(Site) +
+         g->positions.capacity() * sizeof(double) +
          g->edges.capacity() * sizeof(Edge) +
          g->results.capacity() * sizeof(Result);
 }
@@ -32,12 +34,22 @@ struct Step {
   Result *f;
   int *z;
   Edge *edges;
+  double *x;
   int stage;
   __device__ void operator()(int i) const {
     if (stage % 2)
       site_step(*m, z[i], s[i], stage);
     else {
-      const Edge &e = edges[i];
+      Edge e = edges[i];
+      e.a = z[e.i];
+      e.b = z[e.j];
+      for (int k = 0; k < 3; ++k)
+        e.v[k] += x[3 * e.j + k] - x[3 * e.i + k];
+      if (distance(e) < .35) {
+        if (!stage)
+          add(s[e.i].energy, NAN);
+        return;
+      }
       if (!stage)
         describe(*m, e, s[e.i]);
       else if (stage == 6)
@@ -54,7 +66,8 @@ template <class T> T *ptr(thrust::device_vector<T> &v) {
   return thrust::raw_pointer_cast(v.data());
 }
 void evaluate(GPU *&g, const Model &m, const std::vector<int> &z,
-              const std::vector<Edge> &edges, Result *res, double &energy) {
+              const double *x, const std::vector<Edge> *links, Result *res,
+              double &energy) {
   if (!g) {
     g = new GPU;
   }
@@ -71,14 +84,17 @@ void evaluate(GPU *&g, const Model &m, const std::vector<int> &z,
     g->model = buf;
   }
   g->species.assign(z.begin(), z.end());
-  g->edges.assign(edges.begin(), edges.end());
+  if (links)
+    g->edges.assign(links->begin(), links->end());
+  g->positions.assign(x, x + 3 * z.size());
   g->sites.assign(z.size(), Site{});
   g->results.assign(z.size(), Result{});
   for (int k = 0; k <= 6; k += (k == 1 && m.angular != 2) ? 5 : 1)
-    thrust::for_each_n(thrust::device, thrust::counting_iterator<int>(0),
-                       int(k % 2 ? z.size() : edges.size()),
-                       Step{g->model, ptr(g->sites), ptr(g->results),
-                            ptr(g->species), ptr(g->edges), k});
+    thrust::for_each_n(
+        thrust::cuda::par_nosync, thrust::counting_iterator<int>(0),
+        int(k % 2 ? z.size() : g->edges.size()),
+        Step{g->model, ptr(g->sites), ptr(g->results), ptr(g->species),
+             ptr(g->edges), ptr(g->positions), k});
   energy = thrust::transform_reduce(g->sites.begin(), g->sites.end(), Energy{},
                                     0., thrust::plus<double>());
   thrust::copy(g->results.begin(), g->results.end(), res);
