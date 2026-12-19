@@ -17,6 +17,9 @@ def register(commands):
     sub = commands.add_parser(
         "study", help="Design, fit and inspect a compact force field"
     ).add_subparsers(dest="action", required=True)
+    from ..runtime import cli as runtime_cli
+
+    runtime_cli.register(sub)
     sub.add_parser(
         "plugins", help="List installed scoring policies without loading them"
     )
@@ -113,7 +116,7 @@ def submit(args):
 
     root = project_root()
     cfg, _, plan = load_inputs(args.config)
-    if args.action != "auto" and not plan["gpu"]:
+    if args.action not in ("auto", "runtime") and not plan["gpu"]:
         raise ValueError("Use study run for a CPU study")
     if args.gpu not in {r["index"] for r in gpu_inventory()}:
         raise ValueError("GPU unavailable")
@@ -156,17 +159,40 @@ def submit(args):
         "-m",
         "compact_mlff.cli",
         "study",
-        "auto-worker" if args.action == "auto" else "worker",
+        args.action + "-worker" if args.action in ("auto", "runtime") else "worker",
         str(args.config.resolve()),
         str(out),
         "--gpu",
         str(args.gpu),
     ]
     if args.action == "auto":
+        if args.policy and read(args.policy).get("native_threads"):
+            from ..runtime.search import library
+
+            cmd.insert(
+                cmd.index(sys.executable), "--setenv=CMLFF_LIBRARY=" + str(library())
+            )
         for key in ("policy", "database"):
             value = getattr(args, key)
             if value is not None:
                 cmd.extend(["--" + key, str(value.resolve())])
+    if args.action == "runtime":
+        cmd.extend(
+            [
+                "--study",
+                str(args.study.resolve()),
+                "--library",
+                str(args.library.resolve()),
+                "--steps",
+                str(args.steps),
+                "--blocks",
+                str(args.blocks),
+                "--repeats",
+                str(args.repeats),
+                "--threads",
+                *map(str, args.threads),
+            ]
+        )
     if args.resume:
         cmd.append("--resume")
     subprocess.run(cmd, check=True)
@@ -190,6 +216,12 @@ def submit(args):
 
 
 def dispatch(args):
+    if args.action.startswith("runtime") or (
+        args.action == "verify" and (args.directory / "runtime.json").is_file()
+    ):
+        from ..runtime import cli as runtime_cli
+
+        return runtime_cli.dispatch(args, submit)
     if args.action == "qualify":
         from ..auto.qualification import qualify
 

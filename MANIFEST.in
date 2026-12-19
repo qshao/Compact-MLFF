@@ -6,3 +6,5 @@ include configs/gpu_engines.example.yaml configs/les_charge_only.yaml
 include examples/portable.py examples/adapters/pyproject.toml examples/adapters/portable_fixtures.py
 include configs/science_water64.json
 include configs/auto_water64.json
+include examples/lammps_runtime.cpp
+include configs/runtime_water64.json

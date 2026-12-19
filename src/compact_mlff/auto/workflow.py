@@ -23,6 +23,7 @@ def settings(options):
         candidates=6,
         grid={},
         native_teachers=[],
+        native_threads=0,
         qualification={},
         max_parameters=1000000,
         checkpoint=4,
@@ -122,6 +123,8 @@ def settings(options):
         raise ValueError(
             "Predeclare qualification groups, MD duration and application checks"
         )
+    if type(p["native_threads"]) != int or not 0 <= p["native_threads"] <= 256:
+        raise ValueError("Invalid native thread count")
     if type(p["max_parameters"]) != int or p["max_parameters"] < 1:
         raise ValueError("Specify a parameter limit")
     return p
@@ -169,6 +172,17 @@ def setup(config, p, device):
     protocol["code"].update(
         {"auto/" + f.name: sha256(f) for f in Path(__file__).parent.glob("*.py")}
     )
+    if p["native_threads"]:
+        from ..runtime.search import library
+        from ..runtime import bridge
+
+        protocol["runtime_sha256"] = sha256(library())
+        protocol["code"].update(
+            {
+                "runtime/" + f.name: sha256(f)
+                for f in Path(bridge.__file__).parent.glob("*.py")
+            }
+        )
     return protocol, train, tune, valid, frames
 
 
@@ -222,6 +236,12 @@ def automate(config, out, options=None, *, gpu=None, resume=False, database=None
             rec["selected"] = [
                 name for name in rec["selected"] if counts[name] <= p["max_parameters"]
             ]
+            if p["native_threads"]:
+                from ..runtime.search import eligible
+
+                rec["selected"] = [
+                    key for key in rec["selected"] if eligible(grid[key], width)
+                ]
             if len(rec["selected"]) < 2:
                 raise ValueError("Parameter limit leaves fewer than two candidates")
             write(out / "protocol.json", protocol)
@@ -287,6 +307,15 @@ def execute(out, c, train, tune, valid, frames, device):
             c["options"]["dt_fs"],
             full,
         )
+        if p["native_threads"]:
+            from ..runtime.search import native_measurement
+
+            original = timings
+            timings = native_measurement(c, model, tune, calc, device, full)
+            timings["torch"] = original
+            timings["peak_gpu_bytes"] = max(
+                original["peak_gpu_bytes"], timings["resident_gpu_bytes"]
+            )
         memory = sum(
             t.numel() * t.element_size() for t in calc.net.state_dict().values()
         )
@@ -483,6 +512,11 @@ def reject(row, p):
     failed = []
     if row["ratio"] > 1:
         failed.append("tuning")
+    if p.get("native_threads") and (
+        not row["timing"]["parity"]["passed"]
+        or row["timing"]["native_bytes"] > p["max_bytes"]
+    ):
+        failed.append("native")
     if row["p95_ms"] > p["max_ms"]:
         failed.append("latency")
     if row["bytes"] > p["max_bytes"]:

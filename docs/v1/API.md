@@ -66,3 +66,7 @@ See [campaign design and evidence](SCIENCE.md). Call compact_mlff.api.campaign(c
 ## Automatic training
 
 See [automatic neural training](AUTO.md) for options. Use `api.automate(config, out, options, database=path)`, `api.verify_auto(out)`, `api.retime(config, out, timings, blocks=6, repeats=50)` and `api.qualify(out, confirmation, decision)`. Pass paths as pathlib.Path objects. Use api.open_model as a context manager for a successful bundle.
+
+## Native inference
+
+The [runtime guide](RUNTIME.md) describes compact_mlff.runtime.Native, build, export_bundle and the C header. Native inference works without importing PyTorch. Replaying the numerical qualification procedure requires the original model environment.

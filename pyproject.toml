@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "compact-mlff"
-version = "1.0.0rc7"
+version = "1.0.0rc8"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE", "THIRD_PARTY.md"]
@@ -29,3 +29,4 @@ testpaths = ["tests"]
 
 [tool.setuptools.package-data]
 "compact_mlff.study" = ["configure.html"]
+"compact_mlff.runtime" = ["native/*.cpp","native/*.cu","native/*.h","native/*.hpp","native/CMakeLists.txt"]

@@ -7,7 +7,9 @@
 
 [First study](#first-study) · [Examples](#choose-an-example) · [Configuration](docs/v1/CONFIGURATION.md) · [Python API](docs/v1/API.md) · [GPU setup](docs/v1/GPU.md) · [FAQ](docs/v1/FAQ.md)
 
-**New in 1.0.0rc7** · [Automatic neural training](docs/v1/AUTO.md) · [64-water GPU pilot](docs/v1/AUTO_WATER64.md)
+**New in 1.0.0rc8** · [C++ and CUDA runtime](docs/v1/RUNTIME.md) · [64-water performance](docs/v1/RUNTIME_WATER64.md)
+
+**From 1.0.0rc7** · [Automatic neural training](docs/v1/AUTO.md) · [64-water GPU pilot](docs/v1/AUTO_WATER64.md)
 
 **From 1.0.0rc6** · [Grouped scientific campaigns](docs/v1/SCIENCE.md)
 
@@ -118,10 +120,10 @@ The adaptive example creates an offline settings editor. Download the edited JSO
 
 ## Scientific scope
 
-Version **1.0.0rc7** is a research preview. No qualified potential is distributed. In an earlier water study a development winner missed the independent dimer force threshold. The small periodic replay showed no advantage for adaptive acquisition. See the [results and limitations](docs/v1/MANUSCRIPT.md) before interpreting a match.
+Version **1.0.0rc8** is a research preview. No qualified potential is distributed. In an earlier water study a development winner missed the independent dimer force threshold. The small periodic replay showed no advantage for adaptive acquisition. See the [results and limitations](docs/v1/MANUSCRIPT.md) before interpreting a match.
 
 - [Architecture](docs/v1/ARCHITECTURE.md), [plugin guide](docs/v1/PLUGINS.md) and [contributing](CONTRIBUTING.md)
 - [Engineering review](docs/v1/REVIEW.md), [third-party notices](THIRD_PARTY.md) and [citation metadata](CITATION.cff)
 - [Releases](https://github.com/qshao/Compact-MLFF/releases) and [issue tracker](https://github.com/qshao/Compact-MLFF/issues)
 
-For a downloaded wheel use `python -m pip install ./compact_mlff-1.0.0rc7-py3-none-any.whl`. The full source ZIP includes notebooks, tests and examples. GPU reference engines and native training packages require separate setup.
+For a downloaded wheel use `python -m pip install ./compact_mlff-1.0.0rc8-py3-none-any.whl`. The full source ZIP includes notebooks, tests and examples. GPU reference engines and native training packages require separate setup.

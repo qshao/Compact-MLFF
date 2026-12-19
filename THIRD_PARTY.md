@@ -1,6 +1,6 @@
-# Third-party review for 1.0.0rc7
+# Third-party review for 1.0.0rc8
 
-The MIT license in LICENSE covers the project's own code. The release contains Python source and a local settings editor. The project wheel does not bundle dependency wheels, engine binaries, containers, pseudopotentials, GPU libraries, datasets or pretrained parameters.
+The MIT license in LICENSE covers the project's own code. The release contains Python, C++ and CUDA sources and a local settings editor. The project wheel does not bundle dependency wheels, engine binaries, containers, pseudopotentials, GPU libraries, datasets or pretrained parameters.
 
 ## Installed separately
 
@@ -45,3 +45,5 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+The optional inference library builds locally using CMake, OpenMP and OpenSSL libcrypto. The CUDA option also needs the NVIDIA toolkit and Thrust. The LAMMPS callback example requires a separately installed LAMMPS library. Review the terms of linked components before distributing a compiled runtime or executable. The portable archives contain the source files only.
