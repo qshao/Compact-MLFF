@@ -180,3 +180,39 @@ def test_restore_and_gauge(tmp_path):
     np.testing.assert_allclose(
         restored.get_forces(a), calculator.get_forces(a), atol=1.0e-10
     )
+
+
+@pytest.mark.parametrize("precision", ["fp32", "neural32", "mesh32"])
+def test_precision(tmp_path, precision):
+    from dataclasses import asdict
+
+    from compact_mlff.latent.experiment import load_calculator
+
+    a = water()
+    ref = calc("pme")
+    path = tmp_path / "model.pt"
+    torch.save(
+        dict(
+            weights=ref.model.state_dict(),
+            config=asdict(ref.model.config),
+            offset=-156.0,
+        ),
+        path,
+    )
+    ref = load_calculator(path)
+    other = load_calculator(path, precision=precision)
+    assert other.model.energy.weight.dtype == (
+        torch.float64 if precision == "mesh32" else torch.float32
+    )
+    assert other.model.solvers["charge"].potential.smearing.dtype == (
+        torch.float64 if precision == "neural32" else torch.float32
+    )
+    assert abs(ref.get_potential_energy(a) - other.get_potential_energy(a)) < 2e-5
+    np.testing.assert_allclose(
+        ref.get_forces(a), other.get_forces(a), atol=2.0e-5, rtol=0
+    )
+    np.testing.assert_allclose(
+        ref.get_stress(a), other.get_stress(a), atol=2.0e-6, rtol=0
+    )
+    with pytest.raises(ValueError):
+        load_calculator(path, precision="fp16")

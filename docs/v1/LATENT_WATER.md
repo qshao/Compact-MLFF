@@ -50,3 +50,31 @@ Units are eV, eV/Å and ASE stress in eV/Å³. Use neutral stoichiometric H/O sy
 * The training loss is force-component MSE plus four times per-atom energy MSE, in the units above. The guided variant adds 100 times the dispersion energy-per-atom MSE and ten times the dispersion force MSE against the framework's finite D3(0) evaluator. D3 is auxiliary supervision only. Its damping, higher powers and truncation differ from the learned kernel. No D3 correction is added to the total labels or predictions.
 
 The module has no production acceptance, independent generalization, reactive chemistry or thermodynamic property claim. Repeated timing blocks measure execution variability within one short trajectory. Different models follow different trajectories. A comparison with native CUDA LAMMPS requires a separate implementation and parity checks.
+
+## Precision for inference
+
+Load each mode from the same unmodified checkpoint. The default stays FP64. The precision option is for the PyTorch calculator only. It does not alter fitting, the upstream MACE-LES backend or LAMMPS.
+
+```python
+from compact_mlff.latent.experiment import load_calculator
+
+calc = load_calculator("runs/latent/study/full/model.pt", precision="mesh32")
+```
+
+| Option | Neural descriptors and heads | Periodic solver | Local pair distances |
+|---|---|---|---|
+| fp64 | FP64 | FP64 | FP64 |
+| neural32 | FP32 | FP64 | FP64 before conversion |
+| mesh32 | FP64 | FP32 | FP64 |
+| fp32 | FP32 | FP32 | FP32 |
+
+With neural32, repulsion uses the original FP64 distances and the local atomic energy sum uses FP64. With mesh32, charge centering and periodic coordinates use solver precision. This option is a control with no effect on a purely local model. In all modes, ASE positions, neighbor selection, strain input, energy gauge restoration and integration remain double precision. The fp32 mode casts absolute coordinates before pair subtraction, which may amplify cancellation for unwrapped coordinates. Keep positions near the simulation cell and check translation sensitivity for your intended coordinate range.
+
+After training, compare matched checkpoints from the source tree. Use a fresh output directory. For a workstation GPU, replace the CPU flag with `--gpu 0` or `--gpu 1` and set CUDA_VISIBLE_DEVICES to that physical index. The default GPU index is 1. Use one idle device under its exclusive lease. The comparison disables TF32. The study uses four validation frames and a separate 17-step NVE smoke check starting from the first one. Timings include energy and conservative forces on a prepared graph, excluding list creation, CPU transfers and MD integration. Each mode gets three warmup calls, then eight five-call blocks in alternating order. The GPU timer synchronizes each block. Model-level results are saved after each completed case. Rerunning the identical command resumes at the next missing model.
+
+```bash
+python examples/latent_precision.py data/normalized/water_v1 runs/latent/study runs/latent/prec_cpu --cpu
+python examples/latent_precision_report.py runs/latent/prec_cpu
+```
+
+Inspect force and stress deviations as well as speed. Small differences from FP64 do not imply agreement with reference chemistry. The short trajectories cannot establish long-term stability.

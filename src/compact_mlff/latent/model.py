@@ -1,4 +1,4 @@
-"""Experimental neutral periodic H/O model. Å, eV and FP64 throughout."""
+"""Experimental neutral periodic H/O model. Å, eV and FP64 by default."""
 
 from dataclasses import dataclass
 from math import sqrt
@@ -67,7 +67,7 @@ def graph(atoms, config, device="cpu"):
 
 def distances(x, cell, edges):
     i, j, shift = edges
-    v = x[j] - x[i] + shift @ cell
+    v = x[j] - x[i] + shift.to(cell.dtype) @ cell
     return i, j, v, v.norm(dim=-1)
 
 
@@ -107,9 +107,41 @@ class LatentWater(nn.Module):
             )
         self.double()
 
+    def inference_precision(self, precision):
+        """Configure a freshly loaded FP64 checkpoint. Never upcast rounded weights."""
+        if precision not in ("fp64", "fp32", "neural32", "mesh32"):
+            raise ValueError("Unknown latent inference precision")
+        if self.centers.dtype != torch.float64 or any(
+            s.potential.smearing.dtype != torch.float64 for s in self.solvers.values()
+        ):
+            raise ValueError("Reload FP64 weights before changing precision")
+        if precision == "fp32":
+            self.float()
+        elif precision == "mesh32":
+            self.solvers.float()
+        elif precision == "neural32":
+            for head in (
+                self.encoder,
+                self.energy,
+                self.charge,
+                self.dispersion,
+                self.repulsion,
+            ):
+                if head is not None:
+                    head.float()
+            self.centers = self.centers.float()
+            self.species = self.species.float()
+        self._single_geometry = precision == "fp32"
+        return self.eval()
+
     def reciprocal(self, key, weights, cell, x):
         # Only the Gaussian long-range kernel is part of this Hamiltonian.
         # Empty real-space lists intentionally omit the singular complement.
+        dtype = self.solvers[key].potential.smearing.dtype
+        weights = weights.to(dtype)
+        if key == "charge":
+            weights = weights - weights.mean()
+        cell, x = cell.to(dtype), x.to(dtype)
         potentials = self.solvers[key](
             weights, cell, x, x.new_empty((0, 2), dtype=torch.long), x.new_empty(0)
         )
@@ -134,12 +166,15 @@ class LatentWater(nn.Module):
         return self.encoder(features), switch
 
     def forward(self, x, cell, z, edges, outer):
+        if getattr(self, "_single_geometry", False):
+            x, cell = x.float(), cell.float()
         i, j, v, r = distances(x, cell, edges)
-        h, switch = self.encode(z, i, j, v, r)
-        parts = {"local": self.energy(h).sum()}
+        dtype = self.centers.dtype
+        h, switch = self.encode(z, i, j, v.to(dtype), r.to(dtype))
+        parts = {"local": self.energy(h).sum(dtype=x.dtype)}
         if self.charge is not None:
             q = 0.5 * self.charge(h).tanh()
-            parts["charge"] = self.reciprocal("charge", q - q.mean(), cell, x)
+            parts["charge"] = self.reciprocal("charge", q, cell, x)
         if self.repulsion is not None:
             a, b = self.repulsion(h).tanh().unbind(1)
             parts["repulsion"] = (

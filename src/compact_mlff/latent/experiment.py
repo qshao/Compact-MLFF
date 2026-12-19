@@ -59,11 +59,13 @@ def inputs(root, ntrain, nvalid):
     return frames, offset
 
 
-def load_calculator(path, device="cpu"):
+def load_calculator(path, device="cpu", *, precision="fp64"):
     state = torch.load(path, map_location="cpu", weights_only=True)
     model = LatentWater(Config(**state["config"]))
     model.load_state_dict(state["weights"])
-    return LatentCalculator(model.to(device).eval(), state["offset"])
+    return LatentCalculator(
+        model.inference_precision(precision).to(device), state["offset"]
+    )
 
 
 def errors(model, items, shift=0.0):
