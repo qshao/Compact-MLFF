@@ -1,10 +1,8 @@
 """Read-only environment inventory; CUDA verification requires GPU device access."""
 import importlib.metadata
-import json
 import platform
 import shutil
 import subprocess
-from pathlib import Path
 
 
 def doctor():

@@ -115,57 +115,126 @@ void evaluate(GPU *&g, const Model &m, const std::vector<int> &z,
 }
 } // namespace compact
 
+#include <curand_kernel.h>
 namespace compact {
-// A block owns all atoms. No halo transfers, host list rebuilds or host
-// reductions between the first and last velocity Verlet kick.
-struct BlockState {
-  int n, capacity;
-  double3 box;
-  double dt, factor, r2;
+// Fractional cell bins. Reciprocal heights guarantee that the only
+// candidates within the list radius occur in adjacent periodic bins.
+struct Box {
+  double h[6], height[3];
+  int dims[3];
+  __device__ void fractional(double *q, double scale) const {
+    q[2] /= scale * h[2];
+    q[1] = (q[1] / scale - q[2] * h[5]) / h[1];
+    q[0] = (q[0] / scale - q[2] * h[4] - q[1] * h[3]) / h[0];
+  }
+  __device__ int bin(int i, int j, int k) const {
+    return ((i + dims[0]) % dims[0] * dims[1] + (j + dims[1]) % dims[1]) *
+               dims[2] +
+           (k + dims[2]) % dims[2];
+  }
+};
+struct Control {
+  double scale, oldScale, previous, logRatio, move;
+  int rebuild, bad;
+};
+using RNG = curandStatePhilox4_32_10_t;
+struct State {
+  int n, cap, bins;
+  Box box;
+  double dt, factor, cut, temp, pressure;
   double *x, *v, *mass, *anchor;
-  int *indices, *size, *rebuild, *bad;
+  int *ids, *size, *head, *next;
   Site *sites;
   Result *forces;
   Model *model;
   int *z;
+  Control *state;
+  RNG *rng;
+  __device__ void bin(int i, int *b) const {
+    double q[3] = {x[3 * i], x[3 * i + 1], x[3 * i + 2]};
+    box.fractional(q, state->scale);
+    for (int k = 0; k < 3; k++) {
+      if (!isfinite(q[k])) {
+        atomicExch(&state->bad, 1);
+        q[k] = 0;
+      }
+      b[k] = min(box.dims[k] - 1, int((q[k] - floor(q[k])) * box.dims[k]));
+    }
+  }
   __device__ Edge edge(int i, int j) const {
     Edge e{i, j, z[i], z[j], {}};
-    double lengths[3] = {box.x, box.y, box.z};
-    for (int k = 0; k < 3; k++) {
-      double d = x[3 * j + k] - x[3 * i + k];
-      e.v[k] = d - nearbyint(d / lengths[k]) * lengths[k];
-    }
+    double q[3], s = state->scale;
+    for (int k = 0; k < 3; k++)
+      q[k] = e.v[k] = x[3 * j + k] - x[3 * i + k];
+    box.fractional(q, s);
+    for (int k = 0; k < 3; k++)
+      q[k] = nearbyint(q[k]);
+    e.v[0] -= s * (q[0] * box.h[0] + q[1] * box.h[3] + q[2] * box.h[4]);
+    e.v[1] -= s * (q[1] * box.h[1] + q[2] * box.h[5]);
+    e.v[2] -= s * q[2] * box.h[2];
     return e;
   }
 };
-__global__ void build_rows(BlockState a) {
+__global__ void init_rng(State a, int seed) {
   int i = blockIdx.x * blockDim.x + threadIdx.x;
-  if (i >= a.n || !*a.rebuild)
+  if (i <= a.n)
+    curand_init(seed, i, 0, a.rng + i);
+}
+__global__ void clear_bins(State a) {
+  int i = blockIdx.x * blockDim.x + threadIdx.x;
+  if (i < a.bins && a.state->rebuild)
+    a.head[i] = -1;
+}
+__global__ void insert(State a) {
+  int i = blockIdx.x * blockDim.x + threadIdx.x;
+  if (i >= a.n || !a.state->rebuild)
     return;
-  int count = 0;
-  for (int j = 0; j < a.n; j++)
-    if (j != i) {
-      Edge e = a.edge(i, j);
-      if (e.v[0] * e.v[0] + e.v[1] * e.v[1] + e.v[2] * e.v[2] < a.r2) {
-        if (count >= a.capacity) {
-          atomicExch(a.bad, 1);
-          break;
+  int b[3];
+  a.bin(i, b);
+  a.next[i] = atomicExch(&a.head[a.box.bin(b[0], b[1], b[2])], i);
+}
+__global__ void rows(State a) {
+  int i = blockIdx.x * blockDim.x + threadIdx.x;
+  if (i >= a.n || !a.state->rebuild)
+    return;
+  int b[3], c = 0;
+  a.bin(i, b);
+  for (int x = -1; x < min(2, a.box.dims[0] - 1); x++)
+    for (int y = -1; y < min(2, a.box.dims[1] - 1); y++)
+      for (int z = -1; z < min(2, a.box.dims[2] - 1); z++)
+        for (int j = a.head[a.box.bin(b[0] + x, b[1] + y, b[2] + z)]; j >= 0;
+             j = a.next[j]) {
+          if (j == i)
+            continue;
+          auto e = a.edge(i, j);
+          if (distance(e) < a.cut) {
+            if (c == a.cap) {
+              atomicExch(&a.state->bad, 1);
+              continue;
+            }
+            a.ids[(c++) * a.n + i] = j;
+          }
         }
-        a.indices[count++ * a.n + i] = j;
-      }
-    }
-  a.size[i] = count;
+  a.size[i] = c;
   for (int k = 3 * i; k < 3 * i + 3; k++)
     a.anchor[k] = a.x[k];
 }
-__global__ void edge_pass(BlockState a, bool backward) {
+__global__ void clear_sites(State a) {
+  int i = blockIdx.x * blockDim.x + threadIdx.x;
+  if (!i)
+    a.state->rebuild = 0;
+  if (i < a.n) {
+    a.sites[i] = Site{};
+    a.forces[i] = Result{};
+  }
+}
+__global__ void edges_pass(State a, bool backward) {
   int i = blockIdx.x * blockDim.x + threadIdx.x;
   if (i >= a.n || blockIdx.y >= a.size[i])
     return;
-  int j = a.indices[blockIdx.y * a.n + i];
-  Edge e = a.edge(i, j);
+  Edge e = a.edge(i, a.ids[blockIdx.y * a.n + i]);
   if (distance(e) < .35) {
-    atomicExch(a.bad, 1);
+    atomicExch(&a.state->bad, 1);
     return;
   }
   if (backward)
@@ -173,87 +242,209 @@ __global__ void edge_pass(BlockState a, bool backward) {
   else
     describe(*a.model, e, a.sites[i]);
 }
-__global__ void kick(BlockState a, bool move) {
+__global__ void forward(State a) {
+  int i = blockIdx.x * blockDim.x + threadIdx.x;
+  if (i < a.n)
+    site_step(*a.model, a.z[i], a.sites[i], 1);
+}
+// Velocity Verlet with an optional exact Ornstein-Uhlenbeck velocity refresh.
+constexpr double kb = 8.617333262145e-5;
+__global__ void kick(State a, bool move) {
   int i = blockIdx.x * blockDim.x + threadIdx.x;
   if (i >= a.n)
     return;
   double d2 = 0;
   for (int k = 0; k < 3; k++) {
-    int idx = 3 * i + k;
-    double v =
-        a.v[idx] + .5 * a.dt * a.factor / a.mass[i] * a.forces[i].force[k];
+    int j = 3 * i + k;
+    double v = a.v[j] + .5 * a.dt * a.factor / a.mass[i] * a.forces[i].force[k];
+    if (!move && a.temp > 0) {
+      double decay = exp(-a.dt / .1);
+      v = decay * v +
+          sqrt((1 - decay * decay) * kb * a.temp * a.factor / a.mass[i]) *
+              curand_normal_double(a.rng + i);
+    }
     if (!(fabs(v) < 1e9)) {
-      atomicExch(a.bad, 1);
+      atomicExch(&a.state->bad, 1);
       return;
     }
-    a.v[idx] = v;
+    a.v[j] = v;
     if (move) {
-      a.x[idx] += a.dt * v;
-      double d = a.x[idx] - a.anchor[idx];
+      a.x[j] += a.dt * v;
+      double d = a.x[j] - a.anchor[j];
       d2 += d * d;
-      if (!(fabs(d) < .5 * fmin(a.box.x, fmin(a.box.y, a.box.z))))
-        atomicExch(a.bad, 1);
+      if (!(fabs(d) < .5 * a.box.height[k] * a.state->scale))
+        atomicExch(&a.state->bad, 1);
     }
   }
   if (d2 >= .0625)
-    atomicExch(a.rebuild, 1);
+    atomicExch(&a.state->rebuild, 1);
 }
+// Symmetric log-volume proposals. The Jacobian includes the volume measure.
+__global__ void volume(State a, bool accept) {
+  auto &c = *a.state;
+  double e = 0;
+  for (int i = 0; i < a.n; i++)
+    e += a.sites[i].energy;
+  if (!isfinite(e))
+    c.bad = 1;
+  if (!accept) {
+    c.previous = e;
+    c.oldScale = c.scale;
+    c.logRatio = .006 * (curand_uniform_double(a.rng + a.n) - .5);
+    c.move = exp(c.logRatio / 3);
+    for (int k = 0; k < 3; k++)
+      if (c.scale * c.move * a.box.height[k] <= 2 * a.cut ||
+          c.scale * c.move < .9) {
+        c.bad = 1;
+        c.move = 1;
+        c.logRatio = 0;
+      }
+    c.scale *= c.move;
+  } else {
+    double dv = a.box.h[0] * a.box.h[1] * a.box.h[2] * pow(c.oldScale, 3) *
+                expm1(c.logRatio);
+    double logp =
+        (a.n + 1) * c.logRatio -
+        (e - c.previous + a.pressure * dv / 1602176.634) / (kb * a.temp);
+    if (log(curand_uniform_double(a.rng + a.n)) > logp) {
+      c.scale = c.oldScale;
+      c.move = 1 / c.move;
+    } else
+      c.move = 1;
+  }
+  c.rebuild = 1;
+}
+__global__ void rescale(State a) {
+  int i = blockIdx.x * blockDim.x + threadIdx.x;
+  if (i < 3 * a.n)
+    a.x[i] *= a.state->move;
+}
+void check_cuda(cudaError_t err) {
+  if (err != cudaSuccess)
+    throw std::runtime_error(cudaGetErrorString(err));
+}
+struct Stream {
+  cudaStream_t s = nullptr;
+  cudaGraph_t graph = nullptr;
+  cudaGraphExec_t exec = nullptr;
+  Stream() { check_cuda(cudaStreamCreateWithFlags(&s, cudaStreamNonBlocking)); }
+  ~Stream() {
+    if (exec)
+      cudaGraphExecDestroy(exec);
+    if (graph)
+      cudaGraphDestroy(graph);
+    cudaStreamDestroy(s);
+  }
+};
 void resident(const Model &m, const std::vector<int> &z, double *x, double *v,
-              const double *mass, const double *box, double dt, double factor,
-              int steps) {
-  int n = z.size(), cap = std::min(n - 1, 256), blocks = (n + 127) / 128;
+              const double *mass, double *h, double dt, double factor,
+              int steps, double temp, int baro, double pressure, int seed,
+              int graph) {
+  int n = z.size(), cap = std::min(n - 1, 256), bins = 1;
+  Box box{};
+  for (int k = 0; k < 6; k++) {
+    if (!std::isfinite(h[k]) || fabs(h[k]) >= 1e9)
+      throw std::runtime_error("Invalid box");
+    box.h[k] = h[k];
+  }
+  box.height[0] = h[0] / sqrt(1 + pow(h[3] / h[1], 2) +
+                              pow((h[3] * h[5] / h[1] - h[4]) / h[2], 2));
+  box.height[1] = h[1] / sqrt(1 + pow(h[5] / h[2], 2));
+  box.height[2] = h[2];
+  for (int k = 0; k < 3; k++) {
+    if (!(box.height[k] > 2 * (m.cutoff + .5)))
+      throw std::runtime_error("Cell too narrow for single-image graph");
+    box.dims[k] = int(std::min(
+        128., floor((baro ? .9 : 1.) * box.height[k] / (m.cutoff + .5))));
+    bins *= box.dims[k];
+  }
   auto bytes = reinterpret_cast<const unsigned char *>(&m);
   thrust::device_vector<unsigned char> model(bytes, bytes + sizeof(m));
   thrust::device_vector<int> types(z.begin(), z.end()), indices(n * cap),
-      size(n), rebuild(1, 1), bad(1, 0);
+      size(n), head(bins), next(n);
   thrust::device_vector<double> dx(x, x + 3 * n), dv(v, v + 3 * n),
       dm(mass, mass + n), anchor(n * 3);
   thrust::device_vector<Site> sites(n);
   thrust::device_vector<Result> forces(n);
-  BlockState a{n,
-               cap,
-               make_double3(box[0], box[1], box[2]),
-               dt,
-               factor,
-               (m.cutoff + .5) * (m.cutoff + .5),
-               ptr(dx),
-               ptr(dv),
-               ptr(dm),
-               ptr(anchor),
-               ptr(indices),
-               ptr(size),
-               ptr(rebuild),
-               ptr(bad),
-               ptr(sites),
-               ptr(forces),
-               reinterpret_cast<Model *>(ptr(model)),
-               ptr(types)};
-  auto check = [](cudaError_t status) {
-    if (status != cudaSuccess)
-      throw std::runtime_error(cudaGetErrorString(status));
+  thrust::device_vector<Control> control(1, Control{1, 1, 0, 0, 1, 1, 0});
+  thrust::device_vector<RNG> rng(temp > 0 ? n + 1 : 0);
+  State a{n,
+          cap,
+          bins,
+          box,
+          dt,
+          factor,
+          m.cutoff + .5,
+          temp,
+          pressure,
+          ptr(dx),
+          ptr(dv),
+          ptr(dm),
+          ptr(anchor),
+          ptr(indices),
+          ptr(size),
+          ptr(head),
+          ptr(next),
+          ptr(sites),
+          ptr(forces),
+          reinterpret_cast<Model *>(ptr(model)),
+          ptr(types),
+          ptr(control),
+          ptr(rng)};
+  int threads = 128, grid;
+  check_cuda(
+      cudaOccupancyMaxPotentialBlockSize(&grid, &threads, edges_pass, 0, 256));
+  int blocks = (n + threads - 1) / threads;
+  Stream stream;
+  auto s = stream.s;
+  check_cuda(cudaDeviceSynchronize());
+  auto compute = [&]() {
+    clear_bins<<<(bins + threads - 1) / threads, threads, 0, s>>>(a);
+    insert<<<blocks, threads, 0, s>>>(a);
+    rows<<<blocks, threads, 0, s>>>(a);
+    clear_sites<<<blocks, threads, 0, s>>>(a);
+    edges_pass<<<dim3(blocks, cap), threads, 0, s>>>(a, false);
+    forward<<<blocks, threads, 0, s>>>(a);
+    edges_pass<<<dim3(blocks, cap), threads, 0, s>>>(a, true);
   };
-  for (int i = 0; i <= steps; i++) {
-    build_rows<<<blocks, 128>>>(a);
-    check(cudaMemsetAsync(a.rebuild, 0, sizeof(int)));
-    thrust::for_each_n(thrust::cuda::par_nosync,
-                       thrust::counting_iterator<int>(0), n,
-                       Clear{a.sites, a.forces, n});
-    edge_pass<<<dim3(blocks, cap), 128>>>(a, false);
-    thrust::for_each_n(thrust::cuda::par_nosync,
-                       thrust::counting_iterator<int>(0), n,
-                       Step{a.model, a.sites, a.forces, a.z, nullptr, a.x, 1});
-    edge_pass<<<dim3(blocks, cap), 128>>>(a, true);
-    if (i)
-      kick<<<blocks, 128>>>(a, false);
-    if (i < steps)
-      kick<<<blocks, 128>>>(a, true);
-    check(cudaGetLastError());
+  auto step = [&]() {
+    kick<<<blocks, threads, 0, s>>>(a, true);
+    compute();
+    kick<<<blocks, threads, 0, s>>>(a, false);
+  };
+  if (temp > 0)
+    init_rng<<<(n + threads) / threads, threads, 0, s>>>(a, seed);
+  compute();
+  if (graph) {
+    check_cuda(cudaStreamSynchronize(s));
+    check_cuda(cudaStreamBeginCapture(s, cudaStreamCaptureModeThreadLocal));
+    step();
+    check_cuda(cudaStreamEndCapture(s, &stream.graph));
+    check_cuda(
+        cudaGraphInstantiate(&stream.exec, stream.graph, nullptr, nullptr, 0));
   }
-  check(cudaDeviceSynchronize());
-  if (bad[0])
-    throw std::runtime_error("CUDA NVE overlap, unsafe motion, nonfinite state "
-                             "or neighbor capacity exceeded");
+  for (int i = 1; i <= steps; i++) {
+    if (graph)
+      check_cuda(cudaGraphLaunch(stream.exec, s));
+    else
+      step();
+    if (baro && i % 10 == 0) {
+      for (int j = 0; j < 2; j++) {
+        volume<<<1, 1, 0, s>>>(a, j == 1);
+        rescale<<<(3 * n + threads - 1) / threads, threads, 0, s>>>(a);
+        compute();
+      }
+    }
+    check_cuda(cudaGetLastError());
+  }
+  check_cuda(cudaStreamSynchronize(s));
+  Control c = control[0];
+  if (c.bad)
+    throw std::runtime_error(
+        "Unsafe CUDA trajectory, narrow cell or neighbor overflow");
   thrust::copy(dx.begin(), dx.end(), x);
   thrust::copy(dv.begin(), dv.end(), v);
+  for (int k = 0; k < 6; k++)
+    h[k] *= c.scale;
 }
 } // namespace compact

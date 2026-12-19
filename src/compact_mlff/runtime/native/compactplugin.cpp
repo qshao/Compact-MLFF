@@ -41,7 +41,7 @@ int element(const char *name) {
 }
 class Compact final : public Pair {
   cmlff_context *model = nullptr;
-  int gpu = 0;
+  int gpu = 0, mode = CMLFF_DOUBLE;
   std::vector<int> species, z, offsets, ids;
   std::vector<double> f;
 
@@ -60,8 +60,10 @@ public:
     }
   }
   void settings(int n, char **arg) override {
-    if (n != 1 || (strcmp(arg[0], "cpu") && strcmp(arg[0], "cuda")))
-      error->all(FLERR, "Use pair_style compactmlff cpu|cuda");
+    if ((n != 1 && (n != 2 || strcmp(arg[1], "mixed"))) ||
+        (strcmp(arg[0], "cpu") && strcmp(arg[0], "cuda")))
+      error->all(FLERR, "Use pair_style compactmlff cpu|cuda [mixed]");
+    mode = n == 2 ? CMLFF_MIXED : CMLFF_DOUBLE;
     gpu = !strcmp(arg[0], "cuda");
     if (gpu) {
       // Require one explicitly masked physical device per rank on each host.
@@ -106,7 +108,7 @@ public:
         setflag[i][j] = 1;
     }
     cmlff_free(model);
-    model = cmlff_load(arg[2], gpu, CMLFF_DOUBLE, 1);
+    model = cmlff_load(arg[2], gpu, mode, 1);
     if (!model)
       error->one(FLERR, "Compact-MLFF load failed: {}", cmlff_error());
     if (!cmlff_cutoff(model))
@@ -125,17 +127,17 @@ public:
     neighbor->add_request(this, NeighConst::REQ_FULL);
     offsets.clear();
   }
-  void advance(int steps) {
+  void advance(int steps, double temp, int baro, double pressure, int seed,
+               int graph) {
     int n = atom->nlocal;
     if (!gpu || !model || species.size() != size_t(atom->ntypes + 1) ||
-        n != atom->natoms || n < 2 || domain->triclinic || modify->nfix ||
+        n != atom->natoms || n < 2 || modify->nfix ||
         strcmp(update->unit_style, "metal") ||
         strcmp(atom->atom_style, "atomic") || !domain->xperiodic ||
         !domain->yperiodic || !domain->zperiodic || domain->dimension != 3 ||
         steps <= 0 || steps > 100000)
-      error->all(FLERR,
-                 "compact_nve requires one CUDA rank, periodic orthogonal "
-                 "atomic metal box, no fixes and 1..100000 steps");
+      error->all(FLERR, "compact_nve requires one CUDA rank, periodic "
+                        "atomic metal box, no fixes and 1..100000 steps");
     std::vector<double> masses(n);
     z.resize(n);
     for (int i = 0; i < n; i++) {
@@ -143,9 +145,27 @@ public:
       masses[i] = atom->mass[atom->type[i]];
     }
     auto begin = std::chrono::steady_clock::now();
-    if (cmlff_nve(model, n, z.data(), atom->x[0], atom->v[0], masses.data(),
-                  domain->prd, update->dt, force->ftm2v, steps))
-      error->all(FLERR, "CUDA NVE failure: {}", cmlff_error());
+    double h[6] = {domain->prd[0], domain->prd[1], domain->prd[2],
+                   domain->xy,     domain->xz,     domain->yz};
+    // MC volume proposals scale positions relative to the box origin.
+    std::vector<double> coords(3 * n);
+    for (int i = 0; i < 3 * n; ++i)
+      coords[i] = atom->x[i / 3][i % 3] - domain->boxlo[i % 3];
+    if (cmlff_md(model, n, z.data(), coords.data(), atom->v[0], masses.data(),
+                 h, update->dt, force->ftm2v, steps, temp, baro, pressure, seed,
+                 graph))
+      error->all(FLERR, "CUDA integration failure: {}", cmlff_error());
+    for (int i = 0; i < 3 * n; ++i)
+      atom->x[i / 3][i % 3] = coords[i] + domain->boxlo[i % 3];
+    if (baro) {
+      for (int k = 0; k < 3; k++)
+        domain->boxhi[k] = domain->boxlo[k] + h[k];
+      domain->xy = h[3];
+      domain->xz = h[4];
+      domain->yz = h[5];
+      domain->set_global_box();
+      domain->set_local_box();
+    }
     for (int i = 0; i < n; i++)
       domain->remap(atom->x[i], atom->image[i]);
     offsets.clear();
@@ -153,8 +173,8 @@ public:
     double elapsed =
         std::chrono::duration<double>(std::chrono::steady_clock::now() - begin)
             .count();
-    utils::logmesg(lmp, "Compact resident NVE {} timesteps/s\n",
-                   steps / elapsed);
+    utils::logmesg(lmp, "Compact resident {} {} timesteps/s\n",
+                   baro ? "NPT" : (temp > 0 ? "NVT" : "NVE"), steps / elapsed);
   }
   void compute(int ef, int vf) override {
     ev_init(ef, vf);
@@ -218,11 +238,22 @@ public:
     int size;
     MPI_Comm_size(world, &size);
     auto *pair = dynamic_cast<Compact *>(force->pair);
-    if (n != 1 || size != 1 || !pair || !domain->box_exist || !atom->mass)
+    if ((n != 1 && n != 6) || size != 1 || !pair || !domain->box_exist ||
+        !atom->mass)
       error->all(
           FLERR,
           "Require compact_nve steps with one configured compactmlff rank");
-    pair->advance(utils::inumeric(FLERR, args[0], false, lmp));
+    auto integer = [&](int i) {
+      return utils::inumeric(FLERR, args[i], false, lmp);
+    };
+    auto real = [&](int i) {
+      return utils::numeric(FLERR, args[i], false, lmp);
+    };
+    if (n == 1)
+      pair->advance(integer(0), 0, 0, 0, 1, 0);
+    else
+      pair->advance(integer(0), real(1), integer(2), real(3), integer(4),
+                    integer(5));
   }
 };
 void *create_block(void *l) {
@@ -237,7 +268,7 @@ extern "C" void lammpsplugin_init(void *lmp, void *handle, void *reg) {
   p.version = LAMMPS_VERSION;
   p.style = "pair";
   p.name = "compactmlff";
-  p.info = "Compact-MLFF domain-decomposed FP64";
+  p.info = "Compact-MLFF domain-decomposed pair style";
   p.author = "Compact-MLFF contributors";
   p.creator.v1 = create_pair;
   p.handle = handle;
@@ -246,5 +277,8 @@ extern "C" void lammpsplugin_init(void *lmp, void *handle, void *reg) {
   p.name = "compact_nve";
   p.info = "Compact-MLFF single-GPU NVE";
   p.creator.v1 = create_block;
+  reinterpret_cast<lammpsplugin_regfunc>(reg)(&p, lmp);
+  p.name = "compact_md";
+  p.info = "Compact-MLFF CUDA ensembles";
   reinterpret_cast<lammpsplugin_regfunc>(reg)(&p, lmp);
 }

@@ -10,7 +10,8 @@ import numpy as np
 from ase import units
 from ase.io import read
 from ase.io.trajectory import Trajectory
-from ase.md.velocitydistribution import MaxwellBoltzmannDistribution, Stationary
+from ase.md.velocitydistribution import Stationary
+from .velocities import thermalize_momenta
 from ase.md.verlet import VelocityVerlet
 from .md_stability import energy_trace
 from .rdf import radial_distribution
@@ -22,7 +23,7 @@ from compact_mlff.resources import gpu_serialized
 
 def initialize(atoms,temperature,seed):
     atoms=atoms.copy()
-    MaxwellBoltzmannDistribution(atoms,temperature_K=temperature,rng=np.random.default_rng(seed))
+    thermalize_momenta(atoms,temperature_K=temperature,rng=np.random.default_rng(seed))
     Stationary(atoms)
     return atoms
 

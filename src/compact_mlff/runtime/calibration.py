@@ -1,7 +1,6 @@
 """Group split-conformal bounds for the exact deployed FP64 neural model."""
 
 from math import ceil
-from pathlib import Path
 
 import numpy as np
 from ase.io import iread

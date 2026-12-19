@@ -8,7 +8,7 @@ import numpy as np
 from ase import units
 from ase.io import read
 from ase.io.trajectory import Trajectory
-from ase.md.velocitydistribution import MaxwellBoltzmannDistribution
+from .velocities import thermalize_momenta
 
 from compact_mlff.data.split import sha256
 from compact_mlff.resources import gpu_serialized, run_logged, utc
@@ -37,7 +37,7 @@ def initialize_pilot_state(system, temperature_K, seed):
     # references, not current forces, and must not enter trajectory safety.
     for name in ['force', 'forces']:
         atoms.arrays.pop(name, None)
-    MaxwellBoltzmannDistribution(atoms, temperature_K=temperature_K,
+    thermalize_momenta(atoms, temperature_K=temperature_K,
                                  rng=np.random.default_rng(seed))
     return atoms
 

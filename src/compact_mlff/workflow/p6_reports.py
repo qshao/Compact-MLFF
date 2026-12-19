@@ -1,7 +1,6 @@
 """Evidence-bound P6 matrix exports; missing measurements remain missing."""
 import json
 from pathlib import Path
-import numpy as np
 from compact_mlff.data.split import sha256
 from compact_mlff.evaluation.water_dynamics import numerical_gate,json_hash
 from compact_mlff.optimization.candidates import candidate_matrix

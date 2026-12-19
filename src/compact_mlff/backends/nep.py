@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import shutil
 from compact_mlff.resources import run_logged, training_health
-from .base import CapabilityReport, TrainedModelArtifact, BackendDataPaths, assert_training_inputs
+from .base import CapabilityReport, TrainedModelArtifact, assert_training_inputs
 
 from compact_mlff.project import project_root
 
@@ -50,7 +50,6 @@ def create_calculator(artifact):
 class NEPBackend:
     def check_environment(self):
         import subprocess
-        from compact_mlff.data.split import sha256
         expected='11ba6fbdb4d71b2cdb351b39972fa057521585b3'
         check=subprocess.run(['git','-C',str(ROOT/'vendor/GPUMD'),'rev-parse','HEAD'],capture_output=True,text=True)
         source_ok=check.returncode==0 and check.stdout.strip()==expected

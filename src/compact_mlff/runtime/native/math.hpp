@@ -233,7 +233,8 @@ HD inline void differentiate(const Model &m, const Edge &e, Site *sites,
 }
 #ifdef USE_CUDA
 void resident(const Model &, const std::vector<int> &, double *, double *,
-              const double *, const double *, double, double, int);
+              const double *, double *, double, double, int, double, int,
+              double, int, int);
 struct GPU;
 unsigned long long allocated(const GPU *);
 void release(GPU *);

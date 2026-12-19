@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 import numpy as np
 from compact_mlff.resources import run_logged, training_health
-from .base import CapabilityReport, TrainedModelArtifact, Predictions, BackendDataPaths, assert_training_inputs
+from .base import CapabilityReport, TrainedModelArtifact, Predictions
 
 
 def training_command(train,valid,run_dir,config):

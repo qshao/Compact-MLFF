@@ -139,7 +139,6 @@ class OpenMMWater:
         return payload, rotation, order
 
     def evaluate(self, atoms, molecules=None):
-        import openmm as mm
         from openmm import unit
         validate_water(atoms)
         molecules = infer_molecules(atoms) if molecules is None else tuple(map(tuple,molecules))

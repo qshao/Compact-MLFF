@@ -33,6 +33,12 @@ int cmlff_local(cmlff_context *, int owned, int total, const int *z,
 int cmlff_nve(cmlff_context *, int n, const int *z, double *xyz,
               double *velocity, const double *mass, const double *length,
               double dt, double ftm2v, int steps);
+/* cell = lx ly lz xy xz yz, temperature in K (0 for NVE), pressure in bar.
+   barostat enables isotropic log-volume moves. Seed must vary across blocks. */
+int cmlff_md(cmlff_context *, int, const int *, double *, double *,
+             const double *, double *cell, double dt, double ftm2v, int steps,
+             double temperature, int barostat, double pressure, int seed,
+             int graph);
 void cmlff_free(cmlff_context *);
 #ifdef __cplusplus
 }

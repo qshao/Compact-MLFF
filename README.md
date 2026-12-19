@@ -9,7 +9,9 @@
 
 **Primary MD engine** · [LAMMPS pair style and monitored campaigns](docs/v1/CAMPAIGN.md) · [Single-rank callback](docs/v1/RUNTIME.md#lammps)
 
-**New in 1.0.0rc12** · [Single-GPU NVE, neural force bounds and live QE revision](docs/v1/SINGLE_GPU.md)
+**New in 1.0.0rc13** · [Dataset revision, polar models, CUDA ensembles and sampling](docs/v1/ADVANCED.md)
+
+**From 1.0.0rc12** · [Single-GPU NVE, neural force bounds and live QE revision](docs/v1/SINGLE_GPU.md)
 
 **From 1.0.0rc10** · [Faster native CUDA inference and optional cuPotential checks](docs/v1/ACCELERATORS.md)
 

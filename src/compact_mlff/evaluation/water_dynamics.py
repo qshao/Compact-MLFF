@@ -281,7 +281,6 @@ def thermodynamic_rows(directory):
 
 def create_total_calculator(candidate):
     """Actual CUDA calculator, preserving native coupled LES and residual add-back."""
-    import torch
     from compact_mlff.workflow.runner import load_artifact
     artifact=load_artifact(candidate['artifact'])
     if sha256(artifact.model_path)!=candidate['model_sha256']:raise ValueError('Model changed after registration')

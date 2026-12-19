@@ -25,6 +25,12 @@ def config(file):
     keys = ["study", "lmp", "plugin", "start", "radius", "spread_meV_A"]
     defaults = dict(
         resident=False,
+        ensemble="NVE",
+        graph=False,
+        pressure_bar=1.0,
+        precision="double",
+        max_temperature_factor=4.0,
+        max_volume_factor=1.5,
         segments=3,
         steps=50,
         dt_fs=0.25,
@@ -46,6 +52,26 @@ def config(file):
     if "search" in raw and settings(raw["search"])["native_threads"]:
         raise ValueError("For native-timed search run study auto first")
     p = {**defaults, **raw}
+    if (
+        p["ensemble"] not in ("NVE", "NVT", "NPT")
+        or type(p["graph"]) != bool
+        or p["precision"] not in ("double", "auto")
+    ):
+        raise ValueError("Invalid dynamics policy")
+    if not p["resident"] and (
+        p["graph"] or p["ensemble"] != "NVE" or p["precision"] != "double"
+    ):
+        raise ValueError("Request resident dynamics")
+    if p["precision"] == "auto" and ("reference" in p or "calibration" in p):
+        raise ValueError("Require double for reference or calibrated campaigns")
+    from math import isfinite
+
+    if type(p["pressure_bar"]) not in (float, int) or not isfinite(p["pressure_bar"]):
+        raise ValueError("Invalid pressure")
+    for key in ("max_temperature_factor", "max_volume_factor"):
+        number(p[key], key)
+        if p[key] <= 1:
+            raise ValueError("Invalid stability margin")
     if type(p["resident"]) is not bool:
         raise ValueError("resident must be boolean")
     for k in {"study", "auto", "lmp", "plugin"} & p.keys():
@@ -68,6 +94,8 @@ def config(file):
         or p["seed"] >= 900000000
     ):
         raise ValueError("Invalid seed or displacement/contact limits")
+    if p["ensemble"] == "NPT" and p["steps"] % 10:
+        raise ValueError("NPT steps must be divisible by ten")
     if not isinstance(p["replicas"], list) or any(
         type(n) != int or not 1 <= n <= 8 for n in p["replicas"]
     ):
@@ -98,7 +126,7 @@ def config(file):
 def run(file, out, gpu=None, resume=False):
     p = config(file)
     if p["resident"] and gpu is None:
-        raise ValueError("Use --gpu for resident NVE")
+        raise ValueError("Use --gpu for resident dynamics")
     out = Path(out).resolve()
     if "auto" in p and out.is_relative_to(Path(p["auto"])):
         raise ValueError("Keep outputs outside the frozen automatic study")
@@ -164,6 +192,7 @@ def execute(p, out, gpu):
     lib = plugin.with_name("libcompactmlff.so")
     protocol = dict(
         policy=p,
+        volume_A3=current.get_volume(),
         gpu=gpu,
         inputs=plan["files"],
         auto=sha256(auto / "CONTENTS.json"),
@@ -186,10 +215,16 @@ def execute(p, out, gpu):
         gpu=gpu,
         steps=p["steps"],
         resident=p["resident"],
+        graph=p["graph"],
+        ensemble=p["ensemble"],
+        pressure_bar=p["pressure_bar"],
         dt=p["dt_fs"],
         temperature=p["temperature_K"],
         seed=p["seed"],
     )
+    if p["precision"] == "auto":
+        args["mixed"] = lammps.select_precision(out, exe, plugin, active, current, args)
+    volume = current.get_volume()
     risk = rev.monitor(train, cfg)
     if "calibration" in p:
         c = p["calibration"]
@@ -215,6 +250,7 @@ def execute(p, out, gpu):
         scaling[str(n)] = dict(
             atoms=row["atoms"], median=row["median"], rates=row["steps_per_second"]
         )
+    snapshots = []
     history = []
     previous = None
     seen = [geometry_key(f.atoms) for f in frames]
@@ -224,6 +260,7 @@ def execute(p, out, gpu):
     for i in range(p["segments"]):
         folder = out / f"round-{i}"
         folder.mkdir(exist_ok=True)
+        args["seed"] = (p["seed"] - 1 + i) % 899999999 + 1
         before = rev.inspect(current, parent, risk, p)
         record = dict(start=before, model=sha256(active), round=i)
         status = "CONTINUE"
@@ -235,7 +272,12 @@ def execute(p, out, gpu):
             suspect = lammps.endpoint(folder / "md", current)
             after = rev.inspect(suspect, parent, risk, p)
             record.update(end=after, drift=md["drift_meV_atom"], rate=md["median"])
-            if record["drift"] > p["drift_meV_atom"]:
+            record.update(
+                temperature_K=md["temperature_K"], volume_ratio=md["volume_A3"] / volume
+            )
+            if not stable(md, volume, p):
+                status = "STOP_STABILITY"
+            elif record["drift"] is not None and record["drift"] > p["drift_meV_atom"]:
                 status = "STOP_DRIFT"
             elif not after["trigger"]:
                 current = suspect
@@ -303,7 +345,11 @@ def execute(p, out, gpu):
                             )
                             if (
                                 not check["trigger"]
-                                and test["drift_meV_atom"] <= p["drift_meV_atom"]
+                                and stable(test, volume, p)
+                                and (
+                                    test["drift_meV_atom"] is None
+                                    or test["drift_meV_atom"] <= p["drift_meV_atom"]
+                                )
                             ):
                                 risk = revised
                                 active = folder / "trial.cmlff"
@@ -313,8 +359,14 @@ def execute(p, out, gpu):
         record.update(decision=status, active=sha256(active))
         write(folder / "decision.json", record)
         history.append(record)
+        if status in ("CONTINUE", "REVISED"):
+            snap = current.copy()
+            snap.info["model_sha256"] = record["active"]
+            snapshots.append(snap)
         if status not in ("CONTINUE", "REVISED"):
             break
+    if snapshots:
+        export(out / "trajectory.extxyz", snapshots, format="extxyz")
     report = dict(
         status="COMPLETED" if status in ("CONTINUE", "REVISED") else status,
         active=str(active.relative_to(out)),
@@ -333,12 +385,26 @@ def execute(p, out, gpu):
     return audit(out)
 
 
+def stable(row, volume, p):
+    limit = p["max_volume_factor"]
+    return (
+        0 < row["temperature_K"] <= p["temperature_K"] * p["max_temperature_factor"]
+        and 1 / limit <= row["volume_A3"] / volume <= limit
+    )
+
+
 def audit(out):
     out = Path(out)
     if inventory(out) != read(out / "CONTENTS.json"):
         raise ValueError("Changed campaign evidence")
     r = read(out / "campaign.json")
-    p = read(out / "protocol.json")["policy"]
+    protocol = read(out / "protocol.json")
+    p = protocol["policy"]
+    mixed = (
+        p.get("precision") == "auto"
+        and read(out / "precision.json")["selected"] == "mixed"
+    )
+    previous = None
     active = "initial.cmlff"
     labels = 0
     debit = 0.0
@@ -357,6 +423,7 @@ def audit(out):
             "REVISED",
             "CONTINUE",
             "STOP_DRIFT",
+            "STOP_STABILITY",
             "STOP_BUDGET",
             "STOP_UNSUPPORTED",
             "ROLLBACK",
@@ -367,7 +434,7 @@ def audit(out):
         if decision == "CONTINUE" and (
             item["start"]["trigger"]
             or item["end"]["trigger"]
-            or item["drift"] > p["drift_meV_atom"]
+            or (item["drift"] is not None and item["drift"] > p["drift_meV_atom"])
         ):
             raise ValueError("Unsafe continuation")
         path = out / f"round-{i}"
@@ -375,6 +442,42 @@ def audit(out):
             out / active
         ):
             raise ValueError("Changed decision chain")
+        if "volume_A3" in protocol:
+            for key, source in (("end", "md"), ("trial_end", "trial")):
+                if key not in item:
+                    continue
+                folder = path / source
+                md = read(folder / "segment.json")
+                args = md["key"]
+                drift = item["drift" if source == "md" else "trial_drift"]
+                passed = stable(md, protocol["volume_A3"], p)
+                if (
+                    args["ensemble"] != p["ensemble"]
+                    or args["mixed"] != mixed
+                    or args["previous"] != previous
+                    or args["model"]
+                    != sha256(
+                        path / "trial.cmlff" if source == "trial" else out / active
+                    )
+                    or args["seed"] != (p["seed"] - 1 + i) % 899999999 + 1
+                    or drift != md["drift_meV_atom"]
+                    or (drift is None) != (p["ensemble"] != "NVE")
+                    or (
+                        source == "md"
+                        and (
+                            (decision == "STOP_STABILITY") != (not passed)
+                            or item["temperature_K"] != md["temperature_K"]
+                            or item["volume_ratio"]
+                            != md["volume_A3"] / protocol["volume_A3"]
+                        )
+                    )
+                    or (source == "trial" and decision == "REVISED" and not passed)
+                ):
+                    raise ValueError("Invalid segment decision")
+            if decision in ("CONTINUE", "REVISED"):
+                previous = sha256(
+                    path / ("trial" if decision == "REVISED" else "md") / "restart.bin"
+                )
         if calibrated:
             for key in ("start", "end", "trial_end", "recheck"):
                 if key not in item:
@@ -413,7 +516,10 @@ def audit(out):
                 not rev.improves(item["incumbent"], item["candidate"])
                 or item["recheck"]["trigger"]
                 or item["trial_end"]["trigger"]
-                or item["trial_drift"] > p["drift_meV_atom"]
+                or (
+                    item["trial_drift"] is not None
+                    and item["trial_drift"] > p["drift_meV_atom"]
+                )
             ):
                 raise ValueError("Unqualified development revision")
             active = f"round-{i}/trial.cmlff"

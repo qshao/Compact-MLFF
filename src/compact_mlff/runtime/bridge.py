@@ -3,18 +3,26 @@
 import ctypes as ct
 import hashlib
 import json
-from pathlib import Path
 import subprocess
+from pathlib import Path
 
 import numpy as np
 from ase.calculators.calculator import Calculator, all_changes
-from ase.formula import Formula
 from ase.data import chemical_symbols
+from ase.formula import Formula
 from ase.stress import full_3x3_to_voigt_6_stress
-from ..study.storage import verify, read
+
+from ..study.storage import read, verify
 
 
-def build(directory, cuda=False, architecture=None, compiler=None):
+def build(
+    directory,
+    cuda=False,
+    architecture=None,
+    compiler=None,
+    lammps_include=None,
+    lammps_library=None,
+):
     dest = Path(directory).resolve()
     cmd = [
         "cmake",
@@ -25,6 +33,16 @@ def build(directory, cuda=False, architecture=None, compiler=None):
         "-DCMAKE_BUILD_TYPE=Release",
         "-DCMLFF_CUDA=" + ("ON" if cuda else "OFF"),
     ]
+    if bool(lammps_include) != bool(lammps_library):
+        raise ValueError("Supply both LAMMPS include directory and shared library")
+    cmd.append("-DCMLFF_LAMMPS=" + ("ON" if lammps_include else "OFF"))
+    if lammps_include:
+        cmd.extend(
+            [
+                "-DLAMMPS_INCLUDE_DIR=" + str(lammps_include.resolve(strict=True)),
+                "-DLAMMPS_LIBRARY=" + str(lammps_library.resolve(strict=True)),
+            ]
+        )
     if architecture is not None:
         cmd.append("-DCMAKE_CUDA_ARCHITECTURES=" + str(architecture))
     if compiler:

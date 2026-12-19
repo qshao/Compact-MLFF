@@ -17,6 +17,10 @@ from ..study.storage import inventory, read, write
 from .bridge import Native
 
 
+class ParityError(ValueError):
+    """Numerical disagreement with the independent FP64 reference."""
+
+
 def tools(exe, plugin):
     lib = plugin.with_name("libcompactmlff.so")
     if not re.fullmatch(r"[A-Za-z0-9_./+-]+", str(plugin)):
@@ -44,8 +48,12 @@ def segment(
     mpi=None,
     ranks=1,
     resident=False,
+    ensemble="NVE",
+    pressure_bar=1.0,
+    graph=False,
+    mixed=False,
 ):
-    """One NVE segment. Store complete restart state. Compare the first step to CPU."""
+    """One checked segment. Store complete restart state. Compare the first step to CPU."""
     for val in (steps, blocks, ranks, seed):
         number(val, "integer execution parameter", True)
     if type(warmup) != int or warmup < 0:
@@ -64,16 +72,27 @@ def segment(
         raise ValueError(
             "Use an external rank-specific GPU launcher for distributed CUDA"
         )
-    if resident and (
-        gpu is None
-        or ranks != 1
-        or not atoms.cell.orthorhombic
-        or max(steps, warmup) > 100000
-    ):
+    if resident and (gpu is None or ranks != 1 or max(steps, warmup) > 100000):
         raise ValueError(
-            "Resident integration requires one CUDA rank, orthogonal cell and bounded blocks"
+            "Resident integration requires one CUDA rank, restricted cell and bounded blocks"
         )
+    if (
+        ensemble not in ("NVE", "NVT", "NPT")
+        or any(type(v) != bool for v in (graph, mixed, resident))
+        or (not resident and (ensemble != "NVE" or graph or mixed))
+    ):
+        raise ValueError("Invalid resident dynamics")
+    if (
+        type(pressure_bar) not in (float, int)
+        or not np.isfinite(pressure_bar)
+        or (ensemble == "NPT" and (steps % 10 or warmup % 10))
+    ):
+        raise ValueError("Invalid pressure or NPT interval")
     key = dict(
+        ensemble=ensemble,
+        pressure_bar=pressure_bar,
+        graph=graph,
+        mixed=mixed,
         resident=resident,
         binary=tools(exe, plugin),
         model=sha256(model),
@@ -118,20 +137,21 @@ def segment(
     if resident:
         counts = ([warmup] if warmup else []) + [steps] * blocks
         dynamics = "run 0\n" + "".join(
-            f"compact_nve {count}\nrun 0\n" for count in counts
+            f"compact_md {count} {0 if ensemble == 'NVE' else temperature} {int(ensemble == 'NPT')} {pressure_bar} {(seed - 1 + j) % 899999999 + 1} {int(graph)}\nrun 0\n"
+            for j, count in enumerate(counts)
         )
     script = (
         f"""plugin load {plugin}
 units metal
 atom_style atomic
 {load}
-pair_style compactmlff {"cpu" if gpu is None else "cuda"}
+pair_style compactmlff {"cpu" if gpu is None else "cuda"}{" mixed" if mixed else ""}
 pair_coeff * * model.cmlff {" ".join(symbols)}
 neighbor 0.5 bin
 neigh_modify every 1 delay 0 check yes
 timestep {dt * 0.001}
 thermo {steps}
-thermo_style custom step pe etotal pxx pyy pzz pxy pxz pyz
+thermo_style custom step pe etotal pxx pyy pzz pxy pxz pyz temp vol
 thermo_modify format float %.17g
 run 0
 write_dump all custom initial.dump id type x y z fx fy fz modify sort id format float %.17g
@@ -155,7 +175,7 @@ write_restart restart.bin
         [
             list(map(float, line.split()))
             for line in text.splitlines()
-            if len(line.split()) == 9 and line.split()[0].isdigit()
+            if len(line.split()) == 11 and line.split()[0].isdigit()
         ]
     )
     rates = list(map(float, re.findall(r"([\d.eE+-]+) timesteps/s", text)))[-blocks:]
@@ -163,11 +183,14 @@ write_restart restart.bin
         rates = list(
             map(
                 float,
-                re.findall(r"Compact resident NVE ([0-9.eE+-]+) timesteps/s", text),
+                re.findall(
+                    r"Compact resident (?:NVE|NVT|NPT) ([0-9.eE+-]+) timesteps/s", text
+                ),
             )
         )[-blocks:]
     if (
         len(rates) != blocks
+        or not np.isfinite(rates).all()
         or min(rates) <= 0
         or len(rows) < 3
         or not np.isfinite(rows).all()
@@ -189,17 +212,17 @@ write_restart restart.bin
             else float(
                 abs(
                     -initial.get_stress()[[0, 1, 2, 5, 4, 3]] * 1.6021765e6
-                    - rows[0, 3:]
+                    - rows[0, 3:9]
                 ).max()
             )
         )
     if (
-        not np.isfinite(diff)
-        or diff > 1e-7
-        or de > 1e-8
-        or (dp is not None and dp > 1e-4)
+        not np.isfinite([diff, de, dp or 0.0]).all()
+        or diff > (1e-4 if mixed else 1e-7)
+        or de > (1e-5 if mixed else 1e-8)
+        or (dp is not None and dp > (1.0 if mixed else 1e-4))
     ):
-        raise ValueError(f"LAMMPS parity failed {de} {diff} {dp}")
+        raise ParityError(f"LAMMPS parity failed {de} {diff} {dp}")
     result = dict(
         key=key,
         files=inventory(folder),
@@ -209,7 +232,12 @@ write_restart restart.bin
         steps_per_second=rates,
         median=float(np.median(rates)),
         atoms=len(atoms),
-        drift_meV_atom=float(1000 * abs(rows[-1, 2] - rows[1, 2]) / len(atoms)),
+        temperature_K=float(rows[-1, 9]),
+        volume_A3=float(rows[-1, 10]),
+        pressure_bar=float(rows[-1, 3:6].mean()),
+        drift_meV_atom=None
+        if ensemble != "NVE"
+        else float(1000 * abs(rows[-1, 2] - rows[1, 2]) / len(atoms)),
     )
     write(done, result)
     return result
@@ -221,3 +249,53 @@ def endpoint(folder, atoms):
         format="lammps-dump-text",
         specorder=sorted(set(atoms.get_chemical_symbols())),
     )
+
+
+def select_precision(out, exe, plugin, model, atoms, args):
+    """Keep FP64 unless a matched 30 step NVE probe passes and wins on time."""
+    results = {}
+    probes = dict(
+        args,
+        steps=10,
+        ensemble="NVE",
+        blocks=3,
+        warmup=0,
+        temperature=args["temperature"],
+    )
+    for mode in ("double", "mixed"):
+        folder = out / f"probe-{mode}"
+        try:
+            results[mode] = segment(
+                folder, exe, plugin, model, atoms, **probes, mixed=mode == "mixed"
+            )
+        except ParityError as exc:
+            if mode == "double":
+                raise
+            write(out / "precision.json", dict(selected="double", rejected=str(exc)))
+            return False
+    a, b = [endpoint(out / f"probe-{mode}", atoms) for mode in results]
+    from ase.geometry import find_mic
+
+    distance = float(find_mic(a.positions - b.positions, a.cell, pbc=True)[1].max())
+    delta = float(np.max(abs(a.get_velocities() - b.get_velocities())))
+    drift = abs(
+        results["double"]["drift_meV_atom"] - results["mixed"]["drift_meV_atom"]
+    )
+    rates = {k: v["median"] for k, v in results.items()}
+    use = (
+        distance < 1e-5
+        and delta < 1e-4
+        and drift < 0.01
+        and rates["mixed"] > 1.05 * rates["double"]
+    )
+    write(
+        out / "precision.json",
+        dict(
+            rates=rates,
+            position_A=distance,
+            velocity_A_ASE=delta,
+            drift_delta=drift,
+            selected="mixed" if use else "double",
+        ),
+    )
+    return use

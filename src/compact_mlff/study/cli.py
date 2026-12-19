@@ -20,6 +20,21 @@ def register(commands):
     from ..runtime import cli as runtime_cli
 
     runtime_cli.register(sub)
+    for action in ("water-properties", "wham"):
+        q = sub.add_parser(action)
+        q.add_argument("source", type=Path)
+        q.add_argument("output", type=Path)
+        if action == "water-properties":
+            q.add_argument("--spacing-fs", type=float, required=True)
+            q.add_argument("--limits", type=Path)
+    q = sub.add_parser(
+        "develop", help="Audit stored data and compare reversible dataset edits"
+    )
+    q.add_argument("config", type=Path)
+    q.add_argument("output", type=Path)
+    q.add_argument("--budget", type=float, default=0.0)
+    q.add_argument("--polar-steps", type=int, default=0)
+    q.add_argument("--prior", type=Path)
     for key in ("campaign", "campaign-worker"):
         q = sub.add_parser(key, help="Run a monitored LAMMPS development campaign")
         q.add_argument("config", type=Path)
@@ -254,6 +269,28 @@ def submit(args):
 
 
 def dispatch(args):
+    if args.action in ("water-properties", "wham"):
+        from ..science.sampling import water, wham
+        from .storage import write
+
+        if args.action == "wham":
+            result = wham(**read(args.source))
+        else:
+            result = water(
+                read_atoms(args.source, index=":"),
+                args.spacing_fs,
+                read(args.limits) if args.limits else None,
+            )
+        write(args.output, result)
+        return result
+    if args.action == "develop":
+        from ..science.develop import run
+
+        return run(args.config, args.output, args.budget, args.polar_steps, args.prior)
+    if args.action == "verify" and (args.directory / "development.json").exists():
+        from ..science.develop import audit
+
+        return audit(args.directory)
     if args.action in ("campaign", "campaign-worker"):
         from ..runtime.campaign import run
 

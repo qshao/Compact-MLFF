@@ -4,7 +4,6 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
-import numpy as np
 from compact_mlff.data.split import sha256
 from .runner import load_artifact
 

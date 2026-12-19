@@ -1,10 +1,11 @@
 """Study subcommands for libcompactmlff."""
 
-from pathlib import Path
 import os
+from pathlib import Path
+
+from ..data.split import sha256
 from .bridge import build, export_bundle
 from .qualification import qualify, verify_runtime
-from ..data.split import sha256
 
 
 def register(sub):
@@ -13,6 +14,8 @@ def register(sub):
     b.add_argument("--cuda", action="store_true")
     b.add_argument("--architecture", type=int)
     b.add_argument("--compiler", type=Path)
+    b.add_argument("--lammps-include", type=Path)
+    b.add_argument("--lammps-library", type=Path)
     x = sub.add_parser("runtime-export", help="Convert a trusted auto model bundle")
     x.add_argument("bundle", type=Path)
     x.add_argument("output", type=Path)
@@ -34,8 +37,19 @@ def register(sub):
 
 def dispatch(args, submit):
     if args.action == "runtime-build":
-        dest = build(args.output, args.cuda, args.architecture, args.compiler)
-        return dict(library=str(dest), sha256=sha256(dest))
+        dest = build(
+            args.output,
+            args.cuda,
+            args.architecture,
+            args.compiler,
+            args.lammps_include,
+            args.lammps_library,
+        )
+        report = dict(library=str(dest), sha256=sha256(dest))
+        if args.lammps_include:
+            plugin = dest.with_name("compactplugin.so")
+            report.update(plugin=str(plugin), plugin_sha256=sha256(plugin))
+        return report
     if args.action == "runtime-export":
         path = export_bundle(args.bundle, args.output)
         return dict(model=str(path), sha256=sha256(path))

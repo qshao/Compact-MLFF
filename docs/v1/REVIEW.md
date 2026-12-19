@@ -1,4 +1,4 @@
-# Release engineering review · 1.0.0rc12
+# Release engineering review · 1.0.0rc13
 
 The review covered the study lifecycle, data roles, extension points, restart records, portable installation, optional integrations, licensing and release contents. The findings below distinguish implemented safeguards from remaining work. This is a software review with regression tests. It does not certify the scientific accuracy of the estimators.
 
@@ -62,3 +62,9 @@ The pair plugin and the development revision controller are opt-in. The [campaig
 ## Single-GPU development in 1.0.0rc12
 
 Resident integration, independent synthetic calibration groups and the live one-label QE rollback are documented in the [single-GPU guide](SINGLE_GPU.md). The water calculation has unresolved floating-point warnings. No application qualification changed.
+
+## rc13 audit
+
+The review covered the new sampling, dataset, polar-model and native execution paths. The campaign now distinguishes parity rejection from execution failure, verifies restart and model identity and checks stability at accepted boundaries. Volume moves use the actual box origin. Invalid barostat intervals are rejected by both interfaces. Group and structure checks restrict historical preferences. Tests cover charge conservation, rotation, finite-difference force and strain, auxiliary supervision, disconnected windows, precision rejection and manifest changes.
+
+The water64 development replay selected five of seven training frames with relative-energy supervision. Per-source force RMSE was 190.26 and 187.72 meV/Å. The separate three-step polar fit reached 637.68 meV/Å pooled. Baseline cross-source errors exceeded 749 meV/Å. These results do not support a generalization claim. Single-GPU NVE endpoint position differences stayed below 5 × 10⁻¹⁴ Å versus CPU at 192 and 1,536 atoms. Short tilted NVT/NPT restarts and a 5,184-atom NVE restart passed. Long-run ensemble fidelity remains open.
