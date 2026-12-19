@@ -8,12 +8,12 @@ from ase.geometry import find_mic
 from ..data.split import sha256
 from ..study.storage import read, write
 
-KERNELS = ("classic", "warp", "tiled", "paired")
+KERNELS = ("classic", "warp", "tiled", "paired", "half")
 
 
-def choose(rows):
+def choose(rows, candidates=KERNELS):
     """Compare only numerically qualified kernels with the classic reference."""
-    if [r["kernel"] for r in rows] != list(KERNELS):
+    if [r["kernel"] for r in rows] != list(candidates):
         raise ValueError("Missing or reordered resident probes")
     best = rows[0]
     if any(best[k] != 0 for k in ("position_A", "velocity_delta", "drift_delta")):
@@ -74,7 +74,10 @@ def probe(out, exe, plugin, model, atoms, args):
 
 def verify(out, protocol):
     evidence = read(Path(out) / "resident.json")
-    selected = choose(evidence["rows"])
+    candidates = tuple(protocol.get("resident_candidates", KERNELS[:4]))
+    if candidates not in (KERNELS[:4], KERNELS):
+        raise ValueError("Unknown resident candidate list")
+    selected = choose(evidence["rows"], candidates)
     if evidence["selected"] != selected:
         raise ValueError("Inconsistent resident kernel selection")
     for row in evidence["rows"]:

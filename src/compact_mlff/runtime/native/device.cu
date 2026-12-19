@@ -11,10 +11,13 @@ struct Workspace {
   thrust::device_vector<double> anchor;
   thrust::device_vector<Site> sites;
   thrust::device_vector<Result> forces;
+  thrust::device_vector<double4> geometry;
+  thrust::device_vector<double> weight;
   size_t bytes() const {
     return sizeof(int) * (indices.capacity() + size.capacity() +
                           head.capacity() + next.capacity()) +
-           sizeof(double) * anchor.capacity() +
+           sizeof(double) * (anchor.capacity() + weight.capacity()) +
+           sizeof(double4) * geometry.capacity() +
            sizeof(Site) * sites.capacity() + sizeof(Result) * forces.capacity();
   }
 };
@@ -149,7 +152,7 @@ struct Box {
 };
 struct Control {
   double scale, oldScale, previous, logRatio, move;
-  int rebuild, bad;
+  int rebuild, bad, pairs;
 };
 using RNG = curandStatePhilox4_32_10_t;
 struct State {
@@ -165,6 +168,8 @@ struct State {
   int *z;
   Control *state;
   RNG *rng;
+  double4 *geometry;
+  double *weight;
   __device__ void bin(int i, int *b) const {
     double q[3] = {x[3 * i], x[3 * i + 1], x[3 * i + 2]};
     box.fractional(q, state->scale);
@@ -190,7 +195,7 @@ struct State {
     return e;
   }
 };
-#include "resident.hpp"
+#include "half_list.hpp"
 __global__ void init_rng(State a, int seed) {
   int i = blockIdx.x * blockDim.x + threadIdx.x;
   if (i <= a.n)
@@ -200,6 +205,8 @@ __global__ void clear_bins(State a) {
   int i = blockIdx.x * blockDim.x + threadIdx.x;
   if (i < a.bins && a.state->rebuild)
     a.head[i] = -1;
+  if (!i && a.state->rebuild)
+    a.state->pairs = 0;
 }
 __global__ void insert(State a) {
   int i = blockIdx.x * blockDim.x + threadIdx.x;
@@ -384,7 +391,11 @@ void resident(GPU *&buffer, const Model &m, const std::vector<int> &z,
   thrust::device_vector<unsigned char> model(bytes, bytes + sizeof(m));
   if (!buffer)
     buffer = new GPU;
-  auto &[indices, size, head, next, anchor, sites, forces] = buffer->workspace;
+  auto &[indices, size, head, next, anchor, sites, forces, geometry, weight] =
+      buffer->workspace;
+  int capacity = n * cap / 2;
+  geometry.resize(kernel == 4 ? capacity : 0);
+  weight.resize(kernel == 4 && m.angular == 2 ? capacity : 0);
   indices.resize(n * cap);
   size.resize(n);
   head.resize(bins);
@@ -395,7 +406,7 @@ void resident(GPU *&buffer, const Model &m, const std::vector<int> &z,
   thrust::device_vector<int> types(z.begin(), z.end());
   thrust::device_vector<double> dx(x, x + 3 * n), dv(v, v + 3 * n),
       dm(mass, mass + n);
-  thrust::device_vector<Control> control(1, Control{1, 1, 0, 0, 1, 1, 0});
+  thrust::device_vector<Control> control(1, Control{1, 1, 0, 0, 1, 1, 0, 0});
   thrust::device_vector<RNG> rng(temp > 0 ? n + 1 : 0);
   State a{n,
           cap,
@@ -421,7 +432,9 @@ void resident(GPU *&buffer, const Model &m, const std::vector<int> &z,
           reinterpret_cast<Model *>(ptr(model)),
           ptr(types),
           ptr(control),
-          ptr(rng)};
+          ptr(rng),
+          ptr(geometry),
+          weight.empty() ? nullptr : ptr(weight)};
   int threads = 128, grid;
   check_cuda(
       cudaOccupancyMaxPotentialBlockSize(&grid, &threads, edges_pass, 0, 256));
@@ -432,7 +445,10 @@ void resident(GPU *&buffer, const Model &m, const std::vector<int> &z,
   auto compute = [&](bool cleared = false) {
     clear_bins<<<(bins + threads - 1) / threads, threads, 0, s>>>(a);
     insert<<<blocks, threads, 0, s>>>(a);
-    rows<<<blocks, threads, 0, s>>>(a);
+    if (kernel == 4)
+      half_rows<<<(n + 3) / 4, 128, 0, s>>>(a);
+    else
+      rows<<<blocks, threads, 0, s>>>(a);
     if (kernel)
       reset_rows<<<(n + 3) / 4, 128, 0, s>>>(a, kernel == 2);
     else if (cleared)
@@ -441,7 +457,17 @@ void resident(GPU *&buffer, const Model &m, const std::vector<int> &z,
       clear_sites<<<blocks, threads, 0, s>>>(a);
     for (int stage = 0; stage <= 6;
          stage += (stage == 1 && m.angular != 2) ? 5 : 1) {
-      if (kernel == 2 && stage <= 1) {
+      if (kernel == 4 && stage % 2 == 0) {
+        int gridPairs = (capacity + 127) / 128;
+        if (stage == 0)
+          half_describe<<<gridPairs, 128, 0, s>>>(a);
+        else if (stage == 2)
+          half_exchange<false><<<gridPairs, 128, 0, s>>>(a);
+        else if (stage == 4)
+          half_exchange<true><<<gridPairs, 128, 0, s>>>(a);
+        else
+          half_force<<<gridPairs, 128, 0, s>>>(a);
+      } else if (kernel == 2 && stage <= 1) {
         if (!stage) {
           if (m.mode == 1)
             tile<float><<<n, 128, 0, s>>>(a);

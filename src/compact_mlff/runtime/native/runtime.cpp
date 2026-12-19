@@ -445,7 +445,7 @@ int cmlff_md_ex(cmlff_context *c, int n, const int *z, double *x, double *v,
                 int graph, int kernel, double skin) {
   try {
 #ifdef USE_CUDA
-    require(kernel >= 0 && kernel <= 3 &&
+    require(kernel >= 0 && kernel <= 4 &&
                 (skin == .3 || skin == .5 || skin == .8),
             "Invalid resident kernel or skin");
     require(seed > 0 && std::isfinite(temp) && temp >= 0 &&

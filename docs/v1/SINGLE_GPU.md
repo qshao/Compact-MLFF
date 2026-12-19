@@ -20,15 +20,32 @@ precision: double
 | warp | One warp per site evaluates the hidden layers, activation derivatives and descriptor adjoints |
 | tiled | Shared-memory neighbor rows feed a fused descriptor and neural network kernel |
 | paired | Warp network with one force calculation per unordered pair. Both directed descriptor gradients contribute |
-| auto | Compare the four modes on this GPU and retain classic unless a faster candidate passes the checks |
+| half | Store one copy of each neighbor pair. Share the basis and geometry across both atoms and reuse message weights within a force evaluation |
+| auto | Compare the five modes on this GPU and retain classic unless a faster candidate passes the checks |
 
-Auto uses the same initial velocities, 20 warmup steps and three 50-step NVE blocks per kernel. It compares median rates, minimum-image endpoint positions, velocities in ASE units and per-atom drift. A candidate must beat classic by more than 3% and stay below 1e-7 Å, 1e-6 ASE velocity units and 1e-6 meV/atom drift difference. Inspect `resident.json` and the four `kernel-*` directories. Device identity, model and binary hashes are bound to the run. The selection applies to that campaign, including restarts. For another model, box size or GPU, run a new comparison.
+Auto uses the same initial velocities, 20 warmup steps and three 50-step NVE blocks per kernel. It compares median rates, minimum-image endpoint positions, velocities in ASE units and per-atom drift. A candidate must beat classic by more than 3% and stay below 1e-7 Å, 1e-6 ASE velocity units and 1e-6 meV/atom drift difference. Inspect `resident.json` and the five `kernel-*` directories. Device identity, model and binary hashes are bound to the run. The selection applies to that campaign, including restarts. For another model, box size or GPU, run a new comparison.
 
 Tuning is sequential. The kernel probe uses graph capture when graph is auto and a 0.5 Å skin when skin is auto. Resident skin tuning compares 0.5 and 0.3 Å. Fixed values of 0.3, 0.5 and 0.8 Å are supported when every reciprocal cell height exceeds twice the sum of cutoff and skin. A displacement of half the skin triggers a rebuild. The next probes compare graph replay and optionally mixed neural precision. Choose `precision: auto` only for eligible unguarded campaigns without reference labeling or calibration. Short probes can cost more than a short production run. Pin already qualified settings for repeated work.
 
-With the rebuilt plugin, the optional last two arguments of `compact_md` select the kernel (0 classic, 1 warp, 2 tiled, 3 paired) and skin in Å. For example, `compact_md 50 0 0 1.0 37123 1 1 0.5` uses warp and graph replay for 50 NVE steps. The original six arguments remain valid. The corresponding extended C function is `cmlff_md_ex`. No PyTorch installation is required inside LAMMPS.
+With the rebuilt plugin, the optional last two arguments of `compact_md` select the kernel (0 classic, 1 warp, 2 tiled, 3 paired, 4 half) and skin in Å. For example, `compact_md 50 0 0 1.0 37123 1 1 0.5` uses warp and graph replay for 50 NVE steps. The original six arguments remain valid. The corresponding extended C function is `cmlff_md_ex`. No PyTorch installation is required inside LAMMPS.
 
 The accelerated modes capture four complete steps per replay for NVE and NVT when possible, then execute any remaining steps directly. NPT captures one step and retains the ten-step volume schedule. Resident kernels skip intermediate virial writes. LAMMPS recomputes full energy, forces and virial at block boundaries. Use ordinary LAMMPS integration when per-step observables or fixes are necessary.
+
+## Larger periodic systems
+
+Set `resident_kernel: half` to run the half neighbor list explicitly, or use `auto` to compare it with the other kernels. Rebuild the plugin and library together before using the five-way selector. The original default and the first four kernel numbers stay unchanged. Archived four-way campaigns remain verifiable.
+
+One warp per atom scans neighboring cells during a rebuild. Each atom still counts every neighbor against its row limit. Only the lower-index endpoint stores the pair. Every force evaluation recomputes the minimum-image vector and distance from current coordinates, including after volume changes. The two atoms share the radial basis. Angular moments have opposite signs, and the message model reuses the pair weight for forward and reverse exchange. The cache never carries a geometry across steps.
+
+The list uses the existing index storage. The geometry workspace reserves 32 bytes per possible pair, plus 8 bytes for message models. At 3,072 atoms and the 256-neighbor cap, this adds 12 MiB for radial or angular models and 15 MiB for message models. CUDA allocations may remain reserved until the model context is released.
+
+To check a CUDA build on a free physical GPU 1, run the optional tests from the repository root.
+
+```bash
+CUDA_VISIBLE_DEVICES=1 CMLFF_TEST_CUDA_LIBRARY="$PWD/build/libcompactmlff.so" python -m pytest -q tests/test_half_list_cuda.py
+```
+
+For direct LAMMPS use, `compact_md 500 0 0 1.0 37123 1 4 0.5` selects 500 NVE steps with graph replay and a 0.5 Å skin. Keep the surrounding initialization and block checks below. Compare equal step counts and block lengths because command timing includes setup and transfers.
 
 ## Keep an NVE block on the GPU
 

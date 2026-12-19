@@ -110,6 +110,7 @@ def execute(p, out, gpu):
     )
     if p["resident_kernel"] == "auto":
         protocol["device_id"] = os.environ["CUDA_VISIBLE_DEVICES"]
+        protocol["resident_candidates"] = list(resident.KERNELS)
     write(out / "protocol.json", protocol)
     if (out / "CONTENTS.json").exists():
         return audit(out)

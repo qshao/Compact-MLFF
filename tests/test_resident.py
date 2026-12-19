@@ -21,12 +21,14 @@ def candidates():
             velocity_delta=0,
             drift_delta=0,
         )
-        for k, v in zip(resident.KERNELS, (100, 103, 115, 117), strict=True)
+        for k, v in zip(resident.KERNELS, (100, 103, 115, 117, 121), strict=True)
     ]
 
 
 def test_qualification():
     rows = candidates()
+    assert resident.choose(rows) == "half"
+    rows[4]["velocity_delta"] = 1e-6
     assert resident.choose(rows) == "paired"
     rows[3]["position_A"] = 1e-6
     assert resident.choose(rows) == "tiled"
@@ -112,3 +114,52 @@ int main(){
         check=True,
     )
     subprocess.run([str(binary)], check=True)
+
+
+def test_legacy_selection():
+    rows = candidates()[:-1]
+    assert resident.choose(rows, resident.KERNELS[:4]) == "paired"
+    with pytest.raises(ValueError, match="reordered"):
+        resident.choose(rows)
+
+
+def test_half_list_command(tmp_path, monkeypatch):
+    """Check the ABI selector and skin emitted for the new resident mode."""
+    import numpy as np
+    from ase import Atoms
+
+    path = tmp_path / "input.cmlff"
+    path.write_text("fixture")
+    folder = tmp_path / "case"
+    monkeypatch.setattr(lammps, "tools", lambda *_: {})
+
+    class Stop(Exception):
+        pass
+
+    def inspect(*args, **kwargs):
+        lines = (folder / "run.in").read_text().splitlines()
+        assert [s for s in lines if s.startswith("compact_md ")] == [
+            "compact_md 23 0 0 1.0 71 1 4 0.3"
+        ]
+        raise Stop
+
+    monkeypatch.setattr(lammps.subprocess, "run", inspect)
+    with pytest.raises(Stop):
+        lammps.segment(
+            folder,
+            "lmp",
+            "plugin",
+            path,
+            Atoms(
+                "H2", positions=[[0, 0, 0], [1, 0, 0]], cell=12 * np.eye(3), pbc=True
+            ),
+            gpu=1,
+            steps=23,
+            dt=0.25,
+            seed=71,
+            temperature=300,
+            resident=True,
+            resident_kernel="half",
+            skin=0.3,
+            graph=True,
+        )
