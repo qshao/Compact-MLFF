@@ -65,6 +65,17 @@ python -m pytest -q
 
 The [materials walkthrough](docs/v1/MATERIALS.md) explains both classical datasets. The [tutorial](docs/v1/TUTORIAL.md) continues each starter through fitting and verification and shows how to supply your own DFT data. Run the [first study notebook](examples/first_study.ipynb) or the [materials notebook](examples/materials.ipynb) interactively with `python -m pip install jupyterlab` followed by `jupyter lab`.
 
+## Should you add data or change the model?
+
+[Run the uncertainty tutorial](docs/v1/UNCERTAINTY.md) to compare seven acquisition policies, diagnose missed errors and test a larger angular model on matching training sets. The replay uses stored labels. It can generate additional geometries without calling DFT.
+
+```bash
+python examples/revision.py runs/revision-input --example water
+compact-mlff study revise runs/revision-input/study.yaml runs/revision \
+  --seeds 17 41 73 --calibration-groups 19 --audit-slots 1 --attempts 32
+compact-mlff study verify runs/revision
+```
+
 ## Inspect the decisions
 
 The adaptive example creates an offline settings editor. Download the edited JSON beside the original YAML so relative data paths still work. The report records the selected method, iterations, costs and candidate checks.
@@ -75,10 +86,10 @@ The adaptive example creates an offline settings editor. Download the edited JSO
 
 ## Scientific scope
 
-Version **1.0.0rc3** is a research preview. No qualified potential is distributed. In an earlier water study a development winner missed the independent dimer force threshold. The small periodic replay showed no advantage for adaptive acquisition. See the [results and limitations](docs/v1/MANUSCRIPT.md) before interpreting a match.
+Version **1.0.0rc4** is a research preview. No qualified potential is distributed. In an earlier water study a development winner missed the independent dimer force threshold. The small periodic replay showed no advantage for adaptive acquisition. See the [results and limitations](docs/v1/MANUSCRIPT.md) before interpreting a match.
 
 - [Architecture](docs/v1/ARCHITECTURE.md), [plugin guide](docs/v1/PLUGINS.md) and [contributing](CONTRIBUTING.md)
 - [Engineering review](docs/v1/REVIEW.md), [third-party notices](THIRD_PARTY.md) and [citation metadata](CITATION.cff)
 - [Releases](https://github.com/qshao/Compact-MLFF/releases) and [issue tracker](https://github.com/qshao/Compact-MLFF/issues)
 
-For a downloaded wheel use `python -m pip install ./compact_mlff-1.0.0rc3-py3-none-any.whl`. The full source ZIP includes notebooks, tests and examples. GPU reference engines and native training packages require separate setup.
+For a downloaded wheel use `python -m pip install ./compact_mlff-1.0.0rc4-py3-none-any.whl`. The full source ZIP includes notebooks, tests and examples. GPU reference engines and native training packages require separate setup.

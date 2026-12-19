@@ -41,10 +41,20 @@ def development_geometries(study, frames):
 def confirm(config, study, external, out, gpu=None):
     if out.exists() or out.resolve().is_relative_to(study.resolve()):
         raise ValueError("Use a fresh directory outside the study")
-    selection = audit(study)
+    revision = (study / "revision.json").is_file()
+    if revision:
+        from ..uncertainty.report import verify_revision
+
+        selection = verify_revision(study)
+    else:
+        selection = audit(study)
     if not selection["winner"] or selection.get("scope") != "development":
         raise ValueError("Freeze an eligible development winner first")
-    contract = read(study / "contract.json")
+    if revision:
+        protocol = read(study / "protocol.json")
+        contract = dict(plan=protocol["inputs"], policy=protocol["policy"])
+    else:
+        contract = read(study / "contract.json")
     cfg, frames, plan = load_inputs(config, check_engines=False)
     if contract["plan"]["files"] != plan["files"] or contract["policy"] != cfg:
         raise ValueError("Study inputs changed")
@@ -53,7 +63,13 @@ def confirm(config, study, external, out, gpu=None):
     locked = sha256(study / "CONTENTS.json")
     seen = defaultdict(list)
     groups = {f.parent for f in frames}
-    for geometry in development_geometries(study, frames):
+    if revision:
+        geometries = [f.atoms for f in frames]
+        for proposals in study.glob("*/proposals.extxyz"):
+            geometries.extend(iread(proposals, format="extxyz"))
+    else:
+        geometries = development_geometries(study, frames)
+    for geometry in geometries:
         seen[tuple(sorted(geometry.numbers))].append(geometry_key(geometry))
     predictions = []
     truth = {}

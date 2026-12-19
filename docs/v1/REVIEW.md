@@ -1,4 +1,4 @@
-# Release engineering review · 1.0.0rc3
+# Release engineering review · 1.0.0rc4
 
 The review covered the study lifecycle, data roles, extension points, restart records, portable installation, optional integrations, licensing and release contents. The findings below distinguish implemented safeguards from remaining work. This is a software review with regression tests. It does not certify the scientific accuracy of the estimators.
 

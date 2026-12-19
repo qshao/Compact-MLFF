@@ -62,3 +62,7 @@ Modules below are under compact_mlff.study unless fully qualified.
 | Export, deployment and independent tests | storage, bundle, report, deploy, evidence, benchmark, comparison | Inventory, passport, comparison and prediction records |
 
 The CPU entry point loads optional engine code only when needed for the selected workflow. The historical research commands and native backends have additional resource requirements. A study directory is a single-writer workspace. Use a new directory for each changed contract.
+
+## Stored-label revision
+
+The uncertainty package separates the input contract (protocol), grouped calibration (risk), candidate ranking and targeted proposals (selection), diagnosis and controlled fits (revision), the replay loop (replay), and evidence checks (report and audit). Each arm shares an initial training draw. A score record is persisted before evaluating acquired labels. The independent confirmation reader checks the frozen export against the original protocol and screens all development inputs and generated proposals for overlap. See [revision workflows](UNCERTAINTY.md).

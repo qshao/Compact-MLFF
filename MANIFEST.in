@@ -1,5 +1,5 @@
 include CITATION.cff CONTRIBUTING.md
-include examples/materials.py examples/run_plugin.py examples/first_study.ipynb examples/materials.ipynb
+include examples/revision.py examples/materials.py examples/run_plugin.py examples/first_study.ipynb examples/materials.ipynb
 include examples/gpu/molecule.xyz examples/gpu/periodic.extxyz examples/novelty/novelty_example.py examples/novelty/pyproject.toml
 recursive-include docs/v1 *.md *.png *.txt
 include configs/gpu_engines.example.yaml configs/les_charge_only.yaml

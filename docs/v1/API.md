@@ -39,3 +39,18 @@ The example uses synthetic labels. Energy is in eV and forces are in eV/Å. The 
 | discover(), Candidate, Scorer | Discover and implement [ranking plugins](PLUGINS.md) |
 
 An exception indicates an invalid request or execution failure. A completed study may return NO_MATCH. Preserve that record. Resume an interrupted study with its original files, software versions and policy. Begin a fresh study after a code upgrade.
+
+## Uncertainty and revision
+
+```python
+from pathlib import Path
+from compact_mlff import api
+
+config = Path("runs/revision-input/study.yaml")
+out = Path("runs/revision-python")
+result = api.revise(config, out, seeds=[17, 41, 73], calibration_groups=19,
+                    audit_slots=1, attempts=32, keep=4)
+print(api.verify_revision(out)["summary"])
+```
+
+Prepare the inputs using the [uncertainty tutorial](UNCERTAINTY.md). For a lower-level analysis, use `RiskModel(training, labels, cfg, calibration=frames, calibration_labels=reserved)`. Keep training and reserved sources separate. Save `model.predict(frame)` and then call `model.observe(frame, label, prediction)`. Pass a list of observations to `reliability`. The reported bounds concern the radial model only.

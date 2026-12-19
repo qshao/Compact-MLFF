@@ -21,6 +21,17 @@ def register(commands):
     ui = sub.add_parser("editor", help="Create a local settings editor from a study YAML")
     ui.add_argument("config", type=Path)
     ui.add_argument("output", type=Path)
+    revision = sub.add_parser(
+        "revise", help="Compare uncertainty, dataset and model revisions on stored labels"
+    )
+    revision.add_argument("config", type=Path)
+    revision.add_argument("output", type=Path)
+    revision.add_argument("--seeds", type=int, nargs="+", default=[17, 41, 73])
+    revision.add_argument("--calibration-groups", type=int, default=0)
+    revision.add_argument("--audit-slots", type=int, default=0)
+    revision.add_argument("--attempts", type=int, default=0)
+    revision.add_argument("--keep", type=int, default=4)
+    revision.add_argument("--resume", action="store_true")
     bench = sub.add_parser("benchmark", help="Compare four acquisition policies on stored labels")
     bench.add_argument("config", type=Path)
     bench.add_argument("output", type=Path)
@@ -132,6 +143,19 @@ def dispatch(args):
         from .interface import adaptive
 
         return adaptive(args.directory)
+    if args.action == "revise":
+        from ..uncertainty.replay import revise
+
+        return revise(
+            args.config,
+            args.output,
+            seeds=args.seeds,
+            calibration_groups=args.calibration_groups,
+            audit_slots=args.audit_slots,
+            attempts=args.attempts,
+            keep=args.keep,
+            resume=args.resume,
+        )
     if args.action == "benchmark":
         from .evidence import benchmark
 
@@ -177,6 +201,10 @@ def dispatch(args):
             iterations=len(list(p.glob("iteration-*/choice.json"))),
             selection=read(p / "report.json")["status"] if (p / "report.json").exists() else None,
         )
+    if args.action == "verify" and (args.directory / "revision.json").is_file():
+        from ..uncertainty.report import verify_revision
+
+        return verify_revision(args.directory)
     if args.action == "verify":
         if (args.directory / "benchmark.json").exists() or (
             args.directory / "comparison.json"
