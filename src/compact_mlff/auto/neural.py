@@ -1,12 +1,14 @@
 """Conservative learned residuals over a train-only P20 radial reference."""
 
 from itertools import combinations_with_replacement
+
 import numpy as np
 import torch
-from torch import nn
 from ase.calculators.calculator import Calculator, all_changes
 from ase.neighborlist import neighbor_list
 from ase.stress import full_3x3_to_voigt_6_stress
+from torch import nn
+
 from ..science.potential import coulomb
 
 
@@ -193,3 +195,55 @@ class NeuralCalculator(Calculator):
             self.results["dipole"] = raw["mu"]
         if not all(np.isfinite(v).all() for v in self.results.values()):
             raise ValueError("Nonfinite prediction")
+
+
+def prune(model):
+    """Keep the strongest output channels throughout the residual network."""
+    w = model["spec"]["width"]
+    keep = np.sort(
+        np.argsort(-np.abs(model["weights"]["output.weight"][0]), kind="stable")[
+            : max(1, w - w // 4)
+        ]
+    )
+    result = dict(model, spec=dict(model["spec"], width=len(keep)), weights={})
+    for key, value in model["weights"].items():
+        x = np.asarray(value)
+        if key == "output.weight":
+            x = x[:, keep]
+        else:
+            x = x[keep]
+            if key == "update.0.weight":
+                x = x[:, np.r_[keep, keep + w]]
+            elif x.ndim == 2 and key != "body.0.weight":
+                x = x[:, keep]
+        result["weights"][key] = x.tolist()
+    return payload(restore(result))
+
+
+def breakdown(calc, atoms):
+    """Median cold neighbor build, tensor preparation and conservative evaluation."""
+    from time import perf_counter
+
+    def clock():
+        if calc.device == "cuda":
+            torch.cuda.synchronize()
+        return perf_counter()
+
+    samples = []
+    for _ in range(4):
+        start = clock()
+        edge = edges(atoms, calc.net.cutoff + 0.5)
+        t = clock()
+        g = graph(
+            geometry(atoms, calc.net.prior, edge), calc.device, calc.net.grid.dtype
+        )
+        u = clock()
+        calc.net(g)
+        samples.append([t - start, u - t, clock() - u])
+    times = dict(
+        zip(
+            ("neighbors", "inputs", "energy_forces"),
+            (1000 * np.median(samples[1:], axis=0)).tolist(),
+        )
+    )
+    return dict(ms=times, bottleneck=max(times, key=times.get))

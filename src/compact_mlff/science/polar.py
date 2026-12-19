@@ -73,7 +73,6 @@ def predict(a, spec, parameters=None, device="cpu"):
     eye = torch.eye(3, dtype=D, device=device)
     x = xyz @ (eye + strain)
     cell = torch.tensor(a.cell.array, dtype=D, device=device) @ (eye + strain)
-    q, ec = charges(x, cell, parameters[ids], spec)
     i, j, S = neighbor_list("ijS", a, rc)
     i, j = (torch.as_tensor(index, device=device) for index in (i, j))
     v = x[j] - x[i] + torch.tensor(S, dtype=D, device=device) @ cell
@@ -102,6 +101,10 @@ def predict(a, spec, parameters=None, device="cpu"):
             0, torch.as_tensor(i, device=device), t
         )
 
+    # Geometry-dependent electronegativity. Keep the charge solve inside the
+    # derivative graph so the local response enters both forces and stress.
+    chi = parameters[ids] + spec.get("response", 0.0) * reduce(radial)
+    q, ec = charges(x, cell, chi, spec)
     vec = reduce(radial[:, None] * unit)
     mat = reduce(
         radial[:, None, None] * (unit[:, :, None] * unit[:, None, :] - eye / 3)

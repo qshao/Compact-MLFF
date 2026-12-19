@@ -1,8 +1,11 @@
 """Dataset fingerprints, trial priorities, persistent history and Pareto selection."""
 
-import sqlite3, json
+import json
+import sqlite3
 from pathlib import Path
+
 import numpy as np
+
 from ..physics.base import content_hash
 
 
@@ -41,7 +44,7 @@ def catalog(cutoff, proposals):
     for name, extra in proposals.items():
         spec = dict(grid["angular-16"], **extra)
         if (
-            name in ("student", "distilled", "compressed")
+            name in ("student", "distilled", "compressed", "pruned")
             or name in grid
             or not name.isidentifier()
             or set(spec) != set(grid["angular-16"])
@@ -96,6 +99,10 @@ def recommend(database, signature, hardware, grid, count):
                 if (
                     previous["periodic"] != signature["periodic"]
                     or previous["elements"] != signature["elements"]
+                    or any(
+                        previous.get(k) != signature.get(k)
+                        for k in ("method", "timing")
+                    )
                     or key not in grid
                     or json.loads(parameters) != grid[key]
                 ):
@@ -130,6 +137,7 @@ def recommend(database, signature, hardware, grid, count):
     order = list(
         dict.fromkeys(
             preferred[:3]
+            + (["short-radial"] if "short-radial" in grid else [])
             + sorted(scores, key=lambda k: scores[k]["estimate"])
             + list(grid)[9:]
             + preferred
@@ -171,15 +179,20 @@ def promote(rows, eta):
     return [r["name"] for r in keep]
 
 
+def utility(row):
+    """Minimize worst-seed scaled error times geometric mean of latency and KiB."""
+    return float(row["ratio"] * np.sqrt(row["p95_ms"] * row["bytes"] / 1024))
+
+
 def pareto(rows):
     valid = [r for r in rows if not r["rejected"]]
 
     def dominates(a, b):
         keys = ("ratio", "p95_ms", "bytes", "peak_gpu_bytes")
-        if "lammps" in a.get("timing",{}):
-            a=dict(a,drift=a["timing"]["lammps"]["drift_meV_atom"])
-            b=dict(b,drift=b["timing"]["lammps"]["drift_meV_atom"])
-            keys+=("drift",)
+        if "lammps" in a.get("timing", {}):
+            a = dict(a, drift=a["timing"]["lammps"]["drift_meV_atom"])
+            b = dict(b, drift=b["timing"]["lammps"]["drift_meV_atom"])
+            keys += ("drift",)
         return all(a[k] <= b[k] for k in keys) and any(a[k] < b[k] for k in keys)
 
     front = [r for r in valid if not any(dominates(other, r) for other in valid)]
@@ -192,6 +205,10 @@ def pareto(rows):
             ("memory", "peak_gpu_bytes"),
         ):
             picks[label] = min(front, key=lambda r: (r[metric], r["bytes"], r["name"]))[
+                "name"
+            ]
+        if all("utility" in r for r in front):
+            picks["utility"] = min(front, key=lambda r: (r["utility"], r["name"]))[
                 "name"
             ]
         picks["balanced"] = min(

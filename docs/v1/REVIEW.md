@@ -1,4 +1,4 @@
-# Release engineering review · 1.0.0rc14
+# Release engineering review · 1.0.0rc15
 
 The review covered the study lifecycle, data roles, extension points, restart records, portable installation, optional integrations, licensing and release contents. The findings below distinguish implemented safeguards from remaining work. This is a software review with regression tests. It does not certify the scientific accuracy of the estimators.
 
@@ -74,3 +74,7 @@ The water64 development replay selected five of seven training frames with relat
 The project runner records group boundaries, proposed structures, timing controls, model-specific tuning and sampling checks. Portable release qualification exercises a synthetic recipe, reloads it and rejects a modified model. A controlled interruption on CPU resumed from a committed LAMMPS restart. The water64 replay returned STOP_TOPOLOGY at step 600 despite cumulative energy drift below 0.01 meV/atom. The workflow preserves the failed endpoint. This demonstrates why energy drift alone is an incomplete stability criterion.
 
 The rc14 CUDA source compiled on the workstation. No GPU performance claim follows from the build. The single-rank message path has CPU LAMMPS evidence. The new polar mode uses CPU neighbor construction and a dense device solve. The project guide describes the distinction between software qualification, development selection and independent application acceptance.
+
+## rc15 audit
+
+The [repair guide](REPAIR.md) describes the development gates. Regression cases cover boundary wrapping, hydrogen sharing, electronic state cache changes, analytic force derivatives, pruning across the three neural families, skin selection and altered replay evidence. The synthetic solid exercised acceptance and rollback. The water incident remains a retrospective stress test. GPU kernel compilation alone gives no evidence of speedup or parity.

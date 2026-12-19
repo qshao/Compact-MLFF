@@ -43,8 +43,9 @@ template <class T> HD inline T dot(const double *w, const T *x, int n) {
   return s;
 }
 // Reverse the two possible SiLU layers. Keep geometry and sums in double.
-template <class T>
+template <class T, int Width = 0>
 HD inline void network(const Model &m, int z, Site &s, bool backward = false) {
+  const int width = Width ? Width : m.w;
   T x[D], h[H], dh[H], g[H] = {}, gx[D] = {};
   int l = m.ns * m.k, n = m.inputs();
   for (int i = 0; i < m.ns; ++i)
@@ -58,22 +59,22 @@ HD inline void network(const Model &m, int z, Site &s, bool backward = false) {
       x[m.ns + l + i] = log1p(norm[i]);
     }
   }
-  for (int i = 0; i < m.w; ++i) {
+  for (int i = 0; i < width; ++i) {
     T t = T(m.b0[i]) + dot<T>(m.w0[i], x, n), q = sigmoid(t);
     h[i] = t * q;
     dh[i] = q * (1 + t * (1 - q));
   }
   T energy = 0;
-  for (int i = 0; i < m.w; ++i) {
+  for (int i = 0; i < width; ++i) {
     T weight = backward ? T(s.back[i]) : T(m.out[i]);
     T val = h[i];
     if (m.depth == 1)
       g[i] = weight;
     else {
-      T t = T(m.b1[i]) + dot<T>(m.w1[i], h, m.w), q = sigmoid(t);
+      T t = T(m.b1[i]) + dot<T>(m.w1[i], h, width), q = sigmoid(t);
       val = t * q;
       T d = weight * q * (1 + t * (1 - q));
-      for (int j = 0; j < m.w; ++j)
+      for (int j = 0; j < width; ++j)
         g[j] += d * T(m.w1[i][j]);
     }
     if (!backward) {
@@ -86,7 +87,7 @@ HD inline void network(const Model &m, int z, Site &s, bool backward = false) {
     if (m.angular == 2)
       return;
   }
-  for (int i = 0; i < m.w; ++i)
+  for (int i = 0; i < width; ++i)
     for (int j = m.ns; j < n; ++j)
       gx[j] += g[i] * dh[i] * T(m.w0[i][j]);
   for (int i = 0; i < l; ++i) {
@@ -166,6 +167,7 @@ template <class T> HD inline void update(const Model &m, Site &s) {
     }
   }
 }
+template <int Width = 0>
 HD inline void site_step(const Model &m, int z, Site &s, int stage) {
   if (stage == 3) {
     if (m.mode == 1)
@@ -173,9 +175,9 @@ HD inline void site_step(const Model &m, int z, Site &s, int stage) {
     else
       update<double>(m, s);
   } else if (m.mode == 1)
-    network<float>(m, z, s, stage == 5);
+    network<float, Width>(m, z, s, stage == 5);
   else
-    network<double>(m, z, s, stage == 5);
+    network<double, Width>(m, z, s, stage == 5);
 }
 // Directed edge gradient. The pair prior has a half factor, the core
 // matches the training graph's directed sum. v = position[j] - position[i].

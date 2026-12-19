@@ -21,7 +21,7 @@ Open `examples/project-result/index.html` locally. Filter the records, inspect t
 
 ## Configure a neural project
 
-Install the neural extra with `python -m pip install '.[neural]'`. Follow the [stored data guide](PORTABLE.md) and [LAMMPS build instructions](ADVANCED.md). Rebuild both native libraries together for rc14. Run `compact-mlff run project.yaml --preflight` to inspect missing prerequisites and local tool paths. This checks paths and records binary hashes. A working shared MPI ABI and a usable device still require an execution test.
+Install the neural extra with `python -m pip install '.[neural]'`. Follow the [stored data guide](PORTABLE.md) and [LAMMPS build instructions](ADVANCED.md). Rebuild both native libraries together for rc15. Run `compact-mlff run project.yaml --preflight` to inspect missing prerequisites and local tool paths. This checks paths and records binary hashes. A working shared MPI ABI and a usable device still require an execution test.
 
 The following example assumes a stored periodic water study with one composition, at least four pool groups and disjoint validation groups. Paths resolve relative to the project YAML. Provide conservative thresholds appropriate to your system.
 

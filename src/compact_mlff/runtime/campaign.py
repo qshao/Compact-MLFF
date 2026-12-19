@@ -15,7 +15,7 @@ from ..study.chemistry import geometry_key
 from ..study.inputs import development_path, load_inputs
 from ..study.schema import fields, number, read_config
 from ..study.storage import inventory, read, verify, write
-from . import calibration, lammps
+from . import calibration, guard, lammps
 from . import revision as rev
 from .bridge import Native
 
@@ -24,6 +24,8 @@ def config(file):
     raw = read_config(file)
     keys = ["study", "lmp", "plugin", "start", "radius", "spread_meV_A"]
     defaults = dict(
+        guard=None,
+        skin=0.5,
         resident=False,
         fixed_water=False,
         cumulative_drift_meV_atom=None,
@@ -78,6 +80,16 @@ def config(file):
         number(p[key], key)
         if p[key] <= 1:
             raise ValueError("Invalid stability margin")
+    if p["skin"] not in (0.5, "auto") or (p["resident"] and p["skin"] == "auto"):
+        raise ValueError("Skin tuning requires nonresident integration")
+    if p["guard"] is not None:
+        p["guard"] = guard.settings(p["guard"])
+        if p["precision"] != "double" or (
+            p["guard"]["mode"] == "reactive" and p["fixed_water"]
+        ):
+            raise ValueError(
+                "Physical guard needs double precision and a consistent topology policy"
+            )
     if type(p["fixed_water"]) != bool:
         raise ValueError("Expected boolean fixed_water")
     if type(p["resident"]) is not bool:
@@ -236,6 +248,8 @@ def execute(p, out, gpu):
         temperature=p["temperature_K"],
         seed=p["seed"],
     )
+    if p["skin"] == "auto":
+        args["skin"] = lammps.tune_skin(out, exe, plugin, active, current, args)
     if p["graph"] == "auto":
         args["graph"] = lammps.tune_graph(out, exe, plugin, active, current, args)
     if p["precision"] == "auto":
@@ -279,6 +293,8 @@ def execute(p, out, gpu):
         folder.mkdir(exist_ok=True)
         args["seed"] = (p["seed"] - 1 + i) % 899999999 + 1
         before = rev.inspect(current, parent, risk, p)
+        if p["guard"] and i == 0:
+            guard.monitor(current, current, parent, active, lib, p, before)
         record = dict(start=before, model=sha256(active), round=i)
         status = "CONTINUE"
         suspect = current
@@ -288,6 +304,8 @@ def execute(p, out, gpu):
             )
             suspect = lammps.endpoint(folder / "md", current)
             after = rev.inspect(suspect, parent, risk, p)
+            if p["guard"]:
+                guard.monitor(suspect, current, parent, active, lib, p, after)
             record.update(end=after, drift=md["drift_meV_atom"], rate=md["median"])
             record.update(
                 temperature_K=md["temperature_K"], volume_ratio=md["volume_A3"] / volume
@@ -313,7 +331,24 @@ def execute(p, out, gpu):
                 current = suspect
                 previous = folder / "md/restart.bin"
         if status == "CONTINUE" and (before["trigger"] or record["end"]["trigger"]):
-            options = rev.propose(suspect, parent, risk, p, seen.copy(), p["seed"] + i)
+            event = record.get("end", before)
+            if p["guard"] and "physical" not in event:
+                guard.monitor(suspect, current, parent, active, lib, p, event)
+            options = rev.propose(
+                suspect,
+                parent,
+                risk,
+                p,
+                seen.copy(),
+                p["seed"] + i,
+                event if p["guard"] else None,
+            )
+            if p["guard"]:
+                options = guard.rank(options, event, p)
+                export(
+                    folder / "precursors.extxyz",
+                    [*snapshots[-p["guard"]["window"] :], suspect.copy()],
+                )
             rev.shortlist(folder, options)
             status = "STOP_UNSUPPORTED"
             if book and options:
@@ -340,12 +375,18 @@ def execute(p, out, gpu):
                     record.update(acquired=acquired.id)
                     with Native(active, lib) as calc:
                         old = errors(calc, tune, cfg["accuracy"])
-                    new = rev.retrain(
-                        folder, base, train, tune, lib, cfg, p, p["seed"] + i
-                    )
+                    if p["guard"]:
+                        new, eligible = rev.repair(
+                            folder, base, train, tune, lib, cfg, p, p["seed"] + i, old
+                        )
+                        record["repair_eligible"] = eligible
+                    else:
+                        new = rev.retrain(
+                            folder, base, train, tune, lib, cfg, p, p["seed"] + i
+                        )
                     record.update(incumbent=old, candidate=new)
                     status = "ROLLBACK"
-                    if rev.improves(old, new):
+                    if rev.improves(old, new) and record.get("repair_eligible", True):
                         revised = rev.monitor(train, cfg)
                         if "calibration" in p:
                             revised.bound = calibration.Bound(
@@ -370,6 +411,16 @@ def execute(p, out, gpu):
                             )
                             last = lammps.endpoint(folder / "trial", current)
                             check = rev.inspect(last, parent, revised, p)
+                            if p["guard"]:
+                                guard.monitor(
+                                    last,
+                                    current,
+                                    parent,
+                                    folder / "trial.cmlff",
+                                    lib,
+                                    p,
+                                    check,
+                                )
                             if topology:
                                 record["trial_topology_error"] = water_check(
                                     last, topology
@@ -393,6 +444,8 @@ def execute(p, out, gpu):
                             ):
                                 risk = revised
                                 active = folder / "trial.cmlff"
+                                if p["guard"]:
+                                    base = read(folder / "trial.json")
                                 previous = folder / "trial/restart.bin"
                                 current = last
                                 origin = test["initial_eV_atom"]
@@ -467,6 +520,12 @@ def audit(out):
         if p.get("graph") == "auto"
         else p.get("graph")
     )
+    skin = 0.5
+    if p.get("skin") == "auto":
+        scan = read(out / "skin.json")
+        skin = lammps.choose_skin(scan["rows"])
+        if scan["selected"] != skin:
+            raise ValueError("Invalid skin selection")
     calibrated = "calibration" in p
     groups = set()
     if calibrated:
@@ -543,6 +602,7 @@ def audit(out):
                         raise ValueError("Invalid cumulative drift")
                 if (
                     args["ensemble"] != p["ensemble"]
+                    or args.get("skin", 0.5) != skin
                     or args["graph"] != graph
                     or args["mixed"] != mixed
                     or args["previous"] != previous
@@ -583,6 +643,27 @@ def audit(out):
                         path / "calibration.json", expected, p["calibration"], groups
                     )
                 calibration.check_prediction(item[key], expected, p["calibration"])
+        if p.get("guard"):
+            for key in ("start", "end", "trial_end"):
+                if key in item and (key != "start" or i == 0 or item[key]["trigger"]):
+                    guard.verify_row(item[key])
+            if "acquired" in item:
+                evidence = read(path / "repair.json")
+                choice = next(
+                    r for r in evidence["trials"] if r["strategy"] == evidence["choice"]
+                )
+                passed = (
+                    rev.improves(item["incumbent"], choice["tuning"])
+                    and choice["anchors"] <= evidence["previous_anchors"] * 1.01 + 1e-10
+                    and choice["acquired"] < evidence["previous_acquired"]
+                )
+                if (
+                    item["candidate"] != choice["tuning"]
+                    or passed != item["repair_eligible"]
+                    or passed != choice["eligible"]
+                    or (decision == "REVISED" and not passed)
+                ):
+                    raise ValueError("Invalid repair")
         if "acquired" in item:
             labels += 1
             acquisition = item["acquired"]

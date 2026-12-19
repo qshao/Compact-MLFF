@@ -20,6 +20,17 @@ def register(commands):
     from ..runtime import cli as runtime_cli
 
     runtime_cli.register(sub)
+    tr = sub.add_parser(
+        "transfer", help="Screen state-conditioned fits across stored studies"
+    )
+    tr.add_argument("config", type=Path)
+    tr.add_argument("output", type=Path)
+    diag = sub.add_parser(
+        "diagnose", help="Replay a monitored LAMMPS campaign without reference labels"
+    )
+    diag.add_argument("campaign", type=Path)
+    diag.add_argument("output", type=Path)
+    diag.add_argument("--library", type=Path)
     worker = sub.add_parser(
         "project-worker", help="Internal persistent project service"
     )
@@ -280,6 +291,22 @@ def submit(args):
 
 
 def dispatch(args):
+    if args.action == "transfer":
+        from ..science.transfer import run
+
+        return run(args.config, args.output)
+    if args.action == "verify" and (args.directory / "transfer.json").exists():
+        from ..science.transfer import verify as verify_transfer
+
+        return verify_transfer(args.directory)
+    if args.action == "verify" and (args.directory / "diagnosis.json").exists():
+        from ..runtime.guard import verify as verify_diagnosis
+
+        return verify_diagnosis(args.directory)
+    if args.action == "diagnose":
+        from ..runtime.guard import diagnose
+
+        return diagnose(args.campaign, args.output, args.library)
     if args.action == "project-worker":
         from ..portfolio.workflow import recipe, run
 

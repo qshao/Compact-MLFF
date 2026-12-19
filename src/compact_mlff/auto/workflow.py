@@ -32,6 +32,7 @@ def settings(options):
         eta=2,
         candidates=6,
         grid={},
+        efficiency=False,
         native_teachers=[],
         native_threads=0,
         qualification={},
@@ -57,7 +58,10 @@ def settings(options):
         raise ValueError("Unsupported neural search policy")
     p.update(options)
     if (
-        p["objective"] not in ("fastest", "smallest", "accurate", "balanced", "memory")
+        p["objective"]
+        not in ("fastest", "smallest", "accurate", "balanced", "memory", "utility")
+        or type(p["efficiency"]) != bool
+        or (p["objective"] == "utility" and not p["efficiency"])
         or not isinstance(p["grid"], dict)
         or not isinstance(p["md"], dict)
         or {"seeds", "attempts"} & set(p["md"])
@@ -92,7 +96,7 @@ def settings(options):
             raise ValueError("Invalid integer limit")
     if (
         p["eta"] < 2
-        or p["candidates"] < 3
+        or p["candidates"] < (4 if p["efficiency"] else 3)
         or p["repeats"] < 3
         or p["teacher_weight"] > 1
     ):
@@ -250,6 +254,20 @@ def automate(config, out, options=None, *, gpu=None, resume=False, database=None
         with (out / "auto.lock").open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
             grid = search.catalog(protocol["policy"]["cutoff"], p["grid"])
+            if p["efficiency"]:
+                base = grid["radial-8"]
+                grid["short-radial"] = dict(base, cutoff=0.8 * base["cutoff"])
+                policy = protocol["policy"]
+                protocol["signature"]["method"] = policy["methods"][policy["target"]][
+                    "id"
+                ]
+                protocol["signature"]["timing"] = (
+                    "lammps"
+                    if p["race"]
+                    else "native"
+                    if p["native_threads"]
+                    else "torch"
+                )
             protocol["grid"] = grid
             protocol["recommendation"] = (
                 read(out / "protocol.json")["recommendation"]
@@ -370,6 +388,8 @@ def execute(out, c, train, tune, valid, frames, device):
 
             race = time_model(out / "race" / name, c, model, train[0].atoms, device)
             timings.update(lammps=race, p95_ms=race["p95_ms"])
+        if full and p["efficiency"]:
+            timings["torch_stages"] = neural.breakdown(calc, tune[0].atoms)
         memory = sum(
             t.numel() * t.element_size() for t in calc.net.state_dict().values()
         )
@@ -480,6 +500,9 @@ def execute(out, c, train, tune, valid, frames, device):
         neural.payload(neural.restore(m).float()) for m in models[origin]
     ]
 
+    if p["efficiency"]:
+        models["pruned"] = [neural.prune(m) for m in models[leaders[0]]]
+
     def finalists():
         results = []
         for key, variants in models.items():
@@ -491,8 +514,11 @@ def execute(out, c, train, tune, valid, frames, device):
             row["seed_ratios"] = [record["ratio"] for record in replicas]
             row["ratio"] = max(row["seed_ratios"])
             row["rejected"] = reject(row, p)
-            if key == "compressed":
-                original = neural.NeuralCalculator(models[origin][0], device)
+            if p["efficiency"]:
+                row["utility"] = search.utility(row)
+            if key in ("compressed", "pruned"):
+                source = origin if key == "compressed" else leaders[0]
+                original = neural.NeuralCalculator(models[source][0], device)
                 compressed = neural.NeuralCalculator(variants[0], device)
                 delta = max(
                     float(
@@ -642,6 +668,8 @@ def decision(out, c, *, create=False):
             ),
         )[:2]
     ) | {"compressed", "student"}
+    if p.get("efficiency"):
+        expected.add("pruned")
     if any(label["accepted"] for label in synthetic["labels"]):
         expected.add("distilled")
     if (
@@ -656,6 +684,14 @@ def decision(out, c, *, create=False):
             or row["seed_ratios"][0] != row["metrics"]["ratio"]
         ):
             raise ValueError("Incomplete seed measurements")
+        if p.get("efficiency") and (
+            row.get("utility") != search.utility(row)
+            or (
+                row["name"] in ("pruned", "compressed")
+                and "max_compression_delta_eV_A" not in row
+            )
+        ):
+            raise ValueError("Inconsistent efficiency decision")
         rejected = reject(row, p)
         if row.get("max_compression_delta_eV_A", 0) > p["compression_tolerance"]:
             rejected.append("compression")

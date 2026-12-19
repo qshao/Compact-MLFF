@@ -9,7 +9,9 @@
 
 **Primary MD engine** · [LAMMPS pair style and monitored campaigns](docs/v1/CAMPAIGN.md) · [Single-rank callback](docs/v1/RUNTIME.md#lammps)
 
-**New in 1.0.0rc14** · [One-command projects, coverage and monitored model selection](docs/v1/PROJECTS.md)
+**New in 1.0.0rc15** · [Diagnose instability, test repairs and compare transfer](docs/v1/REPAIR.md)
+
+**From 1.0.0rc14** · [One-command projects, coverage and monitored model selection](docs/v1/PROJECTS.md)
 
 **From 1.0.0rc13** · [Dataset revision, polar models, CUDA ensembles and sampling](docs/v1/ADVANCED.md)
 
@@ -130,10 +132,10 @@ The adaptive example creates an offline settings editor. Download the edited JSO
 
 ## Scientific scope
 
-Version **1.0.0rc14** is a research preview. No qualified potential is distributed. In an earlier water study a development winner missed the independent dimer force threshold. The small periodic replay showed no advantage for adaptive acquisition. See the [results and limitations](docs/v1/MANUSCRIPT.md) before interpreting a match.
+Version **1.0.0rc15** is a research preview. No qualified potential is distributed. In an earlier water study a development winner missed the independent dimer force threshold. The small periodic replay showed no advantage for adaptive acquisition. See the [results and limitations](docs/v1/MANUSCRIPT.md) before interpreting a match.
 
 - [Architecture](docs/v1/ARCHITECTURE.md), [plugin guide](docs/v1/PLUGINS.md) and [contributing](CONTRIBUTING.md)
 - [Engineering review](docs/v1/REVIEW.md), [third-party notices](THIRD_PARTY.md) and [citation metadata](CITATION.cff)
 - [Releases](https://github.com/qshao/Compact-MLFF/releases) and [issue tracker](https://github.com/qshao/Compact-MLFF/issues)
 
-For a downloaded wheel use `python -m pip install ./compact_mlff-1.0.0rc14-py3-none-any.whl`. The full source ZIP includes notebooks, tests and examples. GPU reference engines and native training packages require separate setup.
+For a downloaded wheel use `python -m pip install ./compact_mlff-1.0.0rc15-py3-none-any.whl`. The full source ZIP includes notebooks, tests and examples. GPU reference engines and native training packages require separate setup.

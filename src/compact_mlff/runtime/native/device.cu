@@ -258,10 +258,10 @@ __global__ void edges_pass(State a, int stage) {
   else
     describe(*a.model, e, a.sites[i]);
 }
-__global__ void forward(State a, int stage) {
+template <int Width> __global__ void forward(State a, int stage) {
   int i = blockIdx.x * blockDim.x + threadIdx.x;
   if (i < a.n)
-    site_step(*a.model, a.z[i], a.sites[i], stage);
+    site_step<Width>(*a.model, a.z[i], a.sites[i], stage);
 }
 // Velocity Verlet with an optional exact Ornstein-Uhlenbeck velocity refresh.
 constexpr double kb = 8.617333262145e-5;
@@ -435,9 +435,14 @@ void resident(GPU *&buffer, const Model &m, const std::vector<int> &z,
       clear_sites<<<blocks, threads, 0, s>>>(a);
     for (int stage = 0; stage <= 6;
          stage += (stage == 1 && m.angular != 2) ? 5 : 1) {
-      if (stage % 2)
-        forward<<<blocks, threads, 0, s>>>(a, stage);
-      else
+      if (stage % 2) {
+        if (m.w == 8)
+          forward<8><<<blocks, threads, 0, s>>>(a, stage);
+        else if (m.w == 16)
+          forward<16><<<blocks, threads, 0, s>>>(a, stage);
+        else
+          forward<0><<<blocks, threads, 0, s>>>(a, stage);
+      } else
         edges_pass<<<dim3(blocks, cap), threads, 0, s>>>(a, stage);
     }
   };

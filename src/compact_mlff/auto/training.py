@@ -38,6 +38,13 @@ def _attempt(
     )
     torch.manual_seed(seed)
     net = Residual(spec, prior).to(device=device, dtype=torch.float64)
+    if policy.get("_initial") is not None:
+        from .neural import restore
+
+        net = restore(policy["_initial"], device).double().train()
+        if policy["_head_only"]:
+            for name, param in net.named_parameters():
+                param.requires_grad_(name.startswith("output."))
     opt = torch.optim.AdamW(net.parameters(), lr=spec["lr"], weight_decay=1e-5)
     start = 0
     history = []

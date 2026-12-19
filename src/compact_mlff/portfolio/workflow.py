@@ -27,6 +27,7 @@ def recipe(file):
         ["study", "output"],
         [
             "coverage",
+            "history",
             "search",
             "campaign",
             "precision",
@@ -50,6 +51,10 @@ def recipe(file):
         type(p["gpu"]) != int or p["gpu"] not in (0, 1) or "search" not in p
     ):
         raise ValueError("GPU requires neural search and a physical GPU index")
+    if "history" in p:
+        p["history"] = path(p["history"])
+        if "search" not in p or Path(p["history"]).is_relative_to(p["output"]):
+            raise ValueError("Keep neural history outside the project output")
     if "search" in p:
         s = p["search"]
         if not isinstance(s, dict) or "curation" in s or s.get("native_threads"):
@@ -229,6 +234,7 @@ def run(file, resume=False):
                 p["study"],
                 folder,
                 dict(p["search"], curation=p["coverage"]),
+                database=p.get("history"),
                 gpu=p.get("gpu"),
                 resume=(folder / "protocol.json").exists(),
             )

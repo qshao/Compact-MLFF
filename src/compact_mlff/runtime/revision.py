@@ -57,15 +57,28 @@ def inspect(a, parent, risk, policy):
     )
 
 
-def propose(a, parent, risk, p, seen, seed):
+def propose(a, parent, risk, p, seen, seed, event=None):
     """Screen local displacements around the worst atom without assigning labels."""
-    index = inspect(a, parent, risk, p)["atom"]
+    index = (event or inspect(a, parent, risk, p))["atom"]
     rng = np.random.default_rng(seed)
     accepted = []
     for k in range(p["attempts"] + 1):
         b = a.copy()
         b.info = dict(role="proposal", group_id=parent.parent, parent_id=parent.id)
-        if k:
+        focused = event is not None and event["physical"]["warning"] and k > 0
+        if focused:
+            from .guard import shift
+
+            b = shift(
+                a,
+                event["physical"],
+                (-1) ** k
+                * p["displacement_A"]
+                * ((k + 1) // 2)
+                / ((p["attempts"] + 1) // 2),
+            )
+            b.info.update(group_id=parent.parent, parent_id=parent.id)
+        elif k:
             direction = rng.normal(size=3)
             b.positions[index] += (
                 direction
@@ -82,7 +95,13 @@ def propose(a, parent, risk, p, seen, seed):
             row = inspect(b, parent, risk, p)
         except ValueError:
             continue
-        row["source"] = "endpoint" if k == 0 else "local_displacement"
+        row["source"] = (
+            "endpoint"
+            if k == 0
+            else "physical_scan"
+            if focused
+            else "local_displacement"
+        )
         accepted.append((b, row))
         seen.append(key)
     return sorted(
@@ -288,3 +307,86 @@ def qe_xml(directory, data):
         energy_diff_eV=de,
         max_force_diff_eV_A=df,
     )
+
+
+def repair(folder, base, train, tune, lib, cfg, p, seed, old):
+    """Warm start both alternatives. Replay historical references and guard prior performance."""
+    from ..auto import distill, measure, training
+    from ..auto.neural import NeuralCalculator
+    from ..auto.workflow import settings
+
+    data = [distill.reference(f, base["prior"]) for f in train]
+    data[-1]["weight"] = 2.0
+    before = NeuralCalculator(base, "cpu")
+
+    def regression(calc, batch):
+        return measure.errors(calc, batch, cfg["accuracy"])["ratio"]
+
+    anchors = regression(before, train[:-1])
+    acquired = regression(before, train[-1:])
+    results = []
+    models = {}
+    for key in ("head", "full"):
+        policy = settings({})
+        policy.update(
+            epochs=[p["epochs"]], checkpoint=1, _initial=base, _head_only=key == "head"
+        )
+        binding = content_hash(
+            [
+                base,
+                key,
+                [
+                    (f.digest, d["energy"], d["forces"].tolist())
+                    for f, d in zip(train, data, strict=True)
+                ],
+            ]
+        )
+        new, _ = training.train(
+            folder / (key + ".pt"),
+            base["spec"],
+            base["prior"],
+            data,
+            [],
+            p["epochs"],
+            seed,
+            "cpu",
+            policy,
+            binding,
+        )
+        models[key] = new
+        model_path = folder / (key + ".cmlff")
+        payload(model_path, new)
+        with Native(model_path, lib) as calc:
+            performance = measure.errors(calc, tune, cfg["accuracy"])
+            prior = regression(calc, train[:-1])
+            fit = regression(calc, train[-1:])
+        ok = (
+            improves(old, performance)
+            and prior <= anchors * 1.01 + 1e-10
+            and fit < acquired
+        )
+        results.append(
+            dict(
+                strategy=key,
+                tuning=performance,
+                anchors=prior,
+                acquired=fit,
+                eligible=ok,
+            )
+        )
+    choice = min(
+        results, key=lambda r: (not r["eligible"], r["tuning"]["ratio"], r["anchors"])
+    )
+    model = models[choice["strategy"]]
+    payload(folder / "trial.cmlff", model)
+    write(folder / "trial.json", model)
+    write(
+        folder / "repair.json",
+        dict(
+            previous_anchors=anchors,
+            previous_acquired=acquired,
+            trials=results,
+            choice=choice["strategy"],
+        ),
+    )
+    return choice["tuning"], choice["eligible"]

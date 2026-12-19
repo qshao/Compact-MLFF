@@ -52,6 +52,7 @@ def segment(
     pressure_bar=1.0,
     graph=False,
     mixed=False,
+    skin=0.5,
 ):
     """One checked segment. Store complete restart state. Compare the first step to CPU."""
     for val in (steps, blocks, ranks, seed):
@@ -107,6 +108,14 @@ def segment(
         ranks=ranks,
         previous=sha256(previous) if previous else None,
     )
+    if (
+        type(skin) not in (int, float)
+        or skin not in (0.3, 0.5, 0.8)
+        or (resident and skin != 0.5)
+    ):
+        raise ValueError("Invalid neighbor skin")
+    if skin != 0.5:
+        key["skin"] = skin
     done = folder / "segment.json"
     if done.exists():
         item = read(done)
@@ -147,7 +156,7 @@ atom_style atomic
 {load}
 pair_style compactmlff {"cpu" if gpu is None else "cuda"}{" mixed" if mixed else ""}
 pair_coeff * * model.cmlff {" ".join(symbols)}
-neighbor 0.5 bin
+neighbor {skin} bin
 neigh_modify every 1 delay 0 check yes
 timestep {dt * 0.001}
 thermo {steps}
@@ -328,3 +337,45 @@ def tune_graph(out, exe, plugin, model, atoms, args):
         ),
     )
     return use
+
+
+def choose_skin(rows):
+    best = rows[0]
+    for r in rows[1:]:
+        if (
+            r["position_A"] < 1e-7
+            and r["velocity_delta"] < 1e-6
+            and r["median"] > best["median"] * 1.03
+        ):
+            best = r
+    return best["skin"]
+
+
+def tune_skin(out, exe, plugin, model, atoms, args):
+    """Compare nonresident LAMMPS neighbor skins on identical NVE restarts."""
+    from ase.geometry import find_mic
+
+    rows = []
+    for skin in (0.5, 0.3, 0.8):
+        folder = out / f"skin-{skin}"
+        probe = dict(args, skin=skin, steps=20, blocks=3, warmup=10)
+        row = segment(folder, exe, plugin, model, atoms, **probe)
+        x = endpoint(folder, atoms)
+        if not rows:
+            ref = x
+        rows.append(
+            dict(
+                skin=skin,
+                median=row["median"],
+                rates=row["steps_per_second"],
+                position_A=float(
+                    find_mic(x.positions - ref.positions, x.cell, pbc=True)[1].max()
+                ),
+                velocity_delta=float(
+                    np.max(abs(x.get_velocities() - ref.get_velocities()))
+                ),
+            )
+        )
+    selected = choose_skin(rows)
+    write(out / "skin.json", dict(selected=selected, rows=rows))
+    return selected
