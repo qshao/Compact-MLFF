@@ -1,30 +1,84 @@
 # Compact-MLFF
 
-**1.0.0rc2 · Research software for designing compact machine-learned force fields**
+[![CPU studies](https://github.com/qshao/Compact-MLFF/actions/workflows/ci.yml/badge.svg)](https://github.com/qshao/Compact-MLFF/actions/workflows/ci.yml)
+[![License MIT](https://img.shields.io/badge/license-MIT-24705a)](LICENSE)
 
-Which structures should you label next, which reference is adequate, and how small can a model be while meeting your limits? Compact-MLFF records these decisions in a bounded iterative study. It can also record that none of the candidates qualified. No validated potential ships with this release.
+**Design a compact machine-learned force field within a labeling budget.** Start with structures from classical MD, a trained potential or a geometry generator. Request reference energies and forces for selected structures, compare small models and see which ones meet your limits.
+
+[First study](#first-study) · [Examples](#choose-an-example) · [Configuration](docs/v1/CONFIGURATION.md) · [Python API](docs/v1/API.md) · [GPU setup](docs/v1/GPU.md) · [FAQ](docs/v1/FAQ.md)
+
+## Four research questions
+
+1. **Which systems need more coverage?** Compare local atomic environments across systems and identify gaps in development data.
+2. **Which structures should receive labels?** Screen geometric perturbations, including compressed contacts, then rank candidates by information gain, novelty and estimated cost.
+3. **Which reference level is adequate?** Calibrate cheaper methods against a target and check whether the correction transfers.
+4. **How small can the model be?** Compare architectures against accuracy, memory and runtime criteria. Test the frozen selection on independent data.
+
+```mermaid
+flowchart LR
+  A[Structures] --> B[Screen and select]
+  B --> C[Acquire labels]
+  C --> D[Fit compact models]
+  D --> E{Check development limits}
+  E -->|More budget| B
+  E -->|Eligible| F[Freeze and confirm]
+  E -->|No eligible model| G[Report NO_MATCH]
+```
 
 ## First study
 
-From the extracted portable source directory on Linux with Python 3.11 or newer, run the following commands.
+The CPU workflow runs on Linux. CI covers Python 3.11, 3.12 and 3.13. It needs no GPU, downloaded model or electronic structure package. Use a fresh directory and an internet connection for installation.
 
 ```bash
+git clone https://github.com/qshao/Compact-MLFF.git
+cd Compact-MLFF
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install .
+python -m pip check
+compact-mlff --version
 compact-mlff study init demo
 compact-mlff study plan demo/study.yaml
 compact-mlff study run demo/study.yaml result
 compact-mlff study verify result
 ```
 
-Open `result/report.html`. This synthetic example uses an analytic Morse potential and runs offline after installation. For a wheel installation replace the install line with `python -m pip install /path/to/compact_mlff-1.0.0rc2-py3-none-any.whl`.
+Expect `SYNTHETIC_MATCH` and a verified result. Open **result/report.html** in a browser. The demo uses analytic Morse labels. Inspect the selected model in `result/model/passport.json`. A study that returns `NO_MATCH` retains its evidence and withholds the model.
 
-- [Tutorials and input conventions](docs/v1/TUTORIAL.md)
-- [Python API](docs/v1/API.md)
-- [Architecture and data flow](docs/v1/ARCHITECTURE.md)
-- [Plugin API and working example](docs/v1/PLUGINS.md)
-- [Contributing](CONTRIBUTING.md) and [third-party notices](THIRD_PARTY.md)
-- [Engineering review](docs/v1/REVIEW.md) and [scientific evidence](docs/v1/MANUSCRIPT.md)
+To test your installation from the repository root, run the following commands.
 
-The portable surface is the CPU `study` workflow. GPU adapters and legacy research commands require separate provisioning. The earlier water dimer confirmation missed its force threshold. Independent evaluation remains essential.
+```bash
+python -m pip install '.[test]'
+python -m pytest -q
+```
+
+## Choose an example
+
+| Goal | Command in the activated environment |
+|---|---|
+| Fit rigid water dimers with ASE TIP3P labels | `python examples/materials.py water runs/water` |
+| Fit periodic copper with ASE EMT labels | `python examples/materials.py copper runs/copper` |
+| Generate structures without reference calculations | `compact-mlff study init seeds --example geometry` |
+| Try adaptive reference correction and model search | `compact-mlff study init adaptive --example adaptive` |
+| Explore varying compositions | `compact-mlff study init mixed --example mixture` |
+| Install a ranking algorithm | `python -m pip install ./examples/novelty` |
+
+The [materials walkthrough](docs/v1/MATERIALS.md) explains both classical datasets. The [tutorial](docs/v1/TUTORIAL.md) continues each starter through fitting and verification and shows how to supply your own DFT data. Run the [first study notebook](examples/first_study.ipynb) or the [materials notebook](examples/materials.ipynb) interactively with `python -m pip install jupyterlab` followed by `jupyter lab`.
+
+## Inspect the decisions
+
+The adaptive example creates an offline settings editor. Download the edited JSON beside the original YAML so relative data paths still work. The report records the selected method, iterations, costs and candidate checks.
+
+| Local settings editor | Completed synthetic study |
+|---|---|
+| [![Editor showing accuracy limits and budgets](docs/v1/images/configure.png)](docs/v1/images/configure.png) | [![Study report showing the selected model and checks](docs/v1/images/report.png)](docs/v1/images/report.png) |
+
+## Scientific scope
+
+Version **1.0.0rc3** is a research preview. No qualified potential is distributed. In an earlier water study a development winner missed the independent dimer force threshold. The small periodic replay showed no advantage for adaptive acquisition. See the [results and limitations](docs/v1/MANUSCRIPT.md) before interpreting a match.
+
+- [Architecture](docs/v1/ARCHITECTURE.md), [plugin guide](docs/v1/PLUGINS.md) and [contributing](CONTRIBUTING.md)
+- [Engineering review](docs/v1/REVIEW.md), [third-party notices](THIRD_PARTY.md) and [citation metadata](CITATION.cff)
+- [Releases](https://github.com/qshao/Compact-MLFF/releases) and [issue tracker](https://github.com/qshao/Compact-MLFF/issues)
+
+For a downloaded wheel use `python -m pip install ./compact_mlff-1.0.0rc3-py3-none-any.whl`. The full source ZIP includes notebooks, tests and examples. GPU reference engines and native training packages require separate setup.

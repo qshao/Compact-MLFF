@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use Compact-MLFF, cite this software and the methods and data used in your study."
+type: software
+title: Compact-MLFF
+authors:
+  - name: Compact-MLFF contributors
+version: "1.0.0rc3"
+license: MIT
+repository-code: "https://github.com/qshao/Compact-MLFF"
+keywords:
+  - machine-learned force fields
+  - molecular dynamics
+  - computational chemistry
