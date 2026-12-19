@@ -4,10 +4,11 @@ from itertools import combinations_with_replacement
 from pathlib import Path
 
 import numpy as np
-from ase.calculators.calculator import Calculator, all_changes
+from ase.calculators.calculator import all_changes
 
 from ..auto.measure import errors
-from ..auto.workflow import split
+from ..auto.policy import split
+from ..study.calculator import StateCalculator
 from ..study.chemistry import electronic_state, geometry_key, vocabulary
 from ..study.control import cost
 from ..study.design import neighbors, radial
@@ -85,6 +86,8 @@ def features(a, spec):
 
 
 def correction(a, spec):
+    if spec["correction"] not in ("local", "responsive"):
+        raise ValueError("Unknown correction")
     if spec["correction"] == "local":
         return 0.0, np.zeros_like(a.positions)
     from .polar import Polar, settings
@@ -96,21 +99,12 @@ def correction(a, spec):
     return b.get_potential_energy(), b.get_forces()
 
 
-class Transfer(Calculator):
+class Transfer(StateCalculator):
     implemented_properties = ["energy", "forces"]
 
     def __init__(self, spec):
         super().__init__()
         self.spec = spec
-
-    def check_state(self, atoms, tol=1e-15):
-        changed = super().check_state(atoms, tol)
-        if self.atoms is not None and any(
-            atoms.info.get(k, 0) != self.atoms.info.get(k, 0)
-            for k in ("total_charge_e", "spin", "charge")
-        ):
-            changed.append("state")
-        return changed
 
     def calculate(self, atoms=None, properties=("energy",), system_changes=all_changes):
         super().calculate(atoms, properties, system_changes)
@@ -294,8 +288,19 @@ def verify(out):
     lock = read(out / "lock.json")
     r = read(out / "transfer.json")
     groups = list(map(set, lock["groups"]))
+    splits = [lock[k] for k in ("training", "tuning", "validation")]
+    ids = [key for split in splits for key in split]
     if (
-        sum(map(len, groups)) != len(set.union(*groups))
+        r["scope"] != "development"
+        or r["application_validated"] is not False
+        or r["tuning"] != lock["scores"]
+        or set(lock["scores"]) not in ({"local"}, {"local", "responsive"})
+        or r["winner"] not in lock["scores"]
+        or not all(splits)
+        or len(set(ids)) != len(ids)
+        or len(groups) != 3
+        or not all(groups)
+        or sum(map(len, groups)) != len(set.union(*groups))
         or r["winner"] != lock["winner"]
         or lock["scores"][r["winner"]] != min(lock["scores"].values())
         or read(out / "model.json")["correction"] != r["winner"]

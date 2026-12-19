@@ -56,7 +56,7 @@ def cluster(train, count):
                 radius=float(radius[labels == i].max()),
             )
         )
-    return rows, dict(zip([f.id for f in train], weights.tolist())), tree
+    return rows, dict(zip([f.id for f in train], weights.tolist()))
 
 
 def inspect(train, arm, fits, p):
@@ -97,7 +97,7 @@ def analyze(train, tune, valid, frames, protocol, raw):
     cfg = protocol["policy"]
     fits = Fits(train, cfg["cutoff"])
     arm = protocol["arms"]["wide"]
-    rows, weights, tree = cluster(train, p["clusters"])
+    rows, weights = cluster(train, p["clusters"])
     audit = inspect(train, arm, fits, p)
 
     def scores(data):

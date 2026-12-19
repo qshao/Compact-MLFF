@@ -1,13 +1,16 @@
 """Architecture search tests with and without the optional torch installation."""
 
-from pathlib import Path
 import runpy
-import pytest
+from pathlib import Path
+
 import numpy as np
-from ase.io import read as atoms_read, write as export
+import pytest
+from ase.io import read as atoms_read
+from ase.io import write as export
+
 from compact_mlff import api
-from compact_mlff.auto import workflow, search
-from compact_mlff.study.storage import read, write, inventory
+from compact_mlff.auto import search, workflow
+from compact_mlff.study.storage import inventory, read, write
 
 make = runpy.run_path(
     str(Path(__file__).resolve().parents[1] / "examples/portable.py")
@@ -130,6 +133,19 @@ def test_training_resume_and_distillation(tmp_path, monkeypatch):
         a = atoms_read(cfg.parent / "valid.extxyz")
         a.calc = calc
         assert np.isfinite(a.get_stress()).all()
+    # A regenerated checksum cannot make an inconsistent tuning record valid.
+    from compact_mlff.physics.base import content_hash
+
+    finalist = out / "finalists.json"
+    backup = finalist.read_bytes()
+    data = read(finalist)
+    data["result"]["rows"][0]["metrics"]["rows"][0]["group"] = "different"
+    data["digest"] = content_hash(data["result"])
+    write(finalist, data, replace=True)
+    write(out / "CONTENTS.json", inventory(out), replace=True)
+    with pytest.raises(ValueError, match="source groups"):
+        workflow.verify_auto(out)
+    finalist.write_bytes(backup)
     modified = read(out / "auto.json")
     modified["selected"] = "bad"
     write(out / "auto.json", modified, replace=True)
@@ -165,8 +181,8 @@ def test_conservative_forces_and_stress(tmp_path, family):
     torch = pytest.importorskip("torch")
     torch.set_num_threads(1)
     from compact_mlff.auto import neural
-    from compact_mlff.science.potential import Fits
     from compact_mlff.evaluation.stress import stress_consistency
+    from compact_mlff.science.potential import Fits
 
     c, pool, valid, _ = workflow.science.prepare(inputs(tmp_path / "data"), {})
     prior = Fits(pool, 3.5).fit(pool, c["arms"]["wide"])

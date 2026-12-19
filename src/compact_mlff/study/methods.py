@@ -30,12 +30,23 @@ def fingerprints(cfg, root, gpu):
 
 
 def stored(a, identifier):
+    converged = a.info.get("converged", True)
+    if not isinstance(converged, (bool, np.bool_)) or not converged:
+        raise ValueError(f"Unconverged reference for {identifier}")
     if a.calc is None or "energy" not in a.calc.results:
         raise ValueError(f"Missing stored energy for {identifier}")
     f = a.calc.results.get("forces", a.arrays.get("force"))
     if f is None:
         raise ValueError(f"Missing stored forces for {identifier}")
-    return a.get_potential_energy(), np.asarray(f)
+    energy, forces = a.get_potential_energy(), np.asarray(f)
+    if (
+        np.ndim(energy) != 0
+        or not np.isfinite(energy)
+        or forces.shape != (len(a), 3)
+        or not np.isfinite(forces).all()
+    ):
+        raise ValueError(f"Invalid stored label for {identifier}")
+    return energy, forces
 
 
 class Ledger:
@@ -57,7 +68,10 @@ class Ledger:
         from .control import cost
 
         amount = cost(self.cfg, frame, name)
-        if self.debit + amount > self.cfg.get("convergence", {}).get("max_cost", np.inf) + 1e-10:
+        if (
+            self.debit + amount
+            > self.cfg.get("convergence", {}).get("max_cost", np.inf) + 1e-10
+        ):
             raise ValueError("Cost budget exhausted")
         spec = self.cfg["methods"][name]
         folder = self.root / "labels" / name / frame.id
@@ -99,11 +113,18 @@ class Ledger:
                     directory=path.name,
                     files={
                         k: sha256(path / k)
-                        for k in ("result.json", "engine.log", "reference.extxyz", "request.json")
+                        for k in (
+                            "result.json",
+                            "engine.log",
+                            "reference.extxyz",
+                            "request.json",
+                        )
                     },
                     warnings=[
                         s.strip()
-                        for s in (path / "engine.log").read_text(errors="replace").splitlines()
+                        for s in (path / "engine.log")
+                        .read_text(errors="replace")
+                        .splitlines()
                         if "warning" in s.lower()
                     ],
                 )
@@ -148,12 +169,16 @@ def compare(cfg, anchors, ledger):
         shift = (ref[0]["energy"] - points[0]["energy"]) / len(anchors[0].atoms)
         energy, force, worst = [], [], []
         for f, t, p in zip(anchors, ref, points, strict=True):
-            energy.append(1000 * abs((p["energy"] - t["energy"]) / len(f.atoms) + shift))
+            energy.append(
+                1000 * abs((p["energy"] - t["energy"]) / len(f.atoms) + shift)
+            )
             delta = 1000 * (np.array(p["forces"]) - t["forces"])
             force.append(float(np.sqrt(np.mean(delta**2))))
             worst.append(float(np.max(abs(delta))))
         observed = dict(
-            energy_meV_atom=max(energy[1:]), force_meV_A=max(force), worst_meV_A=max(worst)
+            energy_meV_atom=max(energy[1:]),
+            force_meV_A=max(force),
+            worst_meV_A=max(worst),
         )
         failed = [k for k, v in observed.items() if v > a[k] * a["method_fraction"]]
         results[name] = dict(
@@ -170,10 +195,21 @@ def compare(cfg, anchors, ledger):
         for name, row in results.items():
             if not row["failed"]:
                 row["plugin_score"] = scorer(
-                    name, dict(cost=row["cost"], checks=row["checks"], target=name == target)
+                    name,
+                    dict(cost=row["cost"], checks=row["checks"], target=name == target),
                 )
     winner = min(
         (m for m in results if not results[m]["failed"]),
-        key=lambda m: (-results[m].get("plugin_score", 0.0), results[m]["cost"], m != target, m),
+        key=lambda m: (
+            -results[m].get("plugin_score", 0.0),
+            results[m]["cost"],
+            m != target,
+            m,
+        ),
     )
-    return dict(selected=winner, anchor_ids=[f.id for f in anchors], target=target, methods=results)
+    return dict(
+        selected=winner,
+        anchor_ids=[f.id for f in anchors],
+        target=target,
+        methods=results,
+    )

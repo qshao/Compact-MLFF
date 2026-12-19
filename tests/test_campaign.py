@@ -1,15 +1,16 @@
 """Budget, provenance and uncertainty checks for monitored MD."""
 
-from pathlib import Path
 import json
 import os
 import runpy
+from pathlib import Path
+
 import pytest
 
 from compact_mlff.runtime import campaign, revision
+from compact_mlff.study.chemistry import geometry_key
 from compact_mlff.study.inputs import load_inputs
 from compact_mlff.study.storage import write
-from compact_mlff.study.chemistry import geometry_key
 
 root = Path(__file__).resolve().parents[1]
 
@@ -129,15 +130,28 @@ def test_campaign_restart_and_rollback(tmp_path):
     file.write_text(json.dumps(dict(p, radius=1e-6)))
     rejected = campaign.run(file, tmp_path / "rejected")
     assert rejected["status"] == "ROLLBACK" and rejected["active"] == "initial.cmlff"
+    from compact_mlff.study.storage import inventory, read
+
+    segment = out / "round-0/md/segment.json"
+    old = segment.read_bytes()
+    data = read(segment)
+    data["key"]["dt"] *= 2
+    write(segment, data, replace=True)
+    write(out / "CONTENTS.json", inventory(out), replace=True)
+    with pytest.raises(ValueError, match="segment decision"):
+        campaign.audit(out)
+    segment.write_bytes(old)
+    write(out / "CONTENTS.json", inventory(out), replace=True)
     (out / "round-0/md/restart.bin").write_bytes(b"bad")
     with pytest.raises(ValueError, match="Changed campaign"):
         campaign.audit(out)
 
 
 def test_calibration_boundaries(tmp_path):
-    from compact_mlff.runtime import calibration as cal
     import numpy as np
     from ase.io import write as export
+
+    from compact_mlff.runtime import calibration as cal
 
     cfg, frames = fixture(tmp_path)
     with pytest.raises(ValueError, match="Insufficient"):
@@ -181,7 +195,10 @@ def test_qe_provenance_and_raw(tmp_path):
     file = tmp_path / "qe.json"
     write(
         file,
-        dict(policy(), reference=dict(engine="qe", cost=1, provenance="development/method.json")),
+        dict(
+            policy(),
+            reference=dict(engine="qe", cost=1, provenance="development/method.json"),
+        ),
     )
     p = campaign.config(file)
     cfg, frames = fixture(tmp_path)

@@ -340,15 +340,15 @@ def tune_graph(out, exe, plugin, model, atoms, args):
 
 
 def choose_skin(rows):
-    best = rows[0]
-    for r in rows[1:]:
-        if (
-            r["position_A"] < 1e-7
-            and r["velocity_delta"] < 1e-6
-            and r["median"] > best["median"] * 1.03
-        ):
-            best = r
-    return best["skin"]
+    baseline = rows[0]
+    eligible = [
+        r
+        for r in rows[1:]
+        if r["position_A"] < 1e-7
+        and r["velocity_delta"] < 1e-6
+        and r["median"] > baseline["median"] * 1.03
+    ]
+    return max(eligible, key=lambda row: row["median"], default=baseline)["skin"]
 
 
 def tune_skin(out, exe, plugin, model, atoms, args):

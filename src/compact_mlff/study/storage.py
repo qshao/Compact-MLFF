@@ -1,6 +1,7 @@
 """Atomic local records and content checks for restart and relocation."""
 
 import json
+import math
 import os
 import tempfile
 from pathlib import Path
@@ -8,11 +9,18 @@ from pathlib import Path
 from compact_mlff.data.split import sha256
 
 
+def _finite(value):
+    number = float(value)
+    if not math.isfinite(number):
+        raise ValueError("Nonfinite number in evidence")
+    return number
+
+
 def read(path, digest=None):
     path = Path(path)
     if digest is not None and sha256(path) != digest:
         raise ValueError(f"Changed file {path}")
-    return json.loads(path.read_text())
+    return json.loads(path.read_text(), parse_constant=_finite, parse_float=_finite)
 
 
 def write(path, data, *, replace=False):
@@ -31,11 +39,13 @@ def write(path, data, *, replace=False):
 
 
 def inventory(root):
-    return {
-        str(p.relative_to(root)): sha256(p)
-        for p in sorted(root.rglob("*"))
-        if p.is_file() and p != root / "CONTENTS.json"
-    }
+    files = {}
+    for path in sorted(root.rglob("*")):
+        if path.is_symlink():
+            raise ValueError("Symlinks are forbidden in evidence directories")
+        if path.is_file() and path != root / "CONTENTS.json":
+            files[str(path.relative_to(root))] = sha256(path)
+    return files
 
 
 def local_payload(root, name):
@@ -54,8 +64,6 @@ def local_payload(root, name):
 
 
 def verify(root):
-    if any(p.is_symlink() for p in root.rglob("*")):
-        raise ValueError("Symlinks are forbidden inside model bundles")
     if inventory(root) != read(root / "CONTENTS.json"):
         raise ValueError("Missing, modified or extra file in model bundle")
     passport = read(root / "passport.json")

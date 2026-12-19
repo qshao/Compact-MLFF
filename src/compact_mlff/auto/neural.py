@@ -4,12 +4,13 @@ from itertools import combinations_with_replacement
 
 import numpy as np
 import torch
-from ase.calculators.calculator import Calculator, all_changes
+from ase.calculators.calculator import all_changes
 from ase.neighborlist import neighbor_list
 from ase.stress import full_3x3_to_voigt_6_stress
 from torch import nn
 
 from ..science.potential import coulomb
+from ..study.calculator import StateCalculator
 
 
 def edges(a, cutoff):
@@ -154,7 +155,7 @@ def restore(data, device="cpu"):
     return net.eval()
 
 
-class NeuralCalculator(Calculator):
+class NeuralCalculator(StateCalculator):
     def __init__(self, data, device="cpu"):
         super().__init__()
         self.net = restore(data, device)

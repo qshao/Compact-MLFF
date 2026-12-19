@@ -35,11 +35,15 @@ def development_path(path):
     path = path.resolve()
     if (
         any(
-            re.search(r"(^|[._-])(holdout|reserved|confirmation|final|test)([._-]|$)", p.lower())
+            re.search(
+                r"(^|[._-])(holdout|reserved|confirmation|final|test)([._-]|$)",
+                p.lower(),
+            )
             for p in path.parts[-2:]
         )
         or any(
-            p.lower() in {"holdout", "reserved", "confirmation", "final", "test", "water_v1"}
+            p.lower()
+            in {"holdout", "reserved", "confirmation", "final", "test", "water_v1"}
             for p in path.parts[:-2]
         )
         or "water_v1" in path.parts
@@ -76,16 +80,25 @@ def load_inputs(config, *, check_engines=True):
             hashes[f"{name}/{role}"] = sha256(path)
             count = 0
             for a in iread(path, format="extxyz"):
-                if a.info.get("role") != role:
+                if (
+                    a.info.get("role") != role
+                    or any(a.info.get(k, role) != role for k in ("split", "subset"))
+                    or a.info.get("scope", cfg["scope"]) != cfg["scope"]
+                ):
                     raise ValueError(f"Expected role={role} on every frame in {path}")
                 parent = a.info.get("group_id")
                 if (
                     not isinstance(parent, str)
-                    or not parent
+                    or not parent.strip()
                     or roles.setdefault(parent, role) != role
                 ):
-                    raise ValueError("Missing or shared group_id between pool and validation")
-                if stored and a.info.get("method") != cfg["methods"][cfg["target"]]["id"]:
+                    raise ValueError(
+                        "Missing or shared group_id between pool and validation"
+                    )
+                if (
+                    stored
+                    and a.info.get("method") != cfg["methods"][cfg["target"]]["id"]
+                ):
                     raise ValueError("Stored method ID mismatch")
                 d = domain(a, state if chem else None)
                 formulas.add(d["formula"])
@@ -105,20 +118,25 @@ def load_inputs(config, *, check_engines=True):
                 if stored:
                     from .methods import stored as read_label
 
-                    e, forces = read_label(a, str(path))
-                    if (
-                        forces.shape != (len(a), 3)
-                        or not np.isfinite(forces).all()
-                        or not np.isfinite(e)
-                    ):
-                        raise ValueError(f"Invalid stored label in {path}")
+                    _, forces = read_label(a, str(path))
+                    if "forces" not in a.calc.results:
+                        # Normalize the singular legacy force array for ASE consumers.
+                        a.calc.results["forces"] = forces.copy()
                 else:
                     a.calc = None
                     for k in ("force", "forces"):
                         a.arrays.pop(k, None)
                 x = descriptor(a, sorted(set(a.numbers)), cfg["cutoff"])
                 frames.append(
-                    Frame(f"{name}-{role}-{count}", name, role, parent, a, x, structure_hash(a))
+                    Frame(
+                        f"{name}-{role}-{count}",
+                        name,
+                        role,
+                        parent,
+                        a,
+                        x,
+                        structure_hash(a),
+                    )
                 )
                 count += 1
             if count < (1 if role == "valid" else cfg["budget"]["calibration"]):
@@ -153,7 +171,9 @@ def load_inputs(config, *, check_engines=True):
         m["engine"] in ("pyscf", "xtb") for m in cfg["methods"].values()
     ):
         raise ValueError("Use QE for periodic DFT")
-    if not identity["periodic"] and any(m["engine"] == "qe" for m in cfg["methods"].values()):
+    if not identity["periodic"] and any(
+        m["engine"] == "qe" for m in cfg["methods"].values()
+    ):
         raise ValueError("QE requires periodic cells")
     if any(m["family"] not in ("pair", "network") for m in cfg["models"].values()):
         if not identity["periodic"] or formulas != {"H2O"} or cfg["cutoff"] < 4:

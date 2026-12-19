@@ -141,6 +141,8 @@ def statistics(out, p, history):
         return dict(status="NO_SAMPLES")
     values = []
     for h, a in zip(rows[start:], frames, strict=True):
+        if a.info.get("model_sha256") != h["active"]:
+            raise ValueError("Trajectory model differs from the accepted decision")
         folder = "trial" if h["decision"] == "REVISED" else "md"
         row = read(out / f"round-{h['round']}" / folder / "segment.json")
         row["density_g_ml"] = float(
@@ -325,9 +327,7 @@ def derive(out, status):
 
 def verify(out):
     out = Path(out)
-    if any(f.is_symlink() for f in out.rglob("*")) or inventory(out) != read(
-        out / "CONTENTS.json"
-    ):
+    if inventory(out) != read(out / "CONTENTS.json"):
         raise ValueError("Changed portfolio evidence")
     record = read(out / "coverage.json")
     if (
@@ -349,6 +349,12 @@ def verify(out):
             raise ValueError("Mismatched coverage and search records")
         if status == "DEVELOPMENT_MATCH" and "campaign" in p:
             md = campaign.audit(out / "md")
+            md_protocol = read(out / "md/protocol.json")
+            if (
+                md_protocol["auto"] != sha256(out / "auto/CONTENTS.json")
+                or md_protocol["inputs"] != protocol["inputs"]
+            ):
+                raise ValueError("Campaign belongs to a different model search")
             stats = read(out / "statistics.json")
             sampling = stats["status"]
             if sampling != "NO_SAMPLES":

@@ -175,9 +175,11 @@ def diagnose(folder, out, library=None):
 
     from ..data.split import sha256
     from .bridge import Native
-    from .campaign import audit
+    from .campaign_audit import audit
     from .lammps import endpoint
 
+    if out.resolve().is_relative_to(folder.resolve()):
+        raise ValueError("Keep replay outside the verified campaign")
     r = audit(folder)
     protocol = read(folder / "protocol.json")
     p = protocol["policy"]

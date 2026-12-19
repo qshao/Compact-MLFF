@@ -1,21 +1,25 @@
 """Development-only P20–P28 campaign with frozen inputs and restartable stages."""
 
+import fcntl
+import platform
+import sys
 from pathlib import Path
-import fcntl, platform, sys
+
 import ase
 import numpy as np
 import scipy
 from ase.io import write as export
+
 from ..data.split import sha256
 from ..physics.base import content_hash
 from ..physics.water import infer_molecules
 from ..portable.checks import validate
 from ..study.control import cost
 from ..study.inputs import load_inputs
-from ..study.storage import read, write, inventory
-from .potential import Fits, Potential
-from .bundle import bundle
+from ..study.storage import inventory, read, write
 from . import grouped, probes
+from .bundle import bundle
+from .potential import Fits, Potential
 
 
 def candidates(properties):
@@ -311,9 +315,7 @@ def campaign(config, out, *, resume=False, **options):
 
 def verify_campaign(out):
     out = Path(out)
-    if any(f.is_symlink() for f in out.rglob("*")) or inventory(out) != read(
-        out / "CONTENTS.json"
-    ):
+    if inventory(out) != read(out / "CONTENTS.json"):
         raise ValueError("Changed scientific campaign")
     contract = read(out / "protocol.json")
     h = content_hash(contract)

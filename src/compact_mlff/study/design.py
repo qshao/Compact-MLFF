@@ -20,6 +20,8 @@ def radial(r, cutoff, count):
 
 
 def neighbors(a, cutoff, *, allow_empty=False):
+    if not np.isfinite(a.positions).all() or not np.isfinite(a.cell.array).all():
+        raise ValueError("Nonfinite geometry")
     if not a.pbc.any() and len(a) <= 128:
         i, j = np.where(~np.eye(len(a), dtype=bool))
         v = a.positions[j] - a.positions[i]
@@ -28,7 +30,11 @@ def neighbors(a, cutoff, *, allow_empty=False):
         i, j, d, v = i[mask], j[mask], d[mask], v[mask]
     else:
         i, j, d, v = neighbor_list("ijdD", a, cutoff)
-    if (not len(i) and not allow_empty) or (len(i) and d.min() < 0.35) or not np.isfinite(d).all():
+    if (
+        (not len(i) and not allow_empty)
+        or (len(i) and d.min() < 0.35)
+        or not np.isfinite(d).all()
+    ):
         raise ValueError("No interactions or invalid atomic separation")
     return i, j, d, v / d[:, None]
 
@@ -55,7 +61,10 @@ def basis(a, species, cutoff, count):
     energy = np.zeros(1 + len(pairs) * count)
     energy[0] = len(a)
     forces = np.zeros((len(a), 3, len(energy)))
-    lo, hi = np.minimum(a.numbers[i], a.numbers[j]), np.maximum(a.numbers[i], a.numbers[j])
+    lo, hi = (
+        np.minimum(a.numbers[i], a.numbers[j]),
+        np.maximum(a.numbers[i], a.numbers[j]),
+    )
     for k, (z1, z2) in enumerate(pairs):
         mask = (lo == z1) & (hi == z2)
         sl = slice(1 + k * count, 1 + (k + 1) * count)
@@ -78,7 +87,9 @@ def fit(frames, labels, species, cutoff, count):
     reg = np.eye(matrix.shape[1]) * 1e-4
     reg[0, 0] = 0.0
     coef = np.linalg.lstsq(
-        np.vstack([matrix, reg]), np.r_[np.concatenate(y), np.zeros(len(reg))], rcond=None
+        np.vstack([matrix, reg]),
+        np.r_[np.concatenate(y), np.zeros(len(reg))],
+        rcond=None,
     )[0]
     return dict(species=species, cutoff=cutoff, count=count, coefficients=coef.tolist())
 
@@ -90,13 +101,17 @@ class PairCalculator(Calculator):
         super().__init__()
         self.spec = spec
 
-    def calculate(self, atoms=None, properties=("energy", "forces"), system_changes=all_changes):
+    def calculate(
+        self, atoms=None, properties=("energy", "forces"), system_changes=all_changes
+    ):
         super().calculate(atoms, properties, system_changes)
         s = self.spec
         if sorted(set(atoms.numbers)) != s["species"]:
             raise ValueError("Species outside the fitted domain")
         e, f = basis(atoms, s["species"], s["cutoff"], s["count"])
-        self.results = dict(energy=float(e @ s["coefficients"]), forces=f @ s["coefficients"])
+        self.results = dict(
+            energy=float(e @ s["coefficients"]), forces=f @ s["coefficients"]
+        )
 
 
 def calibration(pool, n):
@@ -138,7 +153,9 @@ def acquire(
         for system in costs:
             probe = np.vstack([f.x for f in validation if f.system == system])
             gaps[system] = float(np.mean(tree.query(probe)[0] > radius))
-        pressure = {s: weights[s] * (0.1 + gaps[s] + min(errors[s], 5.0)) for s in costs}
+        pressure = {
+            s: weights[s] * (0.1 + gaps[s] + min(errors[s], 5.0)) for s in costs
+        }
         candidates = []
         base = np.linalg.slogdet(info)[1]
         for frame in available:

@@ -2,8 +2,9 @@
 
 import numpy as np
 from ase import units
-from ase.md.verlet import VelocityVerlet
 from ase.geometry import minkowski_reduce
+from ase.md.verlet import VelocityVerlet
+
 from .adapters import resolve
 
 
@@ -130,7 +131,7 @@ def measure(kind, spec, cases, calc, pred):
             if not 0.35 <= spec["distance_A"] < a.get_distance(i, j, mic=True):
                 raise ValueError("Specify shorter safe contact distance")
             b.set_distance(i, j, spec["distance_A"], mic=True)
-            e, f = evaluate(b, calc)
+            _, f = evaluate(b, calc)
             if np.dot(f[j] - f[i], b.get_distance(i, j, mic=True, vector=True)) <= 0:
                 raise ValueError("Attractive or flat close contact")
             peaks.append(np.linalg.norm(f, axis=1).max())

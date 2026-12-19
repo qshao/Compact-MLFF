@@ -18,7 +18,10 @@ def electronic_state(a, state):
         a.info.get("charge", q) != q
         or a.info.get("total_charge_e", 0) != q
         or a.info.get("spin", 0) != s
-        or (a.has("initial_charges") and not np.isclose(a.get_initial_charges().sum(), q))
+        or (
+            a.has("initial_charges")
+            and not np.isclose(a.get_initial_charges().sum(), q)
+        )
     ):
         raise ValueError("Frame state differs from declared total_charge_e and spin")
     if a.pbc.any() and (q or s):
@@ -34,7 +37,8 @@ def compatible(a, identity):
         row["periodic"] == identity["periodic"]
         and row["formula"] in identity["formulas"]
         and (
-            not identity.get("compositions") or a.get_chemical_formula() in identity["compositions"]
+            not identity.get("compositions")
+            or a.get_chemical_formula() in identity["compositions"]
         )
     )
 
@@ -45,7 +49,8 @@ def vocabulary(frames):
 
 def compositions(frames, species):
     return np.array(
-        [[np.count_nonzero(f.atoms.numbers == z) for z in species] for f in frames], float
+        [[np.count_nonzero(f.atoms.numbers == z) for z in species] for f in frames],
+        float,
     )
 
 
@@ -54,6 +59,7 @@ def domain(a, state=None):
         len(a) < 2
         or not np.isfinite(a.positions).all()
         or not np.isfinite(a.cell.array).all()
+        or not np.isfinite(a.get_initial_charges()).all()
         or a.constraints
         or a.numbers.min() < 1
         or a.get_initial_magnetic_moments().any()
@@ -68,13 +74,16 @@ def domain(a, state=None):
             )
         )
     ):
-        raise ValueError("Expected finite neutral singlet geometries without constraints")
+        raise ValueError(
+            "Expected finite neutral singlet geometries without constraints"
+        )
     if state is not None:
         electronic_state(a, state)
     if a.pbc.any() and (not a.pbc.all() or np.linalg.det(a.cell.array) <= 0):
         raise ValueError("Only isolated or fully periodic systems supported")
     return dict(
-        periodic=bool(a.pbc.all()), formula=a.get_chemical_formula(mode="hill", empirical=True)
+        periodic=bool(a.pbc.all()),
+        formula=a.get_chemical_formula(mode="hill", empirical=True),
     )
 
 

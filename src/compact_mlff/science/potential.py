@@ -1,10 +1,13 @@
 """P20. Conservative radial and quadratic neighbor-density fits in ASE units."""
 
 from itertools import combinations_with_replacement
+
 import numpy as np
-from ase.calculators.calculator import Calculator, all_changes
+from ase.calculators.calculator import all_changes
 from ase.stress import full_3x3_to_voigt_6_stress
-from ..study.design import radial, neighbors
+
+from ..study.calculator import StateCalculator, dipole_origin
+from ..study.design import neighbors, radial
 
 
 def basis(a, species, cutoff, width, embedded):
@@ -47,8 +50,8 @@ def basis(a, species, cutoff, width, embedded):
 
 
 def dipole_matrix(a, species):
-    origin = np.asarray(a.info.get("dipole_origin_A", np.zeros(3)))
-    if a.pbc.any() or origin.shape != (3,) or not np.isfinite(origin).all():
+    origin = dipole_origin(a)
+    if a.pbc.any():
         raise ValueError(
             "Molecular dipoles require an isolated frame and finite origin"
         )
@@ -91,7 +94,7 @@ def coulomb(a, species, charges):
     return energy.sum(), force, dipole_matrix(a, species) @ charges
 
 
-class Potential(Calculator):
+class Potential(StateCalculator):
     implemented_properties = ["energy", "forces", "stress", "dipole"]
 
     def __init__(self, spec):

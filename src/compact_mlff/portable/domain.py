@@ -2,6 +2,7 @@
 
 import numpy as np
 from scipy.spatial import cKDTree
+
 from ..study.chemistry import compatible
 from ..study.design import descriptor, neighbors
 
@@ -34,7 +35,7 @@ def assess(a, profile, identity, *, require_interval=False):
         if not compatible(a, identity) or set(a.numbers) - set(profile["species"]):
             raise ValueError("Unfamiliar chemistry or boundary")
         x = descriptor(a, profile["species"], profile["cutoff"])
-        i, j, r, _ = neighbors(a, profile["cutoff"])
+        i, _, _, _ = neighbors(a, profile["cutoff"])
         trees = {int(z): cKDTree(v) for z, v in profile["points"].items()}
         for k, z in enumerate(a.numbers):
             d = float(trees[z].query(x[k])[0])

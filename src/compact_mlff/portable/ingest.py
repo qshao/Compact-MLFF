@@ -1,16 +1,19 @@
 """Convert explicit development sources into hashed ASE records and study inputs."""
 
 from pathlib import Path
+
 import numpy as np
 from ase import Atoms, units
-from ase.io import iread, write as export
 from ase.calculators.singlepoint import SinglePointCalculator
+from ase.io import iread
+from ase.io import write as export
+
 from ..data.split import sha256
 from ..physics.base import content_hash
-from ..study.inputs import development_path, load_inputs
 from ..study.chemistry import geometry_key
-from ..study.storage import write, read, inventory
-from ..study.schema import read_config, fields
+from ..study.inputs import development_path, load_inputs
+from ..study.schema import fields, read_config
+from ..study.storage import inventory, read, write
 from .adapters import resolve
 
 # ASE readers already convert native QE and LAMMPS metal units.
@@ -178,9 +181,7 @@ def convert(a, s, cfg):
 
 def dataset(root):
     root = Path(root)
-    if any(p.is_symlink() for p in root.rglob("*")) or inventory(root) != read(
-        root / "CONTENTS.json"
-    ):
+    if inventory(root) != read(root / "CONTENTS.json"):
         raise ValueError("Changed imported data")
     return read(root / "manifest.json")
 

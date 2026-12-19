@@ -2,6 +2,7 @@
 
 import json
 import sqlite3
+from contextlib import closing, contextmanager
 from pathlib import Path
 
 import numpy as np
@@ -42,6 +43,12 @@ def catalog(cutoff, proposals):
                 repulsion=True,
             )
     for name, extra in proposals.items():
+        if (
+            not isinstance(name, str)
+            or not isinstance(extra, dict)
+            or not all(isinstance(k, str) for k in extra)
+        ):
+            raise ValueError("Invalid neural candidate")
         spec = dict(grid["angular-16"], **extra)
         if (
             name in ("student", "distilled", "compressed", "pruned")
@@ -55,6 +62,7 @@ def catalog(cutoff, proposals):
             )
             or spec["depth"] > 5
             or spec["radial"] < 2
+            or any(type(spec[k]) not in (int, float) for k in ("lr", "cutoff"))
             or not 0 < spec["lr"] < 1
             or not 0 < spec["cutoff"] <= cutoff
             or type(spec["repulsion"]) != bool
@@ -64,14 +72,15 @@ def catalog(cutoff, proposals):
     return grid
 
 
+@contextmanager
 def connection(path):
     path = Path(path)
     path.parent.mkdir(exist_ok=True, parents=True)
-    db = sqlite3.connect(path, timeout=30)
-    db.execute(
-        "CREATE TABLE IF NOT EXISTS trials (run TEXT, trial TEXT, device TEXT, dataset TEXT, parameters TEXT, performance TEXT, PRIMARY KEY(run,trial))"
-    )
-    return db
+    with closing(sqlite3.connect(path, timeout=30)) as db, db:
+        db.execute(
+            "CREATE TABLE IF NOT EXISTS trials (run TEXT, trial TEXT, device TEXT, dataset TEXT, parameters TEXT, performance TEXT, PRIMARY KEY(run,trial))"
+        )
+        yield db
 
 
 def vector(row):
@@ -91,8 +100,8 @@ def recommend(database, signature, hardware, grid, count):
     evidence = {}
     if database:
         with connection(database) as db:
-            for run, key, data, parameters, perf in db.execute(
-                "SELECT run,trial,dataset,parameters,performance FROM trials WHERE device=? ORDER BY run,trial",
+            for key, data, parameters, perf in db.execute(
+                "SELECT trial,dataset,parameters,performance FROM trials WHERE device=? ORDER BY run,trial",
                 (hardware,),
             ):
                 previous = json.loads(data)

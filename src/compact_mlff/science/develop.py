@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 from scipy.spatial.distance import cdist
 
-from ..auto.workflow import split
+from ..auto.policy import split
 from ..study.control import cost
 from ..study.storage import inventory, read, write
 from .grouped import metrics

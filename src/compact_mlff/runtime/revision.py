@@ -184,7 +184,7 @@ def acquire(book, b, parent, risk):
 def retrain(folder, base, train, tune, lib, cfg, p, seed):
     """Refit a student with a frozen prior. Score on development tuning groups only."""
     from ..auto import distill, measure, training
-    from ..auto.workflow import settings
+    from ..auto.policy import settings
 
     data = [distill.reference(f, base["prior"]) for f in train]
     spec = base["spec"]
@@ -309,11 +309,25 @@ def qe_xml(directory, data):
     )
 
 
+def repair_passes(old, performance, prior, anchors, fit, acquired):
+    return (
+        improves(old, performance)
+        and prior <= anchors * 1.01 + 1e-10
+        and fit < acquired
+    )
+
+
+def choose_repair(results):
+    return min(
+        results, key=lambda r: (not r["eligible"], r["tuning"]["ratio"], r["anchors"])
+    )
+
+
 def repair(folder, base, train, tune, lib, cfg, p, seed, old):
     """Warm start both alternatives. Replay historical references and guard prior performance."""
     from ..auto import distill, measure, training
     from ..auto.neural import NeuralCalculator
-    from ..auto.workflow import settings
+    from ..auto.policy import settings
 
     data = [distill.reference(f, base["prior"]) for f in train]
     data[-1]["weight"] = 2.0
@@ -360,11 +374,7 @@ def repair(folder, base, train, tune, lib, cfg, p, seed, old):
             performance = measure.errors(calc, tune, cfg["accuracy"])
             prior = regression(calc, train[:-1])
             fit = regression(calc, train[-1:])
-        ok = (
-            improves(old, performance)
-            and prior <= anchors * 1.01 + 1e-10
-            and fit < acquired
-        )
+        ok = repair_passes(old, performance, prior, anchors, fit, acquired)
         results.append(
             dict(
                 strategy=key,
@@ -374,9 +384,7 @@ def repair(folder, base, train, tune, lib, cfg, p, seed, old):
                 eligible=ok,
             )
         )
-    choice = min(
-        results, key=lambda r: (not r["eligible"], r["tuning"]["ratio"], r["anchors"])
-    )
+    choice = choose_repair(results)
     model = models[choice["strategy"]]
     payload(folder / "trial.cmlff", model)
     write(folder / "trial.json", model)

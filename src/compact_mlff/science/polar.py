@@ -2,9 +2,11 @@
 
 import numpy as np
 import torch
-from ase.calculators.calculator import Calculator, all_changes
+from ase.calculators.calculator import all_changes
 from ase.neighborlist import neighbor_list
 from ase.stress import full_3x3_to_voigt_6_stress
+
+from ..study.calculator import StateCalculator, dipole_origin
 
 D = torch.float64
 COULOMB = 14.399645478
@@ -133,29 +135,19 @@ def predict(a, spec, parameters=None, device="cpu"):
     if pbc:
         result["stress"] = (ds + ds.T) / (2 * a.get_volume())
     else:
-        result["dipole"] = q @ (
-            x - x.new_tensor(a.info.get("dipole_origin_A", [0.0, 0.0, 0.0]))
-        )
+        result["dipole"] = q @ (x - x.new_tensor(dipole_origin(a)))
     if not all(torch.isfinite(y).all() for y in result.values()):
         raise ValueError("Nonfinite polar prediction")
     return result
 
 
-class Polar(Calculator):
+class Polar(StateCalculator):
     implemented_properties = ["energy", "forces", "stress", "dipole", "charges"]
 
     def __init__(self, spec, device="cpu"):
         self.device = device
         super().__init__()
         self.spec = spec
-
-    def check_state(self, atoms, tol=1e-15):
-        return super().check_state(atoms, tol) + [
-            k
-            for k in ("total_charge_e", "spin")
-            if self.atoms is not None
-            and self.atoms.info.get(k, 0) != atoms.info.get(k, 0)
-        ]
 
     def calculate(self, atoms=None, properties=("energy",), system_changes=all_changes):
         super().calculate(atoms, properties, system_changes)

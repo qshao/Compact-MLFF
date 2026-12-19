@@ -72,7 +72,11 @@ def confirm(config, study, external, out, gpu=None):
     if contract["plan"]["files"] != plan["files"] or contract["policy"] != cfg:
         raise ValueError("Study inputs changed")
     method = cfg["methods"][cfg["target"]]
-    method_id = method["id"] if method["engine"] == "stored" else contract["methods"][cfg["target"]]
+    method_id = (
+        method["id"]
+        if method["engine"] == "stored"
+        else contract["methods"][cfg["target"]]
+    )
     locked = sha256(study / "CONTENTS.json")
     seen = defaultdict(list)
     groups = {f.parent for f in frames}
@@ -96,6 +100,10 @@ def confirm(config, study, external, out, gpu=None):
             group = info.get("group_id")
             if (
                 info.get("role") != "confirmation"
+                or any(
+                    info.get(k, "confirmation") != "confirmation"
+                    for k in ("split", "subset")
+                )
                 or info.get("method") != method_id
                 or not isinstance(group, str)
                 or not group
@@ -122,7 +130,13 @@ def confirm(config, study, external, out, gpu=None):
             a.calc = None
             energy, forces = models.predict(calc, a)
             predictions.append(
-                dict(id=ident, system=system, group=group, energy=energy, forces=forces.tolist())
+                dict(
+                    id=ident,
+                    system=system,
+                    group=group,
+                    energy=energy,
+                    forces=forces.tolist(),
+                )
             )
     if {r["system"] for r in predictions} != set(cfg["systems"]):
         raise ValueError("Cover every declared system")
@@ -130,7 +144,11 @@ def confirm(config, study, external, out, gpu=None):
         raise ValueError("Inputs changed during comparison")
     result = metrics(predictions, truth)
     failures = {
-        k: [name for name, v in vals.items() if name != "count" and v > cfg["accuracy"][name]]
+        k: [
+            name
+            for name, v in vals.items()
+            if name != "count" and v > cfg["accuracy"][name]
+        ]
         for k, vals in result.items()
     }
     report = dict(
@@ -153,12 +171,15 @@ def verify(directory):
         raise ValueError("Evaluation evidence changed")
     if (directory / "comparison.json").exists():
         data = read(directory / "comparison.json")
-        if data["application_validated"] or len(read(directory / "predictions.json")) != sum(
-            s["count"] for s in data["systems"].values()
-        ):
+        if data["application_validated"] or len(
+            read(directory / "predictions.json")
+        ) != sum(s["count"] for s in data["systems"].values()):
             raise ValueError("Invalid confirmation record")
         return dict(
-            verified=True, status=data["status"], model=data["model"], systems=data["systems"]
+            verified=True,
+            status=data["status"],
+            model=data["model"],
+            systems=data["systems"],
         )
     data = read(directory / "benchmark.json")
     policy = read(directory / "protocol.json")
@@ -171,7 +192,11 @@ def verify(directory):
     for row, raw in zip(data["rows"], frozen, strict=True):
         if any(row[k] != raw[k] for k in ("seed", "train", "strategy", "cost")):
             raise ValueError("Different frozen comparison")
-    expected = {(seed, strategy) for seed in policy["seeds"] for strategy in policy["strategies"]}
+    expected = {
+        (seed, strategy)
+        for seed in policy["seeds"]
+        for strategy in policy["strategies"]
+    }
     if {(r["seed"], r["strategy"]) for r in frozen} != expected:
         raise ValueError("Missing benchmark arm")
     if (
