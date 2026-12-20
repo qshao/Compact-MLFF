@@ -1,0 +1,226 @@
+{
+  "0": {
+    "fits": {
+      "l-37123": {
+        "diagnostics.json": "91eb597d728bedf0d82c8cf5cbc43a82caac940e271e8be08e883d29efd89a6f",
+        "fit.json": "be44afc1fab16b0d3514c90d5e4c9c66b5a7aa026ede9bbe3e0de3378bbd0b91",
+        "gradient.json": "1041dbadeedb1793b95a83795883b590a6338b5102920b3908086d7391570fa8"
+      },
+      "m-37123": {
+        "diagnostics.json": "cc535aae065eaa49af73098d42f08ee91c577b993f062b683da402480db63be6",
+        "fit.json": "a7ac403f4c5fbdb2f8710ef4e7587ed6932157ed43636be27ff857693776d1b2",
+        "gradient.json": "feed9366969494abed3a69a28640f2876016f33324ff302df15b5e3081a36640"
+      },
+      "moe-37123": {
+        "diagnostics.json": "ae92733a9533609c4b79627cf54c586a3c56474ddfa0adfc1c2e49e98794d3df",
+        "fit.json": "6280e373bfc98140ac9ec9bacc126222c22154779b3fa6c2c1ab4aad27531f2b",
+        "gradient.json": "c66827d5b65df1c69dded628b80627911ce9b3522e7eacd5aa3811a747509f15"
+      },
+      "s-37123": {
+        "diagnostics.json": "113cf8418db58bfa516cfe0c8cb818d1f2a270a803748392988d01c337fe789f",
+        "fit.json": "00cfd4ab9cef6fbc64caece8f0fd8de0efb1b54fd214a7805638381976622508",
+        "gradient.json": "a20687b08912dc222a23a4eba53aed24ad0a0c48b777effc021b84e96cdffced"
+      },
+      "xl-37123": {
+        "diagnostics.json": "a2d896ae09e7a0748f0c2160451626e9f64ca6b08a7d5bb8ddba6bf23fc9887a",
+        "fit.json": "747d1e368e607bfed61b870479fecbdfd52faab42ee412c9fbbbb4f1b32aa611",
+        "gradient.json": "a2070a76301c82a56893292afc045e013313e881cc3c755711f19f0f613eafd6"
+      },
+      "xs-37123": {
+        "diagnostics.json": "840e0fae6e8eac75fe35f04858639bdf2543feb030d9e6c07a236780a84921a9",
+        "fit.json": "67607db6c22abbd46c1d95b33855f00532c4ec7f481e294d0949aadcb701cce0",
+        "gradient.json": "7e0fc2216360c0ccf06274297a17697a59c075033c6b6e9179eb53945500f7cf"
+      }
+    },
+    "mace": {
+      "direct_ms": [
+        52.62770839035511,
+        52.08645295351744,
+        52.33378764241934,
+        53.29358475282788,
+        54.23209024593234
+      ],
+      "force_difference": 2.6645352591003757e-15,
+      "model": "a9dfbc16f9f4990f9ae70eedc4d4bfac2cb9edbb7b356d05eba904a75e173304",
+      "source": "9751bd9b708b300c001624359b72e14c28c25a01a6b903bd76d49e4c68e6b305"
+    },
+    "protocol": {
+      "cache": "cb7c4f72bffd5a989c9aaa07fe71f067d3836597f629e7078771b653594f124d",
+      "device": "NVIDIA RTX A6000",
+      "epochs": 24,
+      "hashes": {
+        "accelerated.py": "276841b9270f712bd56c86ed91fe3d53f0a8abb0bccff97b96b2882689e2ae70",
+        "archived_comparison.py": "901889ad11abae882d0eec09ee78d9b2134fd53a16b85944ed870d489f4e9708",
+        "bond_fit.py": "aac16bb76a78c288a283cc2464801ae29dc9e5b9372b2043a51e1fc7a7eaf94c",
+        "bonding.py": "fd6fdcdfec4950c61e75b4a9e42fea5e9ed6b554d9fa85df78d80d5062325446",
+        "capacity.py": "bce5dab1752a37b14d5636412bfe50487645cd9cd0d7bd039d6a7dcad1828315",
+        "capacity_audit.py": "c0e66c02203c15822ff213023c75abf324fd79d20648db3052e7628c880a0373",
+        "capacity_reference.py": "9751bd9b708b300c001624359b72e14c28c25a01a6b903bd76d49e4c68e6b305",
+        "capacity_study.py": "9608b422298afde9d470110a07b3c82eb9e0959c0c98fd66436a3f72416eaf75",
+        "decomposition.py": "341886c5300e95b21825694fbf8142ac60ad8707dd4d969c0c2cd596e92d4fa4",
+        "lammps_water.py": "3bab4043835c07a9785523af2fc7c4f28ccf1e33c7eb3d94e32a251b0969cce6",
+        "train_study.py": "0a93e8937f120449a64125ae7ab41fa6aa1e32d8f74c137fa390674d8eb29d8a",
+        "trajectory_study.py": "4b299f9f268f335b19c83c5af890ee6fd17bb3cd212a7d71b173b1eaaf7371b9"
+      },
+      "latent": "c3f2083980d49b9fc043310ad288926cac23043b599af142d26ee3a1ac847123",
+      "plan": {
+        "37123": [
+          "m",
+          "moe",
+          "xs",
+          "s",
+          "l",
+          "xl"
+        ]
+      },
+      "sizes": {
+        "l": [
+          85,
+          1
+        ],
+        "m": [
+          45,
+          1
+        ],
+        "moe": [
+          45,
+          1
+        ],
+        "s": [
+          27,
+          1
+        ],
+        "xl": [
+          107,
+          2
+        ],
+        "xs": [
+          16,
+          0
+        ]
+      },
+      "torch": "2.5.1+cu124",
+      "uuid": "device-2"
+    },
+    "trajectories": {
+      "m-37123/md-0/result.json": "4e57add34584fdef2f32160378c8a4a03cd1592f81890911d7039e7d504a2c19",
+      "m-37123/md-7/result.json": "9390304416cd3ec608d422cd2c7472312967b61c70e4ef0356bb640206a26a10",
+      "moe-37123/md-0/result.json": "f12ec76d2c2f149ed9fecfabe718d7494dafacec6654c06f1bcd183e2daf8f3a",
+      "moe-37123/md-7/result.json": "2c5fd9e9fde23b273e9cad519596cb61fdfb69d25b61026df45e12eb25458948",
+      "xs-37123/md-0/result.json": "3ccb16a6e3ee37d1da7b60f7b9505ad6f1ce6d5416333251f7b9a7785107ec78",
+      "xs-37123/md-7/result.json": "2d22a05ce83b58d334144d0e49f3a2439f41b429ca2790b3fdf97d4d87651cda"
+    }
+  },
+  "1": {
+    "fits": {
+      "l-37124": {
+        "diagnostics.json": "b2199524913d5a4c37b543b5efb7cef9d9ec1e444c1b3ef339250ba3caf9a231",
+        "fit.json": "15ae1bac28f291029f02c23b63d544b59b7df49c15566754985f18a69b0a4619",
+        "gradient.json": "8329f95e665735259748cede1e1174e065a1b5b7d6c10676b0aa789714f4a4a3"
+      },
+      "m-37124": {
+        "diagnostics.json": "c02948272a80ab76ff3bf0adb2913e3b84b8cf8756af28b5e3a26edbad92c865",
+        "fit.json": "1824da357aa8ec60717dd87cb6876b0415081a6dea804c9eb1dfead49ed0585a",
+        "gradient.json": "3c91c400181ce837f2d3f5d42e9cd26ad9a4065083b196977b5dfab63f21a179"
+      },
+      "moe-37124": {
+        "diagnostics.json": "6c1d3570dc99fbb00656763cf43874ea8eda9652a03ca44b481f61e79fb9f084",
+        "fit.json": "d1deb0afb3a26df787cd4c038675d820dededc0792d9c3035b95caddc2df86d5",
+        "gradient.json": "5fddeb173bd87bb6a8d2509e92da654ef5d477257578d160acf6b42b532f73d1"
+      },
+      "s-37124": {
+        "diagnostics.json": "570797410612628cd5c4386f8c00d881ba884f335d23b547f67e045ecd2a319b",
+        "fit.json": "c68686923c2267e0f375214b8130ed2f2ed21de69507ba90b2bd4584f2ad34df",
+        "gradient.json": "799f15e25ae98e67669916b0d1d7258f4b2aeee2163513099ce30e58066d7f37"
+      },
+      "xl-37124": {
+        "diagnostics.json": "82362851f74e1609f913f5c45bd9ac24faa68b2c372ba9e7f39d2883aeaef215",
+        "fit.json": "38d820ebfcf5207e07aef492da52d4d78ca30e3894ec5c451ca74e7fd39772e6",
+        "gradient.json": "9afdd2e6d90ec5df09a4799a07defb222461f0ecd11c563c748f6abdb9b28823"
+      },
+      "xs-37124": {
+        "diagnostics.json": "0c1eb5ea6d386b033b9a7558d84be70ffcd4f7e7a59ae1938ce32d1f31e35c2e",
+        "fit.json": "6f814fd2f602cc87279c948ff89e4c1660125fd994ee2ae36a4458cfb4022c03",
+        "gradient.json": "8f6e878ea46d6fd5ea931d2f7a2a1bcc1ebda1ea6c434b393155c6ef17d12cea"
+      }
+    },
+    "mace": {
+      "direct_ms": [
+        61.344471760094166,
+        55.788860376924276,
+        52.33886772766709,
+        55.33873615786433,
+        59.50094638392329
+      ],
+      "force_difference": 3.9968028886505635e-15,
+      "model": "a9dfbc16f9f4990f9ae70eedc4d4bfac2cb9edbb7b356d05eba904a75e173304",
+      "source": "9751bd9b708b300c001624359b72e14c28c25a01a6b903bd76d49e4c68e6b305"
+    },
+    "protocol": {
+      "cache": "cb7c4f72bffd5a989c9aaa07fe71f067d3836597f629e7078771b653594f124d",
+      "device": "NVIDIA RTX A6000",
+      "epochs": 24,
+      "hashes": {
+        "accelerated.py": "276841b9270f712bd56c86ed91fe3d53f0a8abb0bccff97b96b2882689e2ae70",
+        "archived_comparison.py": "901889ad11abae882d0eec09ee78d9b2134fd53a16b85944ed870d489f4e9708",
+        "bond_fit.py": "aac16bb76a78c288a283cc2464801ae29dc9e5b9372b2043a51e1fc7a7eaf94c",
+        "bonding.py": "fd6fdcdfec4950c61e75b4a9e42fea5e9ed6b554d9fa85df78d80d5062325446",
+        "capacity.py": "bce5dab1752a37b14d5636412bfe50487645cd9cd0d7bd039d6a7dcad1828315",
+        "capacity_audit.py": "c0e66c02203c15822ff213023c75abf324fd79d20648db3052e7628c880a0373",
+        "capacity_reference.py": "9751bd9b708b300c001624359b72e14c28c25a01a6b903bd76d49e4c68e6b305",
+        "capacity_study.py": "9608b422298afde9d470110a07b3c82eb9e0959c0c98fd66436a3f72416eaf75",
+        "decomposition.py": "341886c5300e95b21825694fbf8142ac60ad8707dd4d969c0c2cd596e92d4fa4",
+        "lammps_water.py": "3bab4043835c07a9785523af2fc7c4f28ccf1e33c7eb3d94e32a251b0969cce6",
+        "train_study.py": "0a93e8937f120449a64125ae7ab41fa6aa1e32d8f74c137fa390674d8eb29d8a",
+        "trajectory_study.py": "4b299f9f268f335b19c83c5af890ee6fd17bb3cd212a7d71b173b1eaaf7371b9"
+      },
+      "latent": "c3f2083980d49b9fc043310ad288926cac23043b599af142d26ee3a1ac847123",
+      "plan": {
+        "37124": [
+          "m",
+          "moe",
+          "xs",
+          "s",
+          "l",
+          "xl"
+        ]
+      },
+      "sizes": {
+        "l": [
+          85,
+          1
+        ],
+        "m": [
+          45,
+          1
+        ],
+        "moe": [
+          45,
+          1
+        ],
+        "s": [
+          27,
+          1
+        ],
+        "xl": [
+          107,
+          2
+        ],
+        "xs": [
+          16,
+          0
+        ]
+      },
+      "torch": "2.5.1+cu124",
+      "uuid": "device-1"
+    },
+    "trajectories": {
+      "m-37124/md-0/result.json": "2cf932f113ba309cdec202226c97b72a3dd5518b1de9bf0ff5bef9268fa8844a",
+      "m-37124/md-7/result.json": "8694b24eb894080893393cfa437fa98262869fe1a76085bb227a9cf1def83816",
+      "moe-37124/md-0/result.json": "b39fba57101e1f325a45a7abc818894db5649ed0ca64d172c31e9dad6744323e",
+      "moe-37124/md-7/result.json": "bc35893f4fc7bcad103d7d8e37d7b74335d327f264e17b9b1e6cc1d5a924f2eb",
+      "xs-37124/md-0/result.json": "9b06fdc4e864fa8964356ff276d00a46233e242fe0aba1c12cd7d42c1777e868",
+      "xs-37124/md-7/result.json": "d80787e19189cee3e6e9d8b8d6f57848f855093fb94d4fe33dd4d4fe0c5974cf"
+    }
+  }
+}

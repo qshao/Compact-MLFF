@@ -1,0 +1,28 @@
+{
+  "cache": "8cbcfef5edca4a1d38c730ab43702c8e51dbb9e0c4c88880dbbbfec9046e489d",
+  "cases": {
+    "guided": [
+      16,
+      1
+    ],
+    "joint": [
+      16,
+      1
+    ],
+    "slim": [
+      16,
+      0
+    ],
+    "wide": [
+      32,
+      0
+    ]
+  },
+  "device": "cuda",
+  "epochs": 24,
+  "seeds": [
+    37123,
+    37124
+  ],
+  "source": "dc4021417433c0065a79a55491b350b8668ecfc6ce6037e31d833051ba44f871"
+}

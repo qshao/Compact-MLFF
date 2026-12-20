@@ -1,0 +1,13 @@
+{
+  "cache": "8cbcfef5edca4a1d38c730ab43702c8e51dbb9e0c4c88880dbbbfec9046e489d",
+  "epochs": 24,
+  "seed": 37123,
+  "sources": {
+    "bonding.py": "fd6fdcdfec4950c61e75b4a9e42fea5e9ed6b554d9fa85df78d80d5062325446",
+    "capacity.py": "bce5dab1752a37b14d5636412bfe50487645cd9cd0d7bd039d6a7dcad1828315",
+    "capacity_tails.py": "f187f5ef7647d27ba32ed9b7561a13f5037170055015acd16345a13f05a8bb8a",
+    "physical_moe.py": "d774ad28a2897e78fa9001bc6909b4f110301db3828b6b067cbeafce6c4b369c",
+    "physical_pilot.py": "32095fd89051678cf64c06904a3afc2b0f4067634f7178a017e2bd7d412ca5a2",
+    "train_study.py": "0a93e8937f120449a64125ae7ab41fa6aa1e32d8f74c137fa390674d8eb29d8a"
+  }
+}

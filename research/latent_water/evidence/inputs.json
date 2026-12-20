@@ -1,0 +1,7 @@
+{
+  "runs/latent/study/full/model.pt": "b7f5674ef0bd015f0532ba3f2a7e0c3faa2bda70951f9e59ddd2569a25d94913",
+  "runs/p51/lmp/liblammps.so": "1c54b81f513f2e0a3a1c8a8f4be24a4eb9ae2ddf4bee7f256264e5c931ead8e0",
+  "src/compact_mlff/runtime/native/device.cu": "e76e090e1bd00efe8d52139e31812eea0f6634c8ad93cb293d1fa73f46d3e322",
+  "resident.so": "4be8fc11c37e9bec8708b423f71826a39d818a715da0adcad4d25fda760c0141",
+  "stencil.so": "e07afa7f8ff88bdd52fee0efb9784b3aef8051f81e60bca9cb41f20108ced0dc"
+}

@@ -1,0 +1,24 @@
+{
+  "fits": {
+    "guided-37123": "9e4002510113a52f75f80de4ecb0a057fb930771fe8322889018164b043d079a",
+    "guided-37124": "2e94057c09bafdf52da017a0de08f469d273704f3a3a0d62b52c0dfcd28c703d",
+    "joint-37123": "fb6cebc799877e912630a065aba0d66b55127c1fd9da4eeff47d7fc2cade1516",
+    "joint-37124": "f1cac3d5c4e73bb74848bf31941307fc8c86bd4ded81ef449d743f542f65b955",
+    "slim-37123": "ae1bef42a79e0d46773894febf6ead2435e53216b51cedd42fdc54c2516a75c8",
+    "slim-37124": "26235abe0f531cffc9d982832356c9e75798b7762e5c4b5add03942d6ba2f3fd",
+    "wide-37123": "fb649a1a6244276c5492e857ac4557eebab245065cec7bc781063c05f7d1bfa4",
+    "wide-37124": "db512c97756e2130abaa47dfffd35c27d80c3b57940ac547ae0e95e71579b5d7"
+  },
+  "gpu": "device-1",
+  "scripts": {
+    "accelerated.py": "70017191e62f131d7e1e96b77f60ebe10bd09a6a48ffc3bddedd59f67584ff9e",
+    "lammps_water.py": "3bab4043835c07a9785523af2fc7c4f28ccf1e33c7eb3d94e32a251b0969cce6",
+    "trajectory_study.py": "4b299f9f268f335b19c83c5af890ee6fd17bb3cd212a7d71b173b1eaaf7371b9"
+  },
+  "starts": [
+    "ch_water:1293",
+    "ch_water:1237"
+  ],
+  "steps": 2000,
+  "velocity_seed": 37123
+}

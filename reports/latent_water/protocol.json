@@ -1,0 +1,140 @@
+{
+  "candidates": {
+    "both": {
+      "cutoff": 4.0,
+      "dispersion_cutoff": 8.0,
+      "electrostatic": true,
+      "rank": 2,
+      "repulsion": false,
+      "solver": "pme",
+      "width": 32
+    },
+    "charge": {
+      "cutoff": 4.0,
+      "dispersion_cutoff": 8.0,
+      "electrostatic": true,
+      "rank": 0,
+      "repulsion": false,
+      "solver": "pme",
+      "width": 32
+    },
+    "dispersion": {
+      "cutoff": 4.0,
+      "dispersion_cutoff": 8.0,
+      "electrostatic": false,
+      "rank": 2,
+      "repulsion": false,
+      "solver": "pme",
+      "width": 32
+    },
+    "finite": {
+      "cutoff": 4.0,
+      "dispersion_cutoff": 8.0,
+      "electrostatic": true,
+      "rank": 2,
+      "repulsion": true,
+      "solver": "finite",
+      "width": 32
+    },
+    "full": {
+      "cutoff": 4.0,
+      "dispersion_cutoff": 8.0,
+      "electrostatic": true,
+      "rank": 2,
+      "repulsion": true,
+      "solver": "pme",
+      "width": 32
+    },
+    "guided": {
+      "cutoff": 4.0,
+      "dispersion_cutoff": 8.0,
+      "electrostatic": true,
+      "rank": 2,
+      "repulsion": true,
+      "solver": "pme",
+      "width": 32
+    },
+    "local": {
+      "cutoff": 4.0,
+      "dispersion_cutoff": 8.0,
+      "electrostatic": false,
+      "rank": 0,
+      "repulsion": false,
+      "solver": "pme",
+      "width": 32
+    },
+    "local6": {
+      "cutoff": 6,
+      "dispersion_cutoff": 8.0,
+      "electrostatic": false,
+      "rank": 0,
+      "repulsion": false,
+      "solver": "pme",
+      "width": 32
+    },
+    "small": {
+      "cutoff": 3.5,
+      "dispersion_cutoff": 8.0,
+      "electrostatic": true,
+      "rank": 1,
+      "repulsion": true,
+      "solver": "pme",
+      "width": 16
+    }
+  },
+  "command": [
+    "src/compact_mlff/latent/__main__.py",
+    "data/normalized/water_v1",
+    "runs/latent/study",
+    "--gpu",
+    "1",
+    "--d3"
+  ],
+  "d3": "15264de841bc000bdb1c257d977f033d6256326d04d2b530a4cb0f04ed72e25c",
+  "epochs": 5,
+  "hardware": "NVIDIA RTX A6000",
+  "labels": {
+    "train": "584856ceb03ac31d07f84aa9ffb35cbdce2c03f9558552e0a08365981600d526",
+    "valid": "960453361192b2008a5479c597a108ae09e0b5c559f8232a0adc9810bcd6c2e5"
+  },
+  "sources": {
+    "__init__.py": "d06f36e226c48957fea963ed3eda604cb923d2c6b61afdd18e712d1dd6c905bf",
+    "__main__.py": "aeccd1a42202c49c25231d48541f1673c9da239603affcee3c1371eadb27c5e5",
+    "benchmark.py": "728b25629ed350195b3f133657e1c6bc4673af353ab6ca067e4b7f54ca074c2d",
+    "experiment.py": "1782a67c26c032d3f29b4660fe551d498df197b3ea2ef10ee5a0d108fc7bd6c0",
+    "model.py": "7d2cc55ac8bdf101a058fb11f4184370c55cfa70b62d1c371b254b9d98de0a0c"
+  },
+  "splits": {
+    "train": [
+      "ch_water:0900",
+      "ch_water:0312",
+      "ch_water:0570",
+      "ch_water:0936",
+      "ch_water:0418",
+      "ch_water:0996",
+      "ch_water:1328",
+      "ch_water:1326",
+      "ch_water:0367",
+      "ch_water:0683",
+      "ch_water:0317",
+      "ch_water:0657",
+      "ch_water:0559",
+      "ch_water:0429",
+      "ch_water:1423",
+      "ch_water:0957"
+    ],
+    "valid": [
+      "ch_water:1293",
+      "ch_water:0216",
+      "ch_water:1049",
+      "ch_water:0071"
+    ]
+  },
+  "steps": 5,
+  "versions": {
+    "ase": "3.29.0",
+    "numpy": "1.26.4",
+    "torch": "2.5.1+cu124",
+    "torch-pme": "0.6.0"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "models": {
+    "mace": {
+      "energy_meV_atom": 4.161792035871115,
+      "force_eV_A": 0.053299667024751016,
+      "model": "a9dfbc16f9f4990f9ae70eedc4d4bfac2cb9edbb7b356d05eba904a75e173304",
+      "parameters": 60528,
+      "source": "889eb9a4e71441fa11246402093c63d322b5717e8f18f7dfff5f646ea59d3ddb"
+    },
+    "maceles": {
+      "energy_meV_atom": 2.69757015406463,
+      "force_eV_A": 0.04783883879709828,
+      "model": "d47bf86b46f77eb8f10859a8821448aafe3419c9b25a9128b95d7500cb9b720a",
+      "parameters": 54944,
+      "source": "9c818a1e5575230eb847ef9a6f3b3381de0d02ab02e70288f0c6ce6ffe44f8f1"
+    },
+    "nep": {
+      "energy_meV_atom": 8.178166114317895,
+      "force_eV_A": 0.12844023843599212,
+      "model": "6fb12d1b85bc3118702f89daaaa15ef3c4f22ec0d094c3991a4a6564eb66e525",
+      "source": "e4ea986574a47365d2ad4e565aec580f32454809daf5044cd1d9b95a6ba6156e"
+    },
+    "qnep": {
+      "energy_meV_atom": 6.409690208432199,
+      "force_eV_A": 0.11630316924883531,
+      "model": "68e897591871a0ac74612af116a0289fa5748b28bc733ea928f7d7a12c93e7dc",
+      "source": "562002c525adcf5353ad380e91f5a0e12231257d62c0ed59fc4afdf2ace35efe"
+    }
+  },
+  "validation": [
+    "ch_water:1293",
+    "ch_water:0216",
+    "ch_water:1049",
+    "ch_water:0071",
+    "ch_water:0752",
+    "ch_water:0308",
+    "ch_water:0697",
+    "ch_water:1237",
+    "ch_water:0255",
+    "ch_water:0121",
+    "ch_water:1494",
+    "ch_water:0655"
+  ]
+}

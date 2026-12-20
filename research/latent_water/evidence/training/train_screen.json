@@ -1,0 +1,242 @@
+[
+  {
+    "force_rms": 2.2726494410417515,
+    "id": "ch_water:0900",
+    "reason": "Ambiguous/proton-sharing topology is outside fixed-water scope"
+  },
+  {
+    "force_rms": 0.558775319499006,
+    "id": "ch_water:0312",
+    "reason": "Ambiguous/proton-sharing topology is outside fixed-water scope"
+  },
+  {
+    "force_rms": 2.930801744750804,
+    "id": "ch_water:0570",
+    "reason": null
+  },
+  {
+    "force_rms": 2.2863696556596063,
+    "id": "ch_water:0936",
+    "reason": "Ambiguous/proton-sharing topology is outside fixed-water scope"
+  },
+  {
+    "force_rms": 0.373393925645609,
+    "id": "ch_water:0418",
+    "reason": "Every oxygen must have exactly two uniquely assigned hydrogens"
+  },
+  {
+    "force_rms": 2.0324093604502904,
+    "id": "ch_water:0996",
+    "reason": "Ambiguous/proton-sharing topology is outside fixed-water scope"
+  },
+  {
+    "force_rms": 2.172494616130355,
+    "id": "ch_water:1328",
+    "reason": null
+  },
+  {
+    "force_rms": 1.880666870513593,
+    "id": "ch_water:1326",
+    "reason": null
+  },
+  {
+    "force_rms": 0.3007803739426171,
+    "id": "ch_water:0367",
+    "reason": "Every oxygen must have exactly two uniquely assigned hydrogens"
+  },
+  {
+    "force_rms": 1.8921848869169806,
+    "id": "ch_water:0683",
+    "reason": "Ambiguous/proton-sharing topology is outside fixed-water scope"
+  },
+  {
+    "force_rms": 0.3452248867575,
+    "id": "ch_water:0317",
+    "reason": "Every oxygen must have exactly two uniquely assigned hydrogens"
+  },
+  {
+    "force_rms": 3.040406182312811,
+    "id": "ch_water:0657",
+    "reason": "Ambiguous/proton-sharing topology is outside fixed-water scope"
+  },
+  {
+    "force_rms": 3.4578839252369673,
+    "id": "ch_water:0559",
+    "reason": null
+  },
+  {
+    "force_rms": 0.17558590163733045,
+    "id": "ch_water:0429",
+    "reason": null
+  },
+  {
+    "force_rms": 2.4405709238209714,
+    "id": "ch_water:1423",
+    "reason": null
+  },
+  {
+    "force_rms": 2.620462426517713,
+    "id": "ch_water:0957",
+    "reason": null
+  },
+  {
+    "force_rms": 1.9860365910067597,
+    "id": "ch_water:1431",
+    "reason": null
+  },
+  {
+    "force_rms": 2.3898513467073412,
+    "id": "ch_water:1590",
+    "reason": null
+  },
+  {
+    "force_rms": 2.460016690020663,
+    "id": "ch_water:1145",
+    "reason": null
+  },
+  {
+    "force_rms": 1.9465378019951047,
+    "id": "ch_water:0974",
+    "reason": "Ambiguous/proton-sharing topology is outside fixed-water scope"
+  },
+  {
+    "force_rms": 0.29947859791309156,
+    "id": "ch_water:0332",
+    "reason": "Every oxygen must have exactly two uniquely assigned hydrogens"
+  },
+  {
+    "force_rms": 0.31998818404834783,
+    "id": "ch_water:0211",
+    "reason": "Every oxygen must have exactly two uniquely assigned hydrogens"
+  },
+  {
+    "force_rms": 1.8770096964588032,
+    "id": "ch_water:0535",
+    "reason": null
+  },
+  {
+    "force_rms": 0.23841892917171795,
+    "id": "ch_water:0021",
+    "reason": "Every oxygen must have exactly two uniquely assigned hydrogens"
+  },
+  {
+    "force_rms": 2.1788217725394787,
+    "id": "ch_water:1506",
+    "reason": null
+  },
+  {
+    "force_rms": 2.2158358006614938,
+    "id": "ch_water:1432",
+    "reason": null
+  },
+  {
+    "force_rms": 2.4212662571856858,
+    "id": "ch_water:0098",
+    "reason": "Every oxygen must have exactly two uniquely assigned hydrogens"
+  },
+  {
+    "force_rms": 2.02481450845983,
+    "id": "ch_water:1588",
+    "reason": null
+  },
+  {
+    "force_rms": 0.5642561473981734,
+    "id": "ch_water:0287",
+    "reason": "Ambiguous/proton-sharing topology is outside fixed-water scope"
+  },
+  {
+    "force_rms": 2.1588321721296935,
+    "id": "ch_water:0150",
+    "reason": "Ambiguous/proton-sharing topology is outside fixed-water scope"
+  },
+  {
+    "force_rms": 2.0281162793631378,
+    "id": "ch_water:1067",
+    "reason": null
+  },
+  {
+    "force_rms": 2.3169175751848745,
+    "id": "ch_water:1556",
+    "reason": null
+  },
+  {
+    "force_rms": 2.1558943670947524,
+    "id": "ch_water:1269",
+    "reason": null
+  },
+  {
+    "force_rms": 2.033613627074749,
+    "id": "ch_water:0589",
+    "reason": null
+  },
+  {
+    "force_rms": 0.6791746582614727,
+    "id": "ch_water:0267",
+    "reason": "Every oxygen must have exactly two uniquely assigned hydrogens"
+  },
+  {
+    "force_rms": 2.124623130143083,
+    "id": "ch_water:0454",
+    "reason": "Ambiguous/proton-sharing topology is outside fixed-water scope"
+  },
+  {
+    "force_rms": 1.9352898405970531,
+    "id": "ch_water:1240",
+    "reason": null
+  },
+  {
+    "force_rms": 1.887892232515996,
+    "id": "ch_water:1133",
+    "reason": null
+  },
+  {
+    "force_rms": 2.0880091103597036,
+    "id": "ch_water:1059",
+    "reason": null
+  },
+  {
+    "force_rms": 2.1335560451978903,
+    "id": "ch_water:1313",
+    "reason": null
+  },
+  {
+    "force_rms": 1.9950689535042037,
+    "id": "ch_water:1563",
+    "reason": null
+  },
+  {
+    "force_rms": 2.1181560119591136,
+    "id": "ch_water:1407",
+    "reason": null
+  },
+  {
+    "force_rms": 2.0646659634300724,
+    "id": "ch_water:1066",
+    "reason": null
+  },
+  {
+    "force_rms": 0.4126581436680712,
+    "id": "ch_water:0344",
+    "reason": "Every oxygen must have exactly two uniquely assigned hydrogens"
+  },
+  {
+    "force_rms": 3.106191850502504,
+    "id": "ch_water:0922",
+    "reason": null
+  },
+  {
+    "force_rms": 3.5805919769870855,
+    "id": "ch_water:0803",
+    "reason": "Ambiguous/proton-sharing topology is outside fixed-water scope"
+  },
+  {
+    "force_rms": 2.0989843315102963,
+    "id": "ch_water:1105",
+    "reason": null
+  },
+  {
+    "force_rms": 2.384908482932391,
+    "id": "ch_water:1276",
+    "reason": null
+  }
+]

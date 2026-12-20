@@ -2,6 +2,12 @@
 
 This optional research module tests whether a compact local network can use a shorter cutoff when explicit long-range terms carry part of the interaction. It uses PyTorch and ASE. The native LAMMPS runtime cannot load these checkpoints.
 
+## Hybrid water extension
+
+The [source-only research extension](../../research/latent_water/README.md) builds on this module. Its [hybrid](../../research/latent_water/HYBRID.md) takes atomic species, Cartesian positions in Å and periodic cell vectors. It derives local directions and coordination, continuously mixes ordinary, distorted, coordination and close-contact expert energies, and adds flexible O–H bonding, angle, learned electrostatic and dispersion terms. Forces include the dependence of the latent variables on coordinates. Predicted charge weights are centered across the periodic box. They are not supervised atomic populations. The model has no independent field input, induced dipole solver or general ionic species support.
+
+The [matched LAMMPS study](../../research/latent_water/MATCHED_MD.md) uses a Python callback with a binned neighbor list, periodic image shifts and CUDA graph replay. Its wall times include integration and list rebuilds. The [fixed-neighbor comparison](../../research/latent_water/RICH.md) times a different workload. The [initial model study](../../reports/latent_water/RESULTS.md) and [precision experiments](../../reports/latent_precision/README.md) cover earlier architectures.
+
 ## Run the experiment
 
 Use Python 3.11 from the source tree. The numerical tests use synthetic geometries and need no external data.

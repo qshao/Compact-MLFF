@@ -1,0 +1,83 @@
+{
+  "evaluation": {
+    "fits": {
+      "angular-37123": "a5b24c5ba18e4522d60353be34607f3995095d6de693f6efee3b8c5606b7ae0a",
+      "angular-37124": "f9882f864f0eedd35b5bd8e912c3d8eb897f83f1e3c06df1bbe23e63ffa7dd70",
+      "morse-37123": "d92fd1aa15c712a7f5fceab5a8ab974e98ea3d4ffbdde53eeae187c8be2fe5a8",
+      "morse-37124": "0d3ae66812f7ab3c5a75b4d7c8e1195d3ecbcd8244a8e3c347e5498171e17452",
+      "order-37123": "cef0501757c53e99915370d75fb53ba86df5879948b6f61ec9ab33585c191430",
+      "order-37124": "a816a6c4b25d8e575c9d2528c8f9951eb57d4020504790aa804e19f628851360"
+    },
+    "gpu": "device-1",
+    "scripts": {
+      "accelerated.py": "276841b9270f712bd56c86ed91fe3d53f0a8abb0bccff97b96b2882689e2ae70",
+      "bond_eval.py": "a0d51bec93a79cb4e0750d7577d7cef03b61e220fef868e76652624d4e474558",
+      "bonding.py": "fd6fdcdfec4950c61e75b4a9e42fea5e9ed6b554d9fa85df78d80d5062325446",
+      "lammps_water.py": "3bab4043835c07a9785523af2fc7c4f28ccf1e33c7eb3d94e32a251b0969cce6",
+      "trajectory_study.py": "4b299f9f268f335b19c83c5af890ee6fd17bb3cd212a7d71b173b1eaaf7371b9"
+    }
+  },
+  "parity": {
+    "angular": {
+      "parity": [
+        0.0,
+        2.220446049250313e-15,
+        8.881784197001252e-16
+      ]
+    },
+    "morse": {
+      "parity": [
+        0.0,
+        8.881784197001252e-16,
+        2.220446049250313e-16
+      ]
+    },
+    "order": {
+      "parity": [
+        0.0,
+        8.881784197001252e-16,
+        8.881784197001252e-16
+      ]
+    }
+  },
+  "records": {
+    "angular-37123/0/result.json": "8a88813e1f458a2f47c985032cc1eb7f8eaffb16854fd5b38d9e61f18f792c42",
+    "angular-37123/7/result.json": "372eec56b08525b46e1c725f70fb8532a3e730cd2eb448296dad888c63d805aa",
+    "angular-37123/checks.json": "d50882576476286b3cc5ecc49ae36cb31ea76c64b8e176f8d35b52c6cbbf2f31",
+    "angular-37124/0/result.json": "41c1954a1cd6c562c6367621962a017c1fd0febd5b1f2f1237fb0d330f20bfc7",
+    "angular-37124/7/result.json": "481ec730821b0233054506d572338e6e842fda643a96ff08cf2fd5de003d0497",
+    "angular-37124/checks.json": "781278f70c146b8e2df584ee8c924e865a0fa3bc2950d7212249fb8a4d4de759",
+    "morse-37123/0/result.json": "fb231ca8ec00993518582296d9bd25a1e8f93d978c4b5453044705f11bae4ff8",
+    "morse-37123/7/result.json": "7b732afd6a1774c5d1c6c10d406750c69506c23f1e91d402485a8406b8312188",
+    "morse-37123/checks.json": "59637c8130190a05bea4e335ff79cf8221cdb1e7fea89679548df04759a2bac7",
+    "morse-37124/0/result.json": "e66d60484794c272f3b5d75c8894b0c4fb41f3d3f6c8e95279cea8d9ae1477aa",
+    "morse-37124/7/result.json": "176ae8afe6d90d474e67c50f7bd7ea5b106e19b6a186cc6c010279420060bc37",
+    "morse-37124/checks.json": "1380dd88120d2cf45c2ee5f986627c0043d324739f7c485a0ad8cb002556d38c",
+    "order-37123/0/result.json": "7cbecba588099c1e6aab050f6a728abe36561d39fc084d010599b2c5923ad012",
+    "order-37123/7/result.json": "4d25a4c18824ac0161ffee6f8739cf251f1f345c916bb5949f2c0b050d8c46c6",
+    "order-37123/checks.json": "2888af6827b29e591c0982e54c05f851747f366cc5ab5abe6a7bbf651189cee5",
+    "order-37124/0/result.json": "cee9a44e6167483aeb0180d6d84ee8aced6eca16b2ccb715c17daa8784ab54a9",
+    "order-37124/7/result.json": "01185870a7789728c69801bc9b5ab2cb23482690da6e6baafb571396d9271042",
+    "order-37124/checks.json": "103585790250fc5c904fe87b1804a22e1642a597ed22f832071adb777ff43603"
+  },
+  "train": {
+    "cache": "8cbcfef5edca4a1d38c730ab43702c8e51dbb9e0c4c88880dbbbfec9046e489d",
+    "device": "device-1",
+    "epochs": 24,
+    "seeds": [
+      37123,
+      37124
+    ],
+    "sources": {
+      "bond_fit.py": "aac16bb76a78c288a283cc2464801ae29dc9e5b9372b2043a51e1fc7a7eaf94c",
+      "bonding.py": "fd6fdcdfec4950c61e75b4a9e42fea5e9ed6b554d9fa85df78d80d5062325446",
+      "decomposition.py": "341886c5300e95b21825694fbf8142ac60ad8707dd4d969c0c2cd596e92d4fa4",
+      "train_study.py": "b4f04e7ab71a5dd50ae08ee6bf12d098f44ff0ffa54f418e66229fd0b8d10fe2"
+    },
+    "variants": [
+      "morse",
+      "order",
+      "angular"
+    ]
+  }
+}

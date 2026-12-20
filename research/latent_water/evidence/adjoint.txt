@@ -1,0 +1,5 @@
+Queued for GPU 0 Sat Dec 19 16:13:21 2026
+Starting on GPU 0 Sat Dec 19 16:13:31 2026
+density 4.440892098500626e-16
+position 3.552713678800501e-14
+parameter 1.7763568394002505e-15

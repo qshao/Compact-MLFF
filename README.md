@@ -5,7 +5,7 @@
 
 **Design a compact machine-learned force field within a labeling budget.** Start with structures from classical MD, a trained potential or a geometry generator. Request reference energies and forces for selected structures, compare small models and see which ones meet your limits.
 
-[First study](#first-study) · [Examples](#choose-an-example) · [Configuration](docs/v1/CONFIGURATION.md) · [Python API](docs/v1/API.md) · [GPU setup](docs/v1/GPU.md) · [FAQ](docs/v1/FAQ.md)
+[First study](#first-study) · [Water research](#periodic-water-research) · [Examples](#choose-an-example) · [Configuration](docs/v1/CONFIGURATION.md) · [Python API](docs/v1/API.md) · [GPU setup](docs/v1/GPU.md) · [FAQ](docs/v1/FAQ.md)
 
 ## Compact-MLFF 1.0.0rc15
 
@@ -134,3 +134,19 @@ Version **1.0.0rc15** is a research preview. In a 64-water development replay, t
 - [Releases](https://github.com/qshao/Compact-MLFF/releases) and [issue tracker](https://github.com/qshao/Compact-MLFF/issues)
 
 For a downloaded wheel use `python -m pip install ./compact_mlff-1.0.0rc15-py3-none-any.whl`. The full source ZIP includes notebooks, tests and examples. GPU reference engines and native training packages require separate setup.
+
+## Periodic water research
+
+The [research source tree](research/latent_water/README.md) includes a 48,213-parameter hybrid water model, CUDA kernels, training experiments and a shared LAMMPS callback. The hybrid learns local geometry, blends four energy experts and uses particle-mesh Ewald for latent charges and dispersion. It accepts neutral periodic H/O water. It has no validated ionic-liquid or external-field response.
+
+| Development measurement | Hybrid | MACE | MACE + cuEquivariance |
+|---|---:|---:|---:|
+| Full MD, 64 waters (ms/step) | 4.85 | 18.19 | 12.25 |
+| Full MD, 1,024 waters (ms/step) | 45.13 | 272.11 | 176.30 |
+| Validation force RMSE (eV/Å) | 0.0765 | 0.0547 | 0.0547 |
+
+The [full LAMMPS benchmark](research/latent_water/MATCHED_MD.md) used 2,000 timed FP64 steps per case on one RTX A6000 with each model's own cutoff. These tiled liquid boxes test throughput over 0.5 ps. Accuracy is reported separately on [64-water development frames](research/latent_water/HYBRID.md). The short runs do not establish production stability.
+
+* [Install and test the optional model](docs/v1/LATENT_WATER.md) or [inspect timings without a GPU or training data](research/latent_water/README.md#public-checkout).
+* Read the [training record](research/latent_water/DATA_PREPARATION.md), [higher-order geometry study](research/latent_water/RICH.md) and [smoothness validation plan](research/latent_water/SMOOTHNESS.md).
+* See [CompactOps](docs/v1/COMPACTOPS.md) and [single-GPU deployment](docs/v1/SINGLE_GPU.md) for the framework runtime. The water callback uses its own research checkpoints.

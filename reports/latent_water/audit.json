@@ -1,0 +1,234 @@
+{
+  "dispersion_checks": {
+    "both": {
+      "deviations": {
+        "finite": {
+          "max_force_eV_A": 0.001187856309098144,
+          "max_stress_eV_A3": 1.9530382719623596e-05,
+          "meV_atom": 0.21764631091754938
+        },
+        "pme": {
+          "max_force_eV_A": 9.443838682213993e-08,
+          "max_stress_eV_A3": 7.877813320298147e-10,
+          "meV_atom": 4.141380949979068e-06
+        }
+      },
+      "ewald_max_force": 0.0357192579414339,
+      "ewald_meV_atom": -6.956561241230443
+    },
+    "dispersion": {
+      "deviations": {
+        "finite": {
+          "max_force_eV_A": 0.0012077427419417974,
+          "max_stress_eV_A3": 1.9746536923191086e-05,
+          "meV_atom": 0.22821265855311676
+        },
+        "pme": {
+          "max_force_eV_A": 1.016341238287144e-07,
+          "max_stress_eV_A3": 7.970266002093121e-10,
+          "meV_atom": 4.150108986790875e-06
+        }
+      },
+      "ewald_max_force": 0.03612341896957559,
+      "ewald_meV_atom": -7.2886805403538695
+    },
+    "finite": {
+      "deviations": {
+        "finite": {
+          "max_force_eV_A": 0.0008121962839359176,
+          "max_stress_eV_A3": 2.475365604599853e-05,
+          "meV_atom": 0.24687344257393282
+        },
+        "pme": {
+          "max_force_eV_A": 1.0546966223729665e-07,
+          "max_stress_eV_A3": 8.04315103452094e-10,
+          "meV_atom": 4.61669806550713e-06
+        }
+      },
+      "ewald_max_force": 0.02852782897929152,
+      "ewald_meV_atom": -7.885289905691409
+    },
+    "full": {
+      "deviations": {
+        "finite": {
+          "max_force_eV_A": 0.0008128256956481672,
+          "max_stress_eV_A3": 2.4749527110068392e-05,
+          "meV_atom": 0.24680671045290473
+        },
+        "pme": {
+          "max_force_eV_A": 1.054669299862393e-07,
+          "max_stress_eV_A3": 8.040896920741628e-10,
+          "meV_atom": 4.615603117300952e-06
+        }
+      },
+      "ewald_max_force": 0.028551154410751955,
+      "ewald_meV_atom": -7.883138419973122
+    },
+    "guided": {
+      "deviations": {
+        "finite": {
+          "max_force_eV_A": 0.004276852279349264,
+          "max_stress_eV_A3": 8.334048287769605e-05,
+          "meV_atom": 0.6640062995037221
+        },
+        "pme": {
+          "max_force_eV_A": 3.392732121840214e-07,
+          "max_stress_eV_A3": 1.9463116431028826e-09,
+          "meV_atom": 1.275511064361782e-05
+        }
+      },
+      "ewald_max_force": 0.14410721744995914,
+      "ewald_meV_atom": -21.19992762305779
+    },
+    "small": {
+      "deviations": {
+        "finite": {
+          "max_force_eV_A": 0.0006663679473993787,
+          "max_stress_eV_A3": 2.3550302609779252e-05,
+          "meV_atom": 0.24661727013183923
+        },
+        "pme": {
+          "max_force_eV_A": 1.0717580669651616e-07,
+          "max_stress_eV_A3": 8.080909318433638e-10,
+          "meV_atom": 4.575706978824738e-06
+        }
+      },
+      "ewald_max_force": 0.02334013702447697,
+      "ewald_meV_atom": -7.882616021036081
+    }
+  },
+  "exploratory_frontier": [
+    "both",
+    "charge",
+    "dispersion",
+    "local"
+  ],
+  "validation_only": {
+    "both": {
+      "drift_meV_atom": -0.1262430304791451,
+      "edges": 4554,
+      "energy_meV_atom_mae": 80.58751035792876,
+      "energy_meV_atom_rmse": 105.97278165462556,
+      "force_eV_A_mae": 0.45318129522308875,
+      "force_eV_A_rmse": 0.6911885729277204,
+      "force_fd": 2.562830392349724e-09,
+      "force_ms": 63.29942122101784,
+      "steps_s": 11.18351330146041,
+      "stress_fd": 8.632881649123236e-11,
+      "temperature_K": 487.77207191730594,
+      "topology": true
+    },
+    "charge": {
+      "drift_meV_atom": -0.12677659625145074,
+      "edges": 4554,
+      "energy_meV_atom_mae": 80.85622623720526,
+      "energy_meV_atom_rmse": 106.530871608881,
+      "force_eV_A_mae": 0.453039076074001,
+      "force_eV_A_rmse": 0.6912228291948517,
+      "force_fd": 2.8884916680738115e-09,
+      "force_ms": 37.53099963068962,
+      "steps_s": 14.163702721760929,
+      "stress_fd": 8.628341791050431e-11,
+      "temperature_K": 488.24567093225136,
+      "topology": true
+    },
+    "dispersion": {
+      "drift_meV_atom": -0.1389238923366065,
+      "edges": 4554,
+      "energy_meV_atom_mae": 82.4675217285018,
+      "energy_meV_atom_rmse": 109.87461413170796,
+      "force_eV_A_mae": 0.45525360103549295,
+      "force_eV_A_rmse": 0.6926794304806716,
+      "force_fd": 2.8192537193660883e-09,
+      "force_ms": 38.268571719527245,
+      "steps_s": 14.373312408564175,
+      "stress_fd": 8.237640430897031e-11,
+      "temperature_K": 499.0507996726314,
+      "topology": true
+    },
+    "finite": {
+      "drift_meV_atom": -0.15197320404543765,
+      "edges": 4554,
+      "energy_meV_atom_mae": 100.83903894935436,
+      "energy_meV_atom_rmse": 129.01687883183112,
+      "force_eV_A_mae": 0.4341119278692491,
+      "force_eV_A_rmse": 0.7163140969049494,
+      "force_fd": 2.1705619523970654e-09,
+      "force_ms": 55.136315524578094,
+      "steps_s": 0.984457660009425,
+      "stress_fd": 8.671665642501214e-11,
+      "temperature_K": 507.0376269229713,
+      "topology": true
+    },
+    "full": {
+      "drift_meV_atom": -0.15198037726804614,
+      "edges": 4554,
+      "energy_meV_atom_mae": 100.83318306674963,
+      "energy_meV_atom_rmse": 129.0066527703105,
+      "force_eV_A_mae": 0.43410540615217164,
+      "force_eV_A_rmse": 0.7162895453382018,
+      "force_fd": 1.887056289007205e-09,
+      "force_ms": 33.50771777331829,
+      "steps_s": 17.810163755232164,
+      "stress_fd": 8.699408554635468e-11,
+      "temperature_K": 507.0444620337705,
+      "topology": true
+    },
+    "guided": {
+      "drift_meV_atom": -0.1560348598938314,
+      "edges": 4554,
+      "energy_meV_atom_mae": 100.59178783714256,
+      "energy_meV_atom_rmse": 126.44529785655048,
+      "force_eV_A_mae": 0.4368312083754595,
+      "force_eV_A_rmse": 0.7210456963637236,
+      "force_fd": 1.7888086567552364e-09,
+      "force_ms": 75.34082606434822,
+      "steps_s": 10.676105508413256,
+      "stress_fd": 8.579723910495662e-11,
+      "temperature_K": 508.9745532170637,
+      "topology": true
+    },
+    "local": {
+      "drift_meV_atom": -0.13933550114112828,
+      "edges": 4554,
+      "energy_meV_atom_mae": 82.69246967839722,
+      "energy_meV_atom_rmse": 110.47157818916908,
+      "force_eV_A_mae": 0.4550712578688829,
+      "force_eV_A_rmse": 0.6926954842202595,
+      "force_fd": 2.7986684081326985e-09,
+      "force_ms": 8.56129638850689,
+      "steps_s": 26.985495603489998,
+      "stress_fd": 8.215537451727872e-11,
+      "temperature_K": 499.44844865329844,
+      "topology": true
+    },
+    "local6": {
+      "drift_meV_atom": -0.05207716884569891,
+      "edges": 15870,
+      "energy_meV_atom_mae": 94.06150336949776,
+      "energy_meV_atom_rmse": 112.79959167474729,
+      "force_eV_A_mae": 0.7086811389915856,
+      "force_eV_A_rmse": 0.984370127707862,
+      "force_fd": 2.68587774243656e-09,
+      "force_ms": 8.711984381079674,
+      "steps_s": 13.806275785819214,
+      "stress_fd": 1.4372694007169784e-11,
+      "temperature_K": 510.58887930320736,
+      "topology": true
+    },
+    "small": {
+      "drift_meV_atom": -0.10365842850508973,
+      "edges": 2890,
+      "energy_meV_atom_mae": 104.99765559667455,
+      "energy_meV_atom_rmse": 131.54138099526295,
+      "force_eV_A_mae": 0.4527260369043323,
+      "force_eV_A_rmse": 0.7483138477606338,
+      "force_fd": 3.496065659192027e-10,
+      "force_ms": 74.74384643137455,
+      "steps_s": 10.305385666622307,
+      "stress_fd": 9.455813909653443e-11,
+      "temperature_K": 462.62912513322567,
+      "topology": true
+    }
+  }
+}

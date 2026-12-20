@@ -1,0 +1,47 @@
+Queued for GPU 0 Sat Dec 19 16:09:02 2026
+Starting on GPU 0 Sat Dec 19 16:09:12 2026
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------
+                                        cudaGraphLaunch        31.66%       3.940ms        31.66%       3.940ms     787.968us       0.000us         0.00%       0.000us       0.000us             5
+                                            aten::equal        26.88%       3.345ms        54.90%       6.831ms     683.131us      15.904us         0.25%      55.808us       5.581us            10
+                                  cudaStreamSynchronize        22.86%       2.845ms        22.86%       2.845ms     284.460us       0.000us         0.00%       0.000us       0.000us            10
+                                  cudaDeviceSynchronize         6.40%     796.008us         6.40%     796.008us     398.004us       0.000us         0.00%       0.000us       0.000us             2
+                                        cudaMemcpyAsync         3.62%     450.398us         3.62%     450.398us      11.260us       0.000us         0.00%       0.000us       0.000us            40
+                                       cudaLaunchKernel         2.31%     287.677us         2.31%     287.677us       9.589us       0.000us         0.00%       0.000us       0.000us            30
+                                              aten::all         1.72%     213.755us         2.53%     314.652us      31.465us      28.736us         0.45%      28.736us       2.874us            10
+                                            aten::copy_         1.69%     210.161us         4.53%     564.240us      18.808us      45.118us         0.70%      45.118us       1.504us            30
+                                    aten::empty_strided         0.79%      98.473us         0.79%      98.473us       9.847us       0.000us         0.00%       0.000us       0.000us            10
+                              aten::_local_scalar_dense         0.63%      78.567us        24.27%       3.019ms     301.948us      11.168us         0.17%      11.168us       1.117us            10
+                                            aten::fill_         0.59%      73.249us         1.18%     146.540us      14.654us      10.720us         0.17%      10.720us       1.072us            10
+                                            aten::clone         0.45%      55.585us         3.13%     389.346us      38.935us       0.000us         0.00%      15.488us       1.549us            10
+                                             aten::item         0.18%      22.148us        24.44%       3.042ms     304.163us       0.000us         0.00%      11.168us       1.117us            10
+                                       aten::as_strided         0.13%      16.296us         0.13%      16.296us       1.630us       0.000us         0.00%       0.000us       0.000us            10
+                                  cudaStreamIsCapturing         0.08%      10.223us         0.08%      10.223us       1.022us       1.088us         0.02%       1.088us       0.109us            10
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------
+Self CPU time total: 12.443ms
+Self CUDA time total: 6.443ms
+
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------
+void regular_fft<64u, EPT<8u>, 32u, 4u, (padding_t)6...         0.00%       0.000us         0.00%       0.000us       0.000us     877.853us        13.62%     877.853us      43.893us            20
+void cutlass::Kernel2<cutlass_80_tensorop_d884gemm_3...         0.00%       0.000us         0.00%       0.000us       0.000us     391.873us         6.08%     391.873us      15.675us            25
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     335.272us         5.20%     335.272us       1.397us           240
+void cutlass::Kernel2<cutlass_80_tensorop_d884gemm_3...         0.00%       0.000us         0.00%       0.000us       0.000us     330.499us         5.13%     330.499us      11.017us            30
+void at::native::reduce_kernel<512, 1, at::native::R...         0.00%       0.000us         0.00%       0.000us       0.000us     326.952us         5.07%     326.952us       5.945us            55
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     326.684us         5.07%     326.684us       1.333us           245
+void vector_fft_c2r<64u, EPT<8u>, 8u, 18u, (padding_...         0.00%       0.000us         0.00%       0.000us       0.000us     296.386us         4.60%     296.386us      59.277us             5
+void vector_fft_r2c<64u, EPT<8u>, 8u, 18u, (padding_...         0.00%       0.000us         0.00%       0.000us       0.000us     286.401us         4.45%     286.401us      57.280us             5
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     273.572us         4.25%     273.572us       2.880us            95
+void at_cuda_detail::cub::DeviceRadixSortOnesweepKer...         0.00%       0.000us         0.00%       0.000us       0.000us     247.423us         3.84%     247.423us       8.247us            30
+void at::native::elementwise_kernel<128, 2, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us     237.599us         3.69%     237.599us       3.960us            60
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     177.340us         2.75%     177.340us       1.364us           130
+void at::native::index_elementwise_kernel<128, 4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     151.940us         2.36%     151.940us       3.798us            40
+void (anonymous namespace)::indexing_backward_kernel...         0.00%       0.000us         0.00%       0.000us       0.000us     151.263us         2.35%     151.263us       7.563us            20
+void stencil<true>(int, int, int, int, int, double c...         0.00%       0.000us         0.00%       0.000us       0.000us     131.039us         2.03%     131.039us      26.208us             5
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------
+Self CPU time total: 12.443ms
+Self CUDA time total: 6.443ms
+
+kernels 1875

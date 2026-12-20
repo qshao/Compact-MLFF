@@ -1,0 +1,1309 @@
+{
+  "atom_vector": {
+    "max": 36.291541317166605,
+    "mean": 0.20610765233022033,
+    "p50": 0.1644483766339459,
+    "p75": 0.24260701281908958,
+    "p95": 0.45208756582433696,
+    "p99": 0.8419935936455304,
+    "worst_5pct_mean": 0.7932335797162281
+  },
+  "component_rmse": 0.23166862376062294,
+  "energy_abs": {
+    "max": 60.34979283393227,
+    "mean": 3.946369516524197,
+    "p50": 2.7098474460274247,
+    "p75": 4.893097407361324,
+    "p95": 10.174739510560471,
+    "p99": 15.957705119446366,
+    "worst_5pct_mean": 19.266244336883176
+  },
+  "energy_rmse": 6.8399998088173035,
+  "frame_rmse": {
+    "max": 2.269462073393703,
+    "mean": 0.15165861364301594,
+    "p50": 0.12051363484721601,
+    "p75": 0.16116505296226086,
+    "p95": 0.24583259569074423,
+    "p99": 0.2893720928535135,
+    "worst_5pct_mean": 0.515540528566375
+  },
+  "frames": [
+    {
+      "abs_meV_atom": 2.068531038759147,
+      "atom_index": 66,
+      "frame_rmse": 0.11479054288757737,
+      "id": "ch_water:1293",
+      "max_vector": 0.6019846205495716,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 6.203066743097452,
+      "atom_index": 160,
+      "frame_rmse": 0.2402838391306182,
+      "id": "ch_water:0216",
+      "max_vector": 2.872113291434536,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 0.6876027451880873,
+      "atom_index": 45,
+      "frame_rmse": 0.12049516790195736,
+      "id": "ch_water:1049",
+      "max_vector": 0.6306211848544314,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 9.126839654925334,
+      "atom_index": 58,
+      "frame_rmse": 0.2474348742075922,
+      "id": "ch_water:0071",
+      "max_vector": 1.9328612403548477,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 0.9755878721193767,
+      "atom_index": 27,
+      "frame_rmse": 0.1269604412190306,
+      "id": "ch_water:0752",
+      "max_vector": 0.8249614096344858,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 3.7582968141123274,
+      "atom_index": 138,
+      "frame_rmse": 0.12634971001544948,
+      "id": "ch_water:0308",
+      "max_vector": 1.0478225979260893,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 13.966769580576965,
+      "atom_index": 76,
+      "frame_rmse": 0.19690012609209065,
+      "id": "ch_water:0697",
+      "max_vector": 1.3951606711544589,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 0.6960156971160814,
+      "atom_index": 177,
+      "frame_rmse": 0.10443265599386284,
+      "id": "ch_water:1237",
+      "max_vector": 0.47957399178515564,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 5.534866626561552,
+      "atom_index": 141,
+      "frame_rmse": 0.1226235162547614,
+      "id": "ch_water:0255",
+      "max_vector": 0.777980440762252,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 0.887547863413829,
+      "atom_index": 90,
+      "frame_rmse": 0.19536802134353926,
+      "id": "ch_water:0121",
+      "max_vector": 1.7827338476865937,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 1.4340987644914094,
+      "atom_index": 68,
+      "frame_rmse": 0.1077247347624758,
+      "id": "ch_water:1494",
+      "max_vector": 0.410462835079844,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 4.039345812032025,
+      "atom_index": 150,
+      "frame_rmse": 0.08702203690386172,
+      "id": "ch_water:0655",
+      "max_vector": 0.4465824719899147,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 0.43715788837062064,
+      "atom_index": 6,
+      "frame_rmse": 0.11429400529805524,
+      "id": "ch_water:1016",
+      "max_vector": 0.4623292288058297,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 2.1491626285694565,
+      "atom_index": 129,
+      "frame_rmse": 0.13885720859328118,
+      "id": "ch_water:0222",
+      "max_vector": 0.7081224292529739,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 7.4648916296382595,
+      "atom_index": 15,
+      "frame_rmse": 0.17622730580871449,
+      "id": "ch_water:0015",
+      "max_vector": 1.699846617514978,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 4.792749548244046,
+      "atom_index": 159,
+      "frame_rmse": 0.09464201764368597,
+      "id": "ch_water:0733",
+      "max_vector": 0.5367220739362176,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 0.3472491326022009,
+      "atom_index": 124,
+      "frame_rmse": 0.11555160150874672,
+      "id": "ch_water:1113",
+      "max_vector": 0.6346893462217382,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 3.306036930581513,
+      "atom_index": 119,
+      "frame_rmse": 0.14063958083269554,
+      "id": "ch_water:0019",
+      "max_vector": 0.6228200000157206,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 0.20880509546827852,
+      "atom_index": 120,
+      "frame_rmse": 0.09782494271893709,
+      "id": "ch_water:1125",
+      "max_vector": 0.44022491928640944,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 10.152315116357613,
+      "atom_index": 96,
+      "frame_rmse": 0.2508078425715205,
+      "id": "ch_water:0336",
+      "max_vector": 2.573037570195982,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 4.975733207487565,
+      "atom_index": 25,
+      "frame_rmse": 0.2003802855919097,
+      "id": "ch_water:0695",
+      "max_vector": 1.3898158275617685,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 1.6726561701432274,
+      "atom_index": 64,
+      "frame_rmse": 0.10956723851923095,
+      "id": "ch_water:1371",
+      "max_vector": 0.477222677024183,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 11.971075524115804,
+      "atom_index": 119,
+      "frame_rmse": 0.22141965311358888,
+      "id": "ch_water:0363",
+      "max_vector": 1.3745158698723499,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 6.213840789257574,
+      "atom_index": 78,
+      "frame_rmse": 0.12686238651689596,
+      "id": "ch_water:0517",
+      "max_vector": 0.5517416003840362,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 1.367268306069036,
+      "atom_index": 9,
+      "frame_rmse": 0.13445657391751278,
+      "id": "ch_water:0274",
+      "max_vector": 1.2436434855217204,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 0.31113696417151004,
+      "atom_index": 77,
+      "frame_rmse": 0.1293663367463894,
+      "id": "ch_water:0555",
+      "max_vector": 0.9858845786835239,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 4.677559468944992,
+      "atom_index": 114,
+      "frame_rmse": 0.0779874803541439,
+      "id": "ch_water:0184",
+      "max_vector": 0.3317944741561926,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 0.26468562990089595,
+      "atom_index": 40,
+      "frame_rmse": 0.10852434839990853,
+      "id": "ch_water:1234",
+      "max_vector": 0.47807649914960304,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 0.08016857370307662,
+      "atom_index": 141,
+      "frame_rmse": 0.0982331317179087,
+      "id": "ch_water:1413",
+      "max_vector": 0.4583880529192134,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 0.011426216701693193,
+      "atom_index": 129,
+      "frame_rmse": 0.10708028593205784,
+      "id": "ch_water:1305",
+      "max_vector": 0.5039194377051147,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 10.091047169851208,
+      "atom_index": 19,
+      "frame_rmse": 0.16239716734959017,
+      "id": "ch_water:0931",
+      "max_vector": 0.9008531799085047,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 3.9828449555443513,
+      "atom_index": 9,
+      "frame_rmse": 0.1681310483427765,
+      "id": "ch_water:0126",
+      "max_vector": 1.2168649870076078,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 3.4806955028443554,
+      "atom_index": 57,
+      "frame_rmse": 0.09199492120385944,
+      "id": "ch_water:0736",
+      "max_vector": 0.4420761603539245,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 0.631906491406653,
+      "atom_index": 85,
+      "frame_rmse": 0.10581548623086966,
+      "id": "ch_water:1172",
+      "max_vector": 0.5177990597102923,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 4.985834944477574,
+      "atom_index": 146,
+      "frame_rmse": 0.17836596334634888,
+      "id": "ch_water:0449",
+      "max_vector": 1.0350535227592148,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 1.5256385558757302,
+      "atom_index": 36,
+      "frame_rmse": 0.11978599327346648,
+      "id": "ch_water:0788",
+      "max_vector": 0.7851272476630754,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 3.465301227947748,
+      "atom_index": 180,
+      "frame_rmse": 0.10127495069869528,
+      "id": "ch_water:1425",
+      "max_vector": 0.4791899334727797,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 1.9249246988408686,
+      "atom_index": 46,
+      "frame_rmse": 0.12596489615818998,
+      "id": "ch_water:0324",
+      "max_vector": 0.7997889979630457,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 1.26805120072504,
+      "atom_index": 131,
+      "frame_rmse": 0.25110774803523317,
+      "id": "ch_water:0945",
+      "max_vector": 1.7044099683609546,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 0.9704724143944077,
+      "atom_index": 108,
+      "frame_rmse": 0.10907051467495238,
+      "id": "ch_water:1406",
+      "max_vector": 0.4567056498710952,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 0.0022335718483645906,
+      "atom_index": 110,
+      "frame_rmse": 0.10417575876872949,
+      "id": "ch_water:1245",
+      "max_vector": 0.4791318416406235,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 4.852744312074719,
+      "atom_index": 80,
+      "frame_rmse": 0.1613645640095162,
+      "id": "ch_water:0947",
+      "max_vector": 0.8776007415261999,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 10.62127975740168,
+      "atom_index": 78,
+      "frame_rmse": 0.16521156384932362,
+      "id": "ch_water:0929",
+      "max_vector": 0.7726234239100228,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 4.016833817445331,
+      "atom_index": 94,
+      "frame_rmse": 0.10871513568873001,
+      "id": "ch_water:1452",
+      "max_vector": 0.7621687946513775,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 0.5161320003992387,
+      "atom_index": 138,
+      "frame_rmse": 0.10826148031991037,
+      "id": "ch_water:1498",
+      "max_vector": 0.47062671592970623,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 8.605145308536066,
+      "atom_index": 135,
+      "frame_rmse": 0.2023877942026324,
+      "id": "ch_water:0053",
+      "max_vector": 1.151861303133392,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 4.519340292887364,
+      "atom_index": 6,
+      "frame_rmse": 0.2808272915505096,
+      "id": "ch_water:0836",
+      "max_vector": 2.8129543755214477,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 6.192123658536275,
+      "atom_index": 161,
+      "frame_rmse": 0.09067405778423515,
+      "id": "ch_water:0664",
+      "max_vector": 0.4496271368803273,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 5.059101047208969,
+      "atom_index": 151,
+      "frame_rmse": 0.18890793199083233,
+      "id": "ch_water:0011",
+      "max_vector": 1.1399872323735634,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 2.998420889070985,
+      "atom_index": 52,
+      "frame_rmse": 0.11121116181564043,
+      "id": "ch_water:1025",
+      "max_vector": 0.5702935579483623,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 3.770453603749502,
+      "atom_index": 177,
+      "frame_rmse": 0.09149791224195879,
+      "id": "ch_water:0751",
+      "max_vector": 0.4385172684777551,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 0.011319708875134893,
+      "atom_index": 74,
+      "frame_rmse": 0.14867621559359168,
+      "id": "ch_water:0176",
+      "max_vector": 1.1081287068559944,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 2.1751781565626516,
+      "atom_index": 21,
+      "frame_rmse": 0.10530599979163834,
+      "id": "ch_water:1336",
+      "max_vector": 0.4543900068023151,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 2.6298075091233386,
+      "atom_index": 12,
+      "frame_rmse": 0.15963711823195498,
+      "id": "ch_water:0177",
+      "max_vector": 1.5257992156126556,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 3.672163721120114,
+      "atom_index": 53,
+      "frame_rmse": 0.11069302477889927,
+      "id": "ch_water:1076",
+      "max_vector": 0.5216675107937658,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 10.30181107771,
+      "atom_index": 177,
+      "frame_rmse": 0.1603714159294791,
+      "id": "ch_water:0790",
+      "max_vector": 1.5356899484076558,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 1.786569546368355,
+      "atom_index": 24,
+      "frame_rmse": 0.10438956434055649,
+      "id": "ch_water:1158",
+      "max_vector": 0.4359113398045896,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 4.472359365365719,
+      "atom_index": 178,
+      "frame_rmse": 0.16392568561668278,
+      "id": "ch_water:0973",
+      "max_vector": 0.8424562291766619,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 1.6741946041634037,
+      "atom_index": 168,
+      "frame_rmse": 0.19434280668051815,
+      "id": "ch_water:0438",
+      "max_vector": 1.278363593363985,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 3.4062179645388824,
+      "atom_index": 182,
+      "frame_rmse": 0.09642068204843576,
+      "id": "ch_water:0634",
+      "max_vector": 0.5076261381126095,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 2.383581875079699,
+      "atom_index": 6,
+      "frame_rmse": 0.11100889635942515,
+      "id": "ch_water:1116",
+      "max_vector": 0.592212294312541,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 10.14306882512983,
+      "atom_index": 117,
+      "frame_rmse": 0.2189120566754957,
+      "id": "ch_water:0009",
+      "max_vector": 1.8036342377612105,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 7.334517089560677,
+      "atom_index": 48,
+      "frame_rmse": 0.1058697990757545,
+      "id": "ch_water:0605",
+      "max_vector": 0.48225850427621364,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 9.016576652555841,
+      "atom_index": 171,
+      "frame_rmse": 0.19784643658846343,
+      "id": "ch_water:0745",
+      "max_vector": 2.2865632046805366,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 0.6775335718600672,
+      "atom_index": 105,
+      "frame_rmse": 0.10064092181588759,
+      "id": "ch_water:1215",
+      "max_vector": 0.35515810851213064,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 1.7165520598325656,
+      "atom_index": 165,
+      "frame_rmse": 0.1093281598997417,
+      "id": "ch_water:1100",
+      "max_vector": 0.5136483788031277,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 0.08351410011187,
+      "atom_index": 81,
+      "frame_rmse": 0.1086677278128899,
+      "id": "ch_water:1341",
+      "max_vector": 0.6108927163216292,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 6.782969494452118,
+      "atom_index": 156,
+      "frame_rmse": 0.1409537837770808,
+      "id": "ch_water:0964",
+      "max_vector": 0.6253806631238816,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 2.460437402902471,
+      "atom_index": 129,
+      "frame_rmse": 0.10753098565852888,
+      "id": "ch_water:1089",
+      "max_vector": 0.5931720152499793,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 0.15250052990722907,
+      "atom_index": 69,
+      "frame_rmse": 0.10014157511939742,
+      "id": "ch_water:1438",
+      "max_vector": 0.4409837580823457,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 5.466846529401437,
+      "atom_index": 165,
+      "frame_rmse": 0.1491254096647515,
+      "id": "ch_water:0870",
+      "max_vector": 0.8140119692682588,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 1.191548364403161,
+      "atom_index": 114,
+      "frame_rmse": 0.10854603847925506,
+      "id": "ch_water:0309",
+      "max_vector": 1.1896989113687662,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 1.6999467000005097,
+      "atom_index": 69,
+      "frame_rmse": 0.10885540962356924,
+      "id": "ch_water:1201",
+      "max_vector": 0.9746227923269597,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 2.952605438252931,
+      "atom_index": 87,
+      "frame_rmse": 0.10933264893304911,
+      "id": "ch_water:0617",
+      "max_vector": 0.5889341964299446,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 4.175098106742325,
+      "atom_index": 129,
+      "frame_rmse": 0.18888781656739542,
+      "id": "ch_water:0998",
+      "max_vector": 0.9801694364751024,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 0.09080290433871596,
+      "atom_index": 188,
+      "frame_rmse": 0.20921345022686375,
+      "id": "ch_water:0474",
+      "max_vector": 1.5051833557432663,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 0.7054246696895916,
+      "atom_index": 82,
+      "frame_rmse": 0.11162075737041945,
+      "id": "ch_water:1546",
+      "max_vector": 0.5569526887451384,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 4.351443074313011,
+      "atom_index": 114,
+      "frame_rmse": 0.12429096830831389,
+      "id": "ch_water:0038",
+      "max_vector": 0.7196310406126329,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 2.4605079562149967,
+      "atom_index": 30,
+      "frame_rmse": 0.09868534033324208,
+      "id": "ch_water:0744",
+      "max_vector": 0.40993643427399035,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 2.605518293194109,
+      "atom_index": 108,
+      "frame_rmse": 0.15431931722149964,
+      "id": "ch_water:0625",
+      "max_vector": 1.0681305037418445,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 1.6141467817192279,
+      "atom_index": 138,
+      "frame_rmse": 0.12471450033732587,
+      "id": "ch_water:0569",
+      "max_vector": 0.594129566925469,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 1.048806699884608,
+      "atom_index": 129,
+      "frame_rmse": 0.14652083351120135,
+      "id": "ch_water:0168",
+      "max_vector": 1.1218672348999212,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 1.0051214266297848,
+      "atom_index": 51,
+      "frame_rmse": 0.1958267922962124,
+      "id": "ch_water:0722",
+      "max_vector": 1.3008535255870841,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 14.85618743777195,
+      "atom_index": 175,
+      "frame_rmse": 0.3006989224877276,
+      "id": "ch_water:0993",
+      "max_vector": 3.0966270836590324,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 2.623422788303742,
+      "atom_index": 18,
+      "frame_rmse": 0.11272368882934068,
+      "id": "ch_water:1284",
+      "max_vector": 0.47268662687509155,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 2.387526900179182,
+      "atom_index": 135,
+      "frame_rmse": 0.16029425226620028,
+      "id": "ch_water:0172",
+      "max_vector": 1.3016563072882568,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 7.184356203651987,
+      "atom_index": 153,
+      "frame_rmse": 0.15248430477466177,
+      "id": "ch_water:0925",
+      "max_vector": 0.9205062731254814,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 9.565941513699272,
+      "atom_index": 126,
+      "frame_rmse": 0.15142892384739715,
+      "id": "ch_water:0393",
+      "max_vector": 1.422100904919124,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 2.966593229132286,
+      "atom_index": 100,
+      "frame_rmse": 0.12383025431973381,
+      "id": "ch_water:0470",
+      "max_vector": 0.7660711891361474,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 4.016273523603786,
+      "atom_index": 120,
+      "frame_rmse": 0.1605665198204948,
+      "id": "ch_water:0061",
+      "max_vector": 1.5556069698398465,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 3.1758927504768053,
+      "atom_index": 105,
+      "frame_rmse": 0.25970191344212606,
+      "id": "ch_water:0857",
+      "max_vector": 1.8423710634012238,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 0.71793616064042,
+      "atom_index": 111,
+      "frame_rmse": 0.12053210179247467,
+      "id": "ch_water:1428",
+      "max_vector": 0.4988598605751342,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 6.966243498965241,
+      "atom_index": 122,
+      "frame_rmse": 0.12563242039789987,
+      "id": "ch_water:0784",
+      "max_vector": 0.775276221221677,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 1.470680761173071,
+      "atom_index": 177,
+      "frame_rmse": 0.10932467820681707,
+      "id": "ch_water:1354",
+      "max_vector": 0.6545306954804315,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 3.862804852502677,
+      "atom_index": 0,
+      "frame_rmse": 0.10964038416903679,
+      "id": "ch_water:1124",
+      "max_vector": 0.44548080273103935,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 0.6064767603390919,
+      "atom_index": 99,
+      "frame_rmse": 0.09785307158944087,
+      "id": "ch_water:1099",
+      "max_vector": 0.36443430060035537,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 2.0421054382779857,
+      "atom_index": 48,
+      "frame_rmse": 0.10694600266309723,
+      "id": "ch_water:1005",
+      "max_vector": 0.5363061580858556,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 2.0384081141457955,
+      "atom_index": 6,
+      "frame_rmse": 0.17112190957648346,
+      "id": "ch_water:0656",
+      "max_vector": 1.203645586764152,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 3.9876775102527517,
+      "atom_index": 156,
+      "frame_rmse": 0.1268267239461394,
+      "id": "ch_water:0325",
+      "max_vector": 0.8383878783625411,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 1.2391391171036048,
+      "atom_index": 117,
+      "frame_rmse": 0.13127508832149795,
+      "id": "ch_water:0997",
+      "max_vector": 0.6145412031880778,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 8.000462710043621,
+      "atom_index": 38,
+      "frame_rmse": 0.2258199264160104,
+      "id": "ch_water:0373",
+      "max_vector": 2.3808668829175548,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 2.4975991763653838,
+      "atom_index": 145,
+      "frame_rmse": 0.13475016331857778,
+      "id": "ch_water:0896",
+      "max_vector": 0.6290763458217602,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 4.573875437756669,
+      "atom_index": 171,
+      "frame_rmse": 0.09532845281335589,
+      "id": "ch_water:0128",
+      "max_vector": 0.4929283992567256,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 3.8394485736148454,
+      "atom_index": 129,
+      "frame_rmse": 0.1127830297333647,
+      "id": "ch_water:0191",
+      "max_vector": 0.4280966364452582,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 3.7295465261877325,
+      "atom_index": 137,
+      "frame_rmse": 0.10038881737721686,
+      "id": "ch_water:0611",
+      "max_vector": 0.8841342426314367,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 1.484731259893124,
+      "atom_index": 48,
+      "frame_rmse": 0.10117014564836317,
+      "id": "ch_water:1275",
+      "max_vector": 0.4738019629696282,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 0.021102855242816076,
+      "atom_index": 117,
+      "frame_rmse": 0.11941061385622913,
+      "id": "ch_water:0335",
+      "max_vector": 0.6156677156484982,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 0.10911249813716495,
+      "atom_index": 159,
+      "frame_rmse": 0.11274193784459051,
+      "id": "ch_water:1042",
+      "max_vector": 0.5123664351605103,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 4.4569514720649295,
+      "atom_index": 72,
+      "frame_rmse": 0.14795096953696452,
+      "id": "ch_water:0180",
+      "max_vector": 0.6950741838283355,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 5.231236624183566,
+      "atom_index": 3,
+      "frame_rmse": 0.14479319749696304,
+      "id": "ch_water:0880",
+      "max_vector": 0.7422874840576635,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 0.041809276581261656,
+      "atom_index": 144,
+      "frame_rmse": 0.1851428660037458,
+      "id": "ch_water:0715",
+      "max_vector": 1.6819001972392578,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 7.735917894649447,
+      "atom_index": 135,
+      "frame_rmse": 0.14032163285180257,
+      "id": "ch_water:0958",
+      "max_vector": 0.6340126466369626,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 1.6846877377361125,
+      "atom_index": 188,
+      "frame_rmse": 0.2642835628425878,
+      "id": "ch_water:0220",
+      "max_vector": 2.4361410609678154,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 4.000206212595003,
+      "atom_index": 189,
+      "frame_rmse": 0.13130713912677472,
+      "id": "ch_water:0835",
+      "max_vector": 0.7985714524601975,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 4.392449456844361,
+      "atom_index": 156,
+      "frame_rmse": 0.22407350572206244,
+      "id": "ch_water:0478",
+      "max_vector": 1.4094343583305726,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 0.7954523306352712,
+      "atom_index": 135,
+      "frame_rmse": 0.10804022963586137,
+      "id": "ch_water:1311",
+      "max_vector": 0.6767130974704831,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 1.2461608429248372,
+      "atom_index": 174,
+      "frame_rmse": 0.10771715372848199,
+      "id": "ch_water:1565",
+      "max_vector": 0.49009839281878304,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 3.7559531163822157,
+      "atom_index": 102,
+      "frame_rmse": 0.16709081341481205,
+      "id": "ch_water:0766",
+      "max_vector": 1.1150226417510791,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 0.005312782576538666,
+      "atom_index": 129,
+      "frame_rmse": 0.0992941722338255,
+      "id": "ch_water:1204",
+      "max_vector": 0.4681708532144662,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 5.18534449443564,
+      "atom_index": 119,
+      "frame_rmse": 0.16360968764791167,
+      "id": "ch_water:0496",
+      "max_vector": 1.396101284721722,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 8.787828577624168,
+      "atom_index": 72,
+      "frame_rmse": 0.10551349737404785,
+      "id": "ch_water:0218",
+      "max_vector": 0.870016224957721,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 3.479165811427265,
+      "atom_index": 78,
+      "frame_rmse": 0.1482680004114316,
+      "id": "ch_water:0405",
+      "max_vector": 0.8589898582327788,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 1.7733364466323565,
+      "atom_index": 126,
+      "frame_rmse": 0.16985355493608556,
+      "id": "ch_water:0439",
+      "max_vector": 1.294911821607069,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 60.34979283393227,
+      "atom_index": 183,
+      "frame_rmse": 2.269462073393703,
+      "id": "ch_water:0481",
+      "max_vector": 36.291541317166605,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 1.0392638511689256,
+      "atom_index": 48,
+      "frame_rmse": 0.10061595056695254,
+      "id": "ch_water:1033",
+      "max_vector": 0.45183839974503226,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 0.4161774686224362,
+      "atom_index": 120,
+      "frame_rmse": 0.10528217674409486,
+      "id": "ch_water:1084",
+      "max_vector": 0.5316598669876869,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 2.2531093832185434,
+      "atom_index": 12,
+      "frame_rmse": 0.10444500367801722,
+      "id": "ch_water:1146",
+      "max_vector": 0.5026566046494354,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 0.6218316853505712,
+      "atom_index": 159,
+      "frame_rmse": 0.11432863120077406,
+      "id": "ch_water:1412",
+      "max_vector": 0.525698274537396,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 1.0129537388081644,
+      "atom_index": 57,
+      "frame_rmse": 0.1018659934252702,
+      "id": "ch_water:1280",
+      "max_vector": 0.3949949237383729,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 3.7051904955660575,
+      "atom_index": 12,
+      "frame_rmse": 0.1106239639737759,
+      "id": "ch_water:0003",
+      "max_vector": 0.5320743559717723,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 5.192859386113469,
+      "atom_index": 99,
+      "frame_rmse": 0.12425861126955913,
+      "id": "ch_water:0526",
+      "max_vector": 0.5987815752338606,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 1.0655676112207857,
+      "atom_index": 3,
+      "frame_rmse": 0.09377126758258116,
+      "id": "ch_water:1060",
+      "max_vector": 0.3599460313173103,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 8.769530057492148,
+      "atom_index": 72,
+      "frame_rmse": 0.1637748379930212,
+      "id": "ch_water:0699",
+      "max_vector": 1.5259728753387085,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 0.6653219329280091,
+      "atom_index": 120,
+      "frame_rmse": 0.11306895118105541,
+      "id": "ch_water:1263",
+      "max_vector": 1.0236270837871162,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 4.281389585287343,
+      "atom_index": 48,
+      "frame_rmse": 0.13551581116733738,
+      "id": "ch_water:0245",
+      "max_vector": 1.119570012743311,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 7.207109070265005,
+      "atom_index": 189,
+      "frame_rmse": 0.24554984065835928,
+      "id": "ch_water:0483",
+      "max_vector": 1.6837775188647388,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 1.77778165516429,
+      "atom_index": 17,
+      "frame_rmse": 0.10437655647043229,
+      "id": "ch_water:1361",
+      "max_vector": 0.5852513536053962,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 2.9472974869690916,
+      "atom_index": 102,
+      "frame_rmse": 0.10040101873683205,
+      "id": "ch_water:1539",
+      "max_vector": 0.42599134449820525,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 0.09417290817737012,
+      "atom_index": 75,
+      "frame_rmse": 0.08700017211906211,
+      "id": "ch_water:0713",
+      "max_vector": 0.5337015910848067,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 2.833428823976192,
+      "atom_index": 6,
+      "frame_rmse": 0.24170264456990048,
+      "id": "ch_water:0894",
+      "max_vector": 1.8803375895935999,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 4.195525946357748,
+      "atom_index": 152,
+      "frame_rmse": 0.09599663439212397,
+      "id": "ch_water:0662",
+      "max_vector": 0.7237342171310573,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 0.0038987220136732503,
+      "atom_index": 75,
+      "frame_rmse": 0.12510372923612637,
+      "id": "ch_water:0260",
+      "max_vector": 0.7190613363655928,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 16.558762972721297,
+      "atom_index": 24,
+      "frame_rmse": 0.2249039440206232,
+      "id": "ch_water:0299",
+      "max_vector": 1.9501805555709875,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 0.13519517486315635,
+      "atom_index": 102,
+      "frame_rmse": 0.09909473615462829,
+      "id": "ch_water:1037",
+      "max_vector": 0.4392909724448083,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 1.856106701978888,
+      "atom_index": 120,
+      "frame_rmse": 0.09880425488276877,
+      "id": "ch_water:1447",
+      "max_vector": 0.3841171190222594,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 2.2424716921420895,
+      "atom_index": 167,
+      "frame_rmse": 0.10989604774401703,
+      "id": "ch_water:1554",
+      "max_vector": 0.647838448550582,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 7.254667901520406,
+      "atom_index": 159,
+      "frame_rmse": 0.15665979390692347,
+      "id": "ch_water:0033",
+      "max_vector": 0.8059102055218155,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 1.88766432145826,
+      "atom_index": 122,
+      "frame_rmse": 0.10257220877786197,
+      "id": "ch_water:1062",
+      "max_vector": 0.5506882735400722,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 2.01084528768547,
+      "atom_index": 75,
+      "frame_rmse": 0.10038736933752895,
+      "id": "ch_water:1137",
+      "max_vector": 0.528196495468812,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 1.0921969015385002,
+      "atom_index": 117,
+      "frame_rmse": 0.11421224097883129,
+      "id": "ch_water:1460",
+      "max_vector": 0.6049824443345023,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 2.7898873829315107,
+      "atom_index": 180,
+      "frame_rmse": 0.09148405495360717,
+      "id": "ch_water:1019",
+      "max_vector": 0.4243441115243422,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 3.675443742196194,
+      "atom_index": 68,
+      "frame_rmse": 0.13327809013953604,
+      "id": "ch_water:0494",
+      "max_vector": 0.6959793636190048,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 1.9247369874619835,
+      "atom_index": 123,
+      "frame_rmse": 0.09569725084494661,
+      "id": "ch_water:0074",
+      "max_vector": 0.358461352981031,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 6.438150731753467,
+      "atom_index": 36,
+      "frame_rmse": 0.11398861130094859,
+      "id": "ch_water:0542",
+      "max_vector": 0.5514077308911007,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 15.504275510835441,
+      "atom_index": 126,
+      "frame_rmse": 0.1648133285146143,
+      "id": "ch_water:0209",
+      "max_vector": 1.003248382715055,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 4.906548439123526,
+      "atom_index": 131,
+      "frame_rmse": 0.11225446149028676,
+      "id": "ch_water:1292",
+      "max_vector": 0.49488635310222046,
+      "species": "H"
+    },
+    {
+      "abs_meV_atom": 6.335602369546223,
+      "atom_index": 141,
+      "frame_rmse": 0.1428850301920962,
+      "id": "ch_water:0378",
+      "max_vector": 0.9236728211877508,
+      "species": "O"
+    },
+    {
+      "abs_meV_atom": 0.43456252188889266,
+      "atom_index": 121,
+      "frame_rmse": 0.09859806087516954,
+      "id": "ch_water:1180",
+      "max_vector": 0.3994459167984999,
+      "species": "H"
+    }
+  ],
+  "max_atom_per_frame": {
+    "max": 36.291541317166605,
+    "mean": 1.1122994477276444,
+    "p50": 0.6656218964754573,
+    "p75": 1.1212929293607687,
+    "p95": 2.0006379529374216,
+    "p99": 2.968654222091071,
+    "worst_5pct_mean": 6.843730598317939
+  },
+  "model": "41329c4e0d5ef2f73e42b486692a696bc8347df253f70c862d14911ee4a5335f",
+  "worst_atom_frame": 123,
+  "worst_rmse_frame": 123
+}

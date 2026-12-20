@@ -1,0 +1,1108 @@
+[
+  {
+    "assignment_error": null,
+    "id": "ch_water:1293",
+    "max_nearest_oh": 1.2482555059567049,
+    "min_oh_gap": 0.3384047024067236,
+    "min_oo": 2.5270611459327896
+  },
+  {
+    "assignment_error": "Ambiguous/proton-sharing topology is outside fixed-water scope",
+    "id": "ch_water:0216",
+    "max_nearest_oh": 2.162022578835076,
+    "min_oh_gap": 0.015771579375415623,
+    "min_oo": 2.4565975323507176
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1049",
+    "max_nearest_oh": 1.1946498112458135,
+    "min_oh_gap": 0.33414016652235756,
+    "min_oo": 2.4301538506197358
+  },
+  {
+    "assignment_error": "Ambiguous/proton-sharing topology is outside fixed-water scope",
+    "id": "ch_water:0071",
+    "max_nearest_oh": 2.0858912868134705,
+    "min_oh_gap": 0.003905023635351945,
+    "min_oo": 2.399674275213766
+  },
+  {
+    "assignment_error": "Ambiguous/proton-sharing topology is outside fixed-water scope",
+    "id": "ch_water:0752",
+    "max_nearest_oh": 1.6984348461948944,
+    "min_oh_gap": 0.0785873897076983,
+    "min_oo": 2.584905159395284
+  },
+  {
+    "assignment_error": "Ambiguous/proton-sharing topology is outside fixed-water scope",
+    "id": "ch_water:0308",
+    "max_nearest_oh": 1.199167467278106,
+    "min_oh_gap": 0.0003466351658731881,
+    "min_oo": 2.312301046007681
+  },
+  {
+    "assignment_error": "Every oxygen must have exactly two uniquely assigned hydrogens",
+    "id": "ch_water:0697",
+    "max_nearest_oh": 2.1049942008497897,
+    "min_oh_gap": 0.22128064652172785,
+    "min_oo": 2.436717644227167
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1237",
+    "max_nearest_oh": 1.1912209277826145,
+    "min_oh_gap": 0.2739582236903251,
+    "min_oo": 2.5225573148338825
+  },
+  {
+    "assignment_error": "Every oxygen must have exactly two uniquely assigned hydrogens",
+    "id": "ch_water:0255",
+    "max_nearest_oh": 1.1551286680554063,
+    "min_oh_gap": 0.20468858908522347,
+    "min_oo": 2.407665443420716
+  },
+  {
+    "assignment_error": "Ambiguous/proton-sharing topology is outside fixed-water scope",
+    "id": "ch_water:0121",
+    "max_nearest_oh": 1.4992433243148826,
+    "min_oh_gap": 0.06162273444453703,
+    "min_oo": 2.533345069317787
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1494",
+    "max_nearest_oh": 1.2087348433884497,
+    "min_oh_gap": 0.4841465459887586,
+    "min_oo": 2.5482314963655703
+  },
+  {
+    "assignment_error": "Ambiguous/proton-sharing topology is outside fixed-water scope",
+    "id": "ch_water:0655",
+    "max_nearest_oh": 1.5041910669995844,
+    "min_oh_gap": 0.09175770510868553,
+    "min_oo": 2.7001881826409213
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1016",
+    "max_nearest_oh": 1.1628076469566004,
+    "min_oh_gap": 0.2759221189238281,
+    "min_oo": 2.435459064565481
+  },
+  {
+    "assignment_error": "Ambiguous/proton-sharing topology is outside fixed-water scope",
+    "id": "ch_water:0222",
+    "max_nearest_oh": 2.2346796789943935,
+    "min_oh_gap": 0.020413029538452587,
+    "min_oo": 2.542590312839206
+  },
+  {
+    "assignment_error": "Every oxygen must have exactly two uniquely assigned hydrogens",
+    "id": "ch_water:0015",
+    "max_nearest_oh": 1.629988722175675,
+    "min_oh_gap": 0.43061604127752995,
+    "min_oo": 2.451000322789985
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:0733",
+    "max_nearest_oh": 1.25295806523148,
+    "min_oh_gap": 0.6485068080778975,
+    "min_oo": 2.645532304936171
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1113",
+    "max_nearest_oh": 1.137063436187432,
+    "min_oh_gap": 0.39712589377538876,
+    "min_oo": 2.5668634718166845
+  },
+  {
+    "assignment_error": "Every oxygen must have exactly two uniquely assigned hydrogens",
+    "id": "ch_water:0019",
+    "max_nearest_oh": 1.6831992262338387,
+    "min_oh_gap": 0.20097721138744418,
+    "min_oo": 2.51549268796855
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1125",
+    "max_nearest_oh": 1.1736830433501164,
+    "min_oh_gap": 0.3634184328393921,
+    "min_oo": 2.532007253039146
+  },
+  {
+    "assignment_error": "Every oxygen must have exactly two uniquely assigned hydrogens",
+    "id": "ch_water:0336",
+    "max_nearest_oh": 2.175810745065732,
+    "min_oh_gap": 0.20754027187055657,
+    "min_oo": 2.3073108373373867
+  },
+  {
+    "assignment_error": "Ambiguous/proton-sharing topology is outside fixed-water scope",
+    "id": "ch_water:0695",
+    "max_nearest_oh": 1.84553933693066,
+    "min_oh_gap": 0.05284323475047503,
+    "min_oo": 2.621366748448859
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1371",
+    "max_nearest_oh": 1.206385352300983,
+    "min_oh_gap": 0.39293901245459395,
+    "min_oo": 2.4686001829919366
+  },
+  {
+    "assignment_error": "Ambiguous/proton-sharing topology is outside fixed-water scope",
+    "id": "ch_water:0363",
+    "max_nearest_oh": 2.173180906304426,
+    "min_oh_gap": 0.06835338186169193,
+    "min_oo": 2.329370246921849
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:0517",
+    "max_nearest_oh": 1.2583754372770097,
+    "min_oh_gap": 0.34109002248489495,
+    "min_oo": 2.5174566990937888
+  },
+  {
+    "assignment_error": "Ambiguous/proton-sharing topology is outside fixed-water scope",
+    "id": "ch_water:0274",
+    "max_nearest_oh": 1.7310163923539883,
+    "min_oh_gap": 0.07582185347503345,
+    "min_oo": 2.5864710481155506
+  },
+  {
+    "assignment_error": "Every oxygen must have exactly two uniquely assigned hydrogens",
+    "id": "ch_water:0555",
+    "max_nearest_oh": 1.2535727834885093,
+    "min_oh_gap": 0.27687380829243735,
+    "min_oo": 2.4051745805001348
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:0184",
+    "max_nearest_oh": 0.9888745312999202,
+    "min_oh_gap": 0.54345366422166,
+    "min_oo": 2.5194899759686695
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1234",
+    "max_nearest_oh": 1.2350030234090734,
+    "min_oh_gap": 0.31875631319272935,
+    "min_oo": 2.4981094380837154
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1413",
+    "max_nearest_oh": 1.2252620892667085,
+    "min_oh_gap": 0.4982490620551945,
+    "min_oo": 2.495261372877164
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1305",
+    "max_nearest_oh": 1.189205836985699,
+    "min_oh_gap": 0.36416746124269683,
+    "min_oo": 2.473611029803138
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:0931",
+    "max_nearest_oh": 1.2560776669782887,
+    "min_oh_gap": 0.3331318122415159,
+    "min_oo": 2.4035474286949134
+  },
+  {
+    "assignment_error": "Every oxygen must have exactly two uniquely assigned hydrogens",
+    "id": "ch_water:0126",
+    "max_nearest_oh": 1.3374458328521535,
+    "min_oh_gap": 0.2167390190013394,
+    "min_oo": 2.3849214396296223
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:0736",
+    "max_nearest_oh": 1.2282121051162715,
+    "min_oh_gap": 0.6463596009867698,
+    "min_oo": 2.6765809983000306
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1172",
+    "max_nearest_oh": 1.1831062080568486,
+    "min_oh_gap": 0.3081027288034779,
+    "min_oo": 2.466752623360073
+  },
+  {
+    "assignment_error": "Every oxygen must have exactly two uniquely assigned hydrogens",
+    "id": "ch_water:0449",
+    "max_nearest_oh": 1.967068552389196,
+    "min_oh_gap": 0.18050652286010416,
+    "min_oo": 2.333535182461762
+  },
+  {
+    "assignment_error": "Ambiguous/proton-sharing topology is outside fixed-water scope",
+    "id": "ch_water:0788",
+    "max_nearest_oh": 1.4388709268581754,
+    "min_oh_gap": 0.12152797084817513,
+    "min_oo": 2.6103457096393274
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1425",
+    "max_nearest_oh": 1.1764853524349062,
+    "min_oh_gap": 0.376181605817947,
+    "min_oo": 2.512666765410564
+  },
+  {
+    "assignment_error": "Every oxygen must have exactly two uniquely assigned hydrogens",
+    "id": "ch_water:0324",
+    "max_nearest_oh": 1.1474769721977836,
+    "min_oh_gap": 0.19356505110642575,
+    "min_oo": 2.346120657602205
+  },
+  {
+    "assignment_error": "Ambiguous/proton-sharing topology is outside fixed-water scope",
+    "id": "ch_water:0945",
+    "max_nearest_oh": 1.4255745265616435,
+    "min_oh_gap": 0.04340293881750634,
+    "min_oo": 2.177845150409164
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1406",
+    "max_nearest_oh": 1.1502673599715902,
+    "min_oh_gap": 0.29896975204132814,
+    "min_oo": 2.4774430704839334
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1245",
+    "max_nearest_oh": 1.1964656289848132,
+    "min_oh_gap": 0.34018972973324213,
+    "min_oo": 2.424519810454462
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:0947",
+    "max_nearest_oh": 1.2599943425859688,
+    "min_oh_gap": 0.21998279115745056,
+    "min_oo": 2.359013993120165
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:0929",
+    "max_nearest_oh": 1.174753735778999,
+    "min_oh_gap": 0.2775712502457581,
+    "min_oo": 2.373955390615358
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1452",
+    "max_nearest_oh": 1.1934829688367297,
+    "min_oh_gap": 0.2617088619944825,
+    "min_oo": 2.473579884209836
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1498",
+    "max_nearest_oh": 1.2254542806924789,
+    "min_oh_gap": 0.3246685304135195,
+    "min_oo": 2.500884829111092
+  },
+  {
+    "assignment_error": "Every oxygen must have exactly two uniquely assigned hydrogens",
+    "id": "ch_water:0053",
+    "max_nearest_oh": 1.6323642134141954,
+    "min_oh_gap": 0.19344078379572127,
+    "min_oo": 2.4792953638204107
+  },
+  {
+    "assignment_error": "Ambiguous/proton-sharing topology is outside fixed-water scope",
+    "id": "ch_water:0836",
+    "max_nearest_oh": 1.6585120137795661,
+    "min_oh_gap": 0.01503412258549619,
+    "min_oo": 2.3659506759028393
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:0664",
+    "max_nearest_oh": 1.4697160439545995,
+    "min_oh_gap": 0.40778848636985665,
+    "min_oo": 2.725977285337965
+  },
+  {
+    "assignment_error": "Every oxygen must have exactly two uniquely assigned hydrogens",
+    "id": "ch_water:0011",
+    "max_nearest_oh": 1.3721105421629272,
+    "min_oh_gap": 0.26965249629600985,
+    "min_oo": 2.440061091749384
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1025",
+    "max_nearest_oh": 1.1862415173612502,
+    "min_oh_gap": 0.1951026814343486,
+    "min_oo": 2.505556629439079
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:0751",
+    "max_nearest_oh": 1.243356411114475,
+    "min_oh_gap": 0.5538337432115428,
+    "min_oo": 2.6997759936530343
+  },
+  {
+    "assignment_error": "Ambiguous/proton-sharing topology is outside fixed-water scope",
+    "id": "ch_water:0176",
+    "max_nearest_oh": 2.1214659356613668,
+    "min_oh_gap": 0.09276518663486777,
+    "min_oo": 2.5433338220853967
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1336",
+    "max_nearest_oh": 1.2099015722164665,
+    "min_oh_gap": 0.33451067474028173,
+    "min_oo": 2.546064408395585
+  },
+  {
+    "assignment_error": "Every oxygen must have exactly two uniquely assigned hydrogens",
+    "id": "ch_water:0177",
+    "max_nearest_oh": 1.4176157267104905,
+    "min_oh_gap": 0.20972352175597297,
+    "min_oo": 2.533962278523694
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1076",
+    "max_nearest_oh": 1.1670541632480806,
+    "min_oh_gap": 0.3496754146470684,
+    "min_oo": 2.449206822642893
+  },
+  {
+    "assignment_error": "Ambiguous/proton-sharing topology is outside fixed-water scope",
+    "id": "ch_water:0790",
+    "max_nearest_oh": 2.024088322533843,
+    "min_oh_gap": 0.04080109511939689,
+    "min_oo": 2.5562072340160866
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1158",
+    "max_nearest_oh": 1.1819498149586254,
+    "min_oh_gap": 0.40016478072094075,
+    "min_oo": 2.492743567632457
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:0973",
+    "max_nearest_oh": 1.1636068253130063,
+    "min_oh_gap": 0.26409652777505177,
+    "min_oo": 2.4211051614230192
+  },
+  {
+    "assignment_error": "Ambiguous/proton-sharing topology is outside fixed-water scope",
+    "id": "ch_water:0438",
+    "max_nearest_oh": 1.1774668036388463,
+    "min_oh_gap": 0.049426535315936215,
+    "min_oo": 2.3531496438799446
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:0634",
+    "max_nearest_oh": 1.1492697160252705,
+    "min_oh_gap": 0.542304272113401,
+    "min_oo": 2.6635267984099666
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1116",
+    "max_nearest_oh": 1.1787764776687772,
+    "min_oh_gap": 0.3313904826478631,
+    "min_oo": 2.401943231320157
+  },
+  {
+    "assignment_error": "Ambiguous/proton-sharing topology is outside fixed-water scope",
+    "id": "ch_water:0009",
+    "max_nearest_oh": 2.001971450726799,
+    "min_oh_gap": 0.04876342112502474,
+    "min_oo": 2.4297720472592785
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:0605",
+    "max_nearest_oh": 1.2312398654913348,
+    "min_oh_gap": 0.3571249542700714,
+    "min_oo": 2.502414195349789
+  },
+  {
+    "assignment_error": "Ambiguous/proton-sharing topology is outside fixed-water scope",
+    "id": "ch_water:0745",
+    "max_nearest_oh": 1.8917817810721236,
+    "min_oh_gap": 0.015394474670945346,
+    "min_oo": 2.5533845936336204
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1215",
+    "max_nearest_oh": 1.1895699085870026,
+    "min_oh_gap": 0.4460738935547368,
+    "min_oo": 2.4879693729319077
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1100",
+    "max_nearest_oh": 1.1906684883698793,
+    "min_oh_gap": 0.29792234873127543,
+    "min_oo": 2.489464173848181
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1341",
+    "max_nearest_oh": 1.1538856156216397,
+    "min_oh_gap": 0.2633874605840425,
+    "min_oo": 2.548126798755011
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:0964",
+    "max_nearest_oh": 1.1991931725330698,
+    "min_oh_gap": 0.4352507477492997,
+    "min_oo": 2.500549634690588
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1089",
+    "max_nearest_oh": 1.2372770773906914,
+    "min_oh_gap": 0.2035111116448154,
+    "min_oo": 2.505406496227057
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1438",
+    "max_nearest_oh": 1.1918210368452282,
+    "min_oh_gap": 0.3336582727522297,
+    "min_oo": 2.524791076093779
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:0870",
+    "max_nearest_oh": 1.2131837606146592,
+    "min_oh_gap": 0.24999318071036303,
+    "min_oo": 2.4169469810117215
+  },
+  {
+    "assignment_error": "Every oxygen must have exactly two uniquely assigned hydrogens",
+    "id": "ch_water:0309",
+    "max_nearest_oh": 1.550374941470598,
+    "min_oh_gap": 0.4470343066786878,
+    "min_oo": 2.436579329513503
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1201",
+    "max_nearest_oh": 1.197390003167143,
+    "min_oh_gap": 0.27111785317423176,
+    "min_oo": 2.4488121220472254
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:0617",
+    "max_nearest_oh": 1.229077622265256,
+    "min_oh_gap": 0.2204394994884904,
+    "min_oo": 2.5158564897944933
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:0998",
+    "max_nearest_oh": 1.2146919707400454,
+    "min_oh_gap": 0.1822600218926378,
+    "min_oo": 2.3959195899914976
+  },
+  {
+    "assignment_error": "Ambiguous/proton-sharing topology is outside fixed-water scope",
+    "id": "ch_water:0474",
+    "max_nearest_oh": 1.2816098757203678,
+    "min_oh_gap": 0.04361020468615395,
+    "min_oo": 2.4258524093921787
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1546",
+    "max_nearest_oh": 1.2126979221510665,
+    "min_oh_gap": 0.3751005704921073,
+    "min_oo": 2.448735351796184
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:0038",
+    "max_nearest_oh": 1.3163649092829597,
+    "min_oh_gap": 0.35217767558633306,
+    "min_oo": 2.4548140345591314
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:0744",
+    "max_nearest_oh": 1.2239131654293438,
+    "min_oh_gap": 0.48459558202046527,
+    "min_oo": 2.685986444529321
+  },
+  {
+    "assignment_error": "Every oxygen must have exactly two uniquely assigned hydrogens",
+    "id": "ch_water:0625",
+    "max_nearest_oh": 1.3386397186117636,
+    "min_oh_gap": 0.5722203232079122,
+    "min_oo": 2.571421339018351
+  },
+  {
+    "assignment_error": "Every oxygen must have exactly two uniquely assigned hydrogens",
+    "id": "ch_water:0569",
+    "max_nearest_oh": 1.317320855850857,
+    "min_oh_gap": 0.28084744638442594,
+    "min_oo": 2.4785693244812164
+  },
+  {
+    "assignment_error": "Every oxygen must have exactly two uniquely assigned hydrogens",
+    "id": "ch_water:0168",
+    "max_nearest_oh": 1.2218868827712381,
+    "min_oh_gap": 0.3906201512158578,
+    "min_oo": 2.538435938303286
+  },
+  {
+    "assignment_error": "Every oxygen must have exactly two uniquely assigned hydrogens",
+    "id": "ch_water:0722",
+    "max_nearest_oh": 1.5409159908998669,
+    "min_oh_gap": 0.23588032541505832,
+    "min_oo": 2.4687418993311048
+  },
+  {
+    "assignment_error": "Every oxygen must have exactly two uniquely assigned hydrogens",
+    "id": "ch_water:0993",
+    "max_nearest_oh": 1.5323279209861635,
+    "min_oh_gap": 0.1683359237094464,
+    "min_oo": 2.303165431939536
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1284",
+    "max_nearest_oh": 1.2015739106450485,
+    "min_oh_gap": 0.36704095885387367,
+    "min_oo": 2.5082791795786314
+  },
+  {
+    "assignment_error": "Ambiguous/proton-sharing topology is outside fixed-water scope",
+    "id": "ch_water:0172",
+    "max_nearest_oh": 1.7019871201705905,
+    "min_oh_gap": 0.1442611776469782,
+    "min_oo": 2.613090886203745
+  },
+  {
+    "assignment_error": "Ambiguous/proton-sharing topology is outside fixed-water scope",
+    "id": "ch_water:0925",
+    "max_nearest_oh": 1.2318417822396555,
+    "min_oh_gap": 0.1487989518721502,
+    "min_oo": 2.4398649440523412
+  },
+  {
+    "assignment_error": "Every oxygen must have exactly two uniquely assigned hydrogens",
+    "id": "ch_water:0393",
+    "max_nearest_oh": 1.9058106024057144,
+    "min_oh_gap": 0.40661701508400405,
+    "min_oo": 2.468545448608526
+  },
+  {
+    "assignment_error": "Every oxygen must have exactly two uniquely assigned hydrogens",
+    "id": "ch_water:0470",
+    "max_nearest_oh": 1.0841623452973905,
+    "min_oh_gap": 0.34872244705085875,
+    "min_oo": 2.44378974994796
+  },
+  {
+    "assignment_error": "Ambiguous/proton-sharing topology is outside fixed-water scope",
+    "id": "ch_water:0061",
+    "max_nearest_oh": 1.3040952836126547,
+    "min_oh_gap": 0.05604525394579585,
+    "min_oo": 2.479926069013788
+  },
+  {
+    "assignment_error": "Ambiguous/proton-sharing topology is outside fixed-water scope",
+    "id": "ch_water:0857",
+    "max_nearest_oh": 1.5513714960017453,
+    "min_oh_gap": 0.052825882119174494,
+    "min_oo": 2.27355624259035
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1428",
+    "max_nearest_oh": 1.193829446995704,
+    "min_oh_gap": 0.32590819890116185,
+    "min_oo": 2.4236214150522994
+  },
+  {
+    "assignment_error": "Every oxygen must have exactly two uniquely assigned hydrogens",
+    "id": "ch_water:0784",
+    "max_nearest_oh": 1.3063368444509726,
+    "min_oh_gap": 0.43566991105183694,
+    "min_oo": 2.459183551003192
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1354",
+    "max_nearest_oh": 1.1812588695271076,
+    "min_oh_gap": 0.374561285083286,
+    "min_oo": 2.542699280126421
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1124",
+    "max_nearest_oh": 1.1711355302886732,
+    "min_oh_gap": 0.4223144276771513,
+    "min_oo": 2.5032613956188143
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1099",
+    "max_nearest_oh": 1.1619507146126848,
+    "min_oh_gap": 0.33384611867402425,
+    "min_oo": 2.5206619473101703
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1005",
+    "max_nearest_oh": 1.1781306006639976,
+    "min_oh_gap": 0.33285937354636785,
+    "min_oo": 2.5693392011342824
+  },
+  {
+    "assignment_error": "Every oxygen must have exactly two uniquely assigned hydrogens",
+    "id": "ch_water:0656",
+    "max_nearest_oh": 2.017867553724131,
+    "min_oh_gap": 0.35143646054528066,
+    "min_oo": 2.538743838817879
+  },
+  {
+    "assignment_error": "Ambiguous/proton-sharing topology is outside fixed-water scope",
+    "id": "ch_water:0325",
+    "max_nearest_oh": 1.2115945616302064,
+    "min_oh_gap": 0.0225782098516365,
+    "min_oo": 2.4239582331447447
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:0997",
+    "max_nearest_oh": 1.2042288520807967,
+    "min_oh_gap": 0.31501076532502514,
+    "min_oo": 2.477596201722117
+  },
+  {
+    "assignment_error": "Ambiguous/proton-sharing topology is outside fixed-water scope",
+    "id": "ch_water:0373",
+    "max_nearest_oh": 2.282631969758335,
+    "min_oh_gap": 0.14958153113294226,
+    "min_oo": 2.4654605626267574
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:0896",
+    "max_nearest_oh": 1.2138917144334267,
+    "min_oh_gap": 0.33011062986745165,
+    "min_oo": 2.426264182572539
+  },
+  {
+    "assignment_error": "Every oxygen must have exactly two uniquely assigned hydrogens",
+    "id": "ch_water:0128",
+    "max_nearest_oh": 1.2189480634703158,
+    "min_oh_gap": 0.16189859877491086,
+    "min_oo": 2.52399897603365
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:0191",
+    "max_nearest_oh": 1.2482936877584525,
+    "min_oh_gap": 0.35002856363419776,
+    "min_oo": 2.5082218497680646
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:0611",
+    "max_nearest_oh": 1.187067375359113,
+    "min_oh_gap": 0.3704417735729242,
+    "min_oo": 2.4632924653082657
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1275",
+    "max_nearest_oh": 1.1905915335985657,
+    "min_oh_gap": 0.3629590242829699,
+    "min_oo": 2.5691760743227627
+  },
+  {
+    "assignment_error": "Every oxygen must have exactly two uniquely assigned hydrogens",
+    "id": "ch_water:0335",
+    "max_nearest_oh": 1.2825411825249684,
+    "min_oh_gap": 0.6405324284128945,
+    "min_oo": 2.5727377154826656
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1042",
+    "max_nearest_oh": 1.1920094720507526,
+    "min_oh_gap": 0.46307525630384005,
+    "min_oo": 2.518931670875032
+  },
+  {
+    "assignment_error": "Ambiguous/proton-sharing topology is outside fixed-water scope",
+    "id": "ch_water:0180",
+    "max_nearest_oh": 1.6751219804074544,
+    "min_oh_gap": 0.01302774637781301,
+    "min_oo": 2.590902563193833
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:0880",
+    "max_nearest_oh": 1.2156789203913974,
+    "min_oh_gap": 0.25427025731384356,
+    "min_oo": 2.348731623281292
+  },
+  {
+    "assignment_error": "Ambiguous/proton-sharing topology is outside fixed-water scope",
+    "id": "ch_water:0715",
+    "max_nearest_oh": 1.898064286311735,
+    "min_oh_gap": 0.019115999815658924,
+    "min_oo": 2.5373264188694864
+  },
+  {
+    "assignment_error": "Ambiguous/proton-sharing topology is outside fixed-water scope",
+    "id": "ch_water:0958",
+    "max_nearest_oh": 1.186642291658326,
+    "min_oh_gap": 0.14246265970105676,
+    "min_oo": 2.4349267542422997
+  },
+  {
+    "assignment_error": "Every oxygen must have exactly two uniquely assigned hydrogens",
+    "id": "ch_water:0220",
+    "max_nearest_oh": 2.14784315914854,
+    "min_oh_gap": 0.18419992152804432,
+    "min_oo": 2.4188334655149326
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:0835",
+    "max_nearest_oh": 1.2107031946466682,
+    "min_oh_gap": 0.3016164092571505,
+    "min_oo": 2.351410862048081
+  },
+  {
+    "assignment_error": "Ambiguous/proton-sharing topology is outside fixed-water scope",
+    "id": "ch_water:0478",
+    "max_nearest_oh": 1.2038076128459632,
+    "min_oh_gap": 0.018408563147274792,
+    "min_oo": 2.2784133432264086
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1311",
+    "max_nearest_oh": 1.230132697808371,
+    "min_oh_gap": 0.15508634094551255,
+    "min_oo": 2.509583627402194
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1565",
+    "max_nearest_oh": 1.1357880269390244,
+    "min_oh_gap": 0.3786948290485421,
+    "min_oo": 2.5280857253372786
+  },
+  {
+    "assignment_error": "Every oxygen must have exactly two uniquely assigned hydrogens",
+    "id": "ch_water:0766",
+    "max_nearest_oh": 1.8081414071667474,
+    "min_oh_gap": 0.22134191782735302,
+    "min_oo": 2.655571561873388
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1204",
+    "max_nearest_oh": 1.1685210611347787,
+    "min_oh_gap": 0.4685667102817075,
+    "min_oo": 2.3986976691044894
+  },
+  {
+    "assignment_error": "Ambiguous/proton-sharing topology is outside fixed-water scope",
+    "id": "ch_water:0496",
+    "max_nearest_oh": 1.7499530230485663,
+    "min_oh_gap": 0.10453344690262956,
+    "min_oo": 2.440639182631754
+  },
+  {
+    "assignment_error": "Every oxygen must have exactly two uniquely assigned hydrogens",
+    "id": "ch_water:0218",
+    "max_nearest_oh": 1.7249806632858036,
+    "min_oh_gap": 0.6099974171590989,
+    "min_oo": 2.532879724585447
+  },
+  {
+    "assignment_error": "Ambiguous/proton-sharing topology is outside fixed-water scope",
+    "id": "ch_water:0405",
+    "max_nearest_oh": 1.1604923702255139,
+    "min_oh_gap": 0.06188948851384812,
+    "min_oo": 2.362515615158788
+  },
+  {
+    "assignment_error": "Ambiguous/proton-sharing topology is outside fixed-water scope",
+    "id": "ch_water:0439",
+    "max_nearest_oh": 1.142578446494829,
+    "min_oh_gap": 0.11348259750116108,
+    "min_oo": 2.397142175586169
+  },
+  {
+    "assignment_error": "Ambiguous/proton-sharing topology is outside fixed-water scope",
+    "id": "ch_water:0481",
+    "max_nearest_oh": 2.6912180664057486,
+    "min_oh_gap": 0.07635367008281713,
+    "min_oo": 1.6051399325477493
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1033",
+    "max_nearest_oh": 1.171984843600835,
+    "min_oh_gap": 0.45561525138767767,
+    "min_oo": 2.5456928855801078
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1084",
+    "max_nearest_oh": 1.2318032041421523,
+    "min_oh_gap": 0.2679796746582215,
+    "min_oo": 2.5108626531962455
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1146",
+    "max_nearest_oh": 1.2182884122969553,
+    "min_oh_gap": 0.4227213976984503,
+    "min_oo": 2.450828738475172
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1412",
+    "max_nearest_oh": 1.1554581636933399,
+    "min_oh_gap": 0.2586692519878673,
+    "min_oo": 2.4667530719090007
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1280",
+    "max_nearest_oh": 1.1878140897385387,
+    "min_oh_gap": 0.38779938595385555,
+    "min_oo": 2.4832476027875887
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:0003",
+    "max_nearest_oh": 1.1583135520048355,
+    "min_oh_gap": 0.3977590980901018,
+    "min_oo": 2.567946768426434
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:0526",
+    "max_nearest_oh": 1.237201227299089,
+    "min_oh_gap": 0.27658087996035174,
+    "min_oo": 2.481903558133363
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1060",
+    "max_nearest_oh": 1.1821538376059133,
+    "min_oh_gap": 0.45971670257919794,
+    "min_oo": 2.4618313933655744
+  },
+  {
+    "assignment_error": "Every oxygen must have exactly two uniquely assigned hydrogens",
+    "id": "ch_water:0699",
+    "max_nearest_oh": 1.92717916573187,
+    "min_oh_gap": 0.3337000692322787,
+    "min_oo": 2.5503317353199653
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1263",
+    "max_nearest_oh": 1.1517286287823578,
+    "min_oh_gap": 0.26947367434168834,
+    "min_oo": 2.5063421656104805
+  },
+  {
+    "assignment_error": "Every oxygen must have exactly two uniquely assigned hydrogens",
+    "id": "ch_water:0245",
+    "max_nearest_oh": 1.301754307080421,
+    "min_oh_gap": 0.3410011053998214,
+    "min_oo": 2.5221444535885933
+  },
+  {
+    "assignment_error": "Ambiguous/proton-sharing topology is outside fixed-water scope",
+    "id": "ch_water:0483",
+    "max_nearest_oh": 1.8827602708254974,
+    "min_oh_gap": 0.03431848055620401,
+    "min_oo": 2.2571024954056202
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1361",
+    "max_nearest_oh": 1.1412419662948208,
+    "min_oh_gap": 0.4630087046463689,
+    "min_oo": 2.4737964725213586
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1539",
+    "max_nearest_oh": 1.1467264552626386,
+    "min_oh_gap": 0.4796933676154902,
+    "min_oo": 2.5701649525550394
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:0713",
+    "max_nearest_oh": 1.2946875996675289,
+    "min_oh_gap": 0.28395646939101726,
+    "min_oo": 2.5603331895454335
+  },
+  {
+    "assignment_error": "Ambiguous/proton-sharing topology is outside fixed-water scope",
+    "id": "ch_water:0894",
+    "max_nearest_oh": 1.5271417727756424,
+    "min_oh_gap": 0.14013745432564018,
+    "min_oo": 2.3165455355941735
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:0662",
+    "max_nearest_oh": 1.570735829986252,
+    "min_oh_gap": 0.5354571708507856,
+    "min_oo": 2.5813049702306716
+  },
+  {
+    "assignment_error": "Ambiguous/proton-sharing topology is outside fixed-water scope",
+    "id": "ch_water:0260",
+    "max_nearest_oh": 1.203050687651452,
+    "min_oh_gap": 0.031214674188648095,
+    "min_oo": 2.387438638100137
+  },
+  {
+    "assignment_error": "Every oxygen must have exactly two uniquely assigned hydrogens",
+    "id": "ch_water:0299",
+    "max_nearest_oh": 2.228786786969408,
+    "min_oh_gap": 0.18007154066923148,
+    "min_oo": 2.557698686365923
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1037",
+    "max_nearest_oh": 1.1789599415035146,
+    "min_oh_gap": 0.4393210125374274,
+    "min_oo": 2.510122787945601
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1447",
+    "max_nearest_oh": 1.1696735099343278,
+    "min_oh_gap": 0.4687992688682934,
+    "min_oo": 2.5205231219309083
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1554",
+    "max_nearest_oh": 1.1530056634528878,
+    "min_oh_gap": 0.2452205567280885,
+    "min_oo": 2.535475994151122
+  },
+  {
+    "assignment_error": "Every oxygen must have exactly two uniquely assigned hydrogens",
+    "id": "ch_water:0033",
+    "max_nearest_oh": 1.3726877646499698,
+    "min_oh_gap": 0.5012035155902059,
+    "min_oo": 2.3967764691706592
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1062",
+    "max_nearest_oh": 1.1790602925753977,
+    "min_oh_gap": 0.41591924617795684,
+    "min_oo": 2.466170818310138
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1137",
+    "max_nearest_oh": 1.1938298339540587,
+    "min_oh_gap": 0.47715438239775354,
+    "min_oo": 2.54635334552216
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1460",
+    "max_nearest_oh": 1.22431988644027,
+    "min_oh_gap": 0.3495829699697923,
+    "min_oo": 2.4575239849027533
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1019",
+    "max_nearest_oh": 1.1339106312788394,
+    "min_oh_gap": 0.4754314867228715,
+    "min_oo": 2.538328942015179
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:0494",
+    "max_nearest_oh": 1.2097728023484238,
+    "min_oh_gap": 0.37340205242438973,
+    "min_oo": 2.5131057632510947
+  },
+  {
+    "assignment_error": "Every oxygen must have exactly two uniquely assigned hydrogens",
+    "id": "ch_water:0074",
+    "max_nearest_oh": 1.0407501948351359,
+    "min_oh_gap": 0.5584135946385498,
+    "min_oo": 2.6139399015309026
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:0542",
+    "max_nearest_oh": 1.219369978921107,
+    "min_oh_gap": 0.24966222037304275,
+    "min_oo": 2.518975166331621
+  },
+  {
+    "assignment_error": "Every oxygen must have exactly two uniquely assigned hydrogens",
+    "id": "ch_water:0209",
+    "max_nearest_oh": 2.3067221101054614,
+    "min_oh_gap": 0.3510399627499363,
+    "min_oo": 2.3351892093770865
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1292",
+    "max_nearest_oh": 1.2223270471799945,
+    "min_oh_gap": 0.3685768916568557,
+    "min_oo": 2.4525298238157616
+  },
+  {
+    "assignment_error": "Ambiguous/proton-sharing topology is outside fixed-water scope",
+    "id": "ch_water:0378",
+    "max_nearest_oh": 1.2157247471022339,
+    "min_oh_gap": 0.032871848654160374,
+    "min_oo": 2.3893351368716407
+  },
+  {
+    "assignment_error": null,
+    "id": "ch_water:1180",
+    "max_nearest_oh": 1.1578770911745682,
+    "min_oh_gap": 0.458948248415872,
+    "min_oo": 2.556508926009693
+  }
+]
