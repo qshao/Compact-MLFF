@@ -1,0 +1,18 @@
+{
+  "adapter": "763d0cdb70096eadbcea853c9d5368c058fcd5f035cfd309e3336a4ac651abf9",
+  "arm": "coarse",
+  "coarse": "d8bd7d5ed3af8b9943e7c99fe863dc8a47ed2df76eb6f98b11bf86b83ce9e65d",
+  "code": "8b0b5b6bd9ae765d85491077465e2e67b48d4830955c588875da37b376f76ebf",
+  "engine": "286cc4f34d6e8973b5710bec72604751e5591bb1d48a50de109e1a6132a65ae0",
+  "freeze": "46fcc94cc1f52de31022e441da1c6ed32e486efc28e5962873e004ed29a4d4ba",
+  "geometry": "5d8d8ad1c1fa8316878ba10bc80314a5ebdb81e787da57e8ee04f6652cb7bf56",
+  "gpu": 0,
+  "input": "c1315a285a5e4f3a9a3c7a3de42e8fc421233e78d53e1d69c979b1093f4316bc",
+  "model": "ab351de1fc9ab4edee09b1a9aa0633af235d8258370df7325576a83a9183464e",
+  "name": "NVIDIA RTX A6000",
+  "precision": "d0ab0fd9741b5741702e5071ec23879c1ea6c1a105708cea169112a3919cbbe9",
+  "size": 1024,
+  "solver": "4a65c4bc8a180d133c16055d8032fa209813c83b0753d44d06c41bb11ff481ef",
+  "steps": 20000,
+  "torch": "2.11.0+cu126"
+}

@@ -5,7 +5,7 @@
 
 **Design a compact machine-learned force field within a labeling budget.** Start with structures from classical MD, a trained potential or a geometry generator. Request reference energies and forces for selected structures, compare small models and see which ones meet your limits.
 
-[First study](#first-study) · [Water research](#periodic-water-research) · [Examples](#choose-an-example) · [Configuration](docs/v1/CONFIGURATION.md) · [Python API](docs/v1/API.md) · [GPU setup](docs/v1/GPU.md) · [FAQ](docs/v1/FAQ.md)
+[First study](#first-study) · [Water research](#periodic-water-research) · [Molten salts](#molten-salt-research) · [Examples](#choose-an-example) · [Configuration](docs/v1/CONFIGURATION.md) · [Python API](docs/v1/API.md) · [GPU setup](docs/v1/GPU.md) · [FAQ](docs/v1/FAQ.md)
 
 ## Compact-MLFF 1.0.0rc15
 
@@ -150,3 +150,11 @@ The [full LAMMPS benchmark](research/latent_water/MATCHED_MD.md) used 2,000 time
 * [Install and test the optional model](docs/v1/LATENT_WATER.md) or [inspect timings without a GPU or training data](research/latent_water/README.md#public-checkout).
 * Read the [training record](research/latent_water/DATA_PREPARATION.md), [higher-order geometry study](research/latent_water/RICH.md) and [smoothness validation plan](research/latent_water/SMOOTHNESS.md).
 * See [CompactOps](docs/v1/COMPACTOPS.md) and [single-GPU deployment](docs/v1/SINGLE_GPU.md) for the framework runtime. The water callback uses its own research checkpoints.
+
+## Molten salt research
+
+The [MgCl₂ guide](docs/v1/IONIC.md) includes an ASE example and CPU verification of 640 predictions. The [pilot report](research/hybrid_v2/mg_campaign/README.md) compares 16 fits on three independent melts. The primary model reduced compressed-contact force RMSE from 0.0547 to 0.0473 eV/Å and the pooled worst atomic error from 0.846 to 0.462 eV/Å. One melt had a worse maximum. These results cover one state point.
+
+The [GPU study](research/hybrid_v2/mg_campaign/MPA32.md) distinguishes FP64, mixed precision and FP32. At 3,072 ions with C++ neighbor packing the mixed hybrid and FP32 MACE took 47.36 and 47.53 ms per step respectively. Treat that comparison as a tie.
+
+Run `python research/hybrid_v2/mg_campaign/replay.py` from the checkout with NumPy installed to verify the evidence offline. The [research overview](research/hybrid_v2/README.md) covers earlier experiments and limitations.

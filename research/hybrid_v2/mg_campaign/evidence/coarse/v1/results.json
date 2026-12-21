@@ -1,0 +1,161 @@
+{
+  "selected": "24",
+  "sizes": {
+    "1024": {
+      "24": {
+        "energy_per_atom": 1.86658629293864e-09,
+        "iterations": 13,
+        "max_vector": 4.235765151249972e-07,
+        "ms": 23.797395018239815,
+        "passed": true,
+        "true_residual": 5.5909998852854415e-12
+      },
+      "28": {
+        "energy_per_atom": 1.86658629293864e-09,
+        "iterations": 13,
+        "max_vector": 4.2357468612994383e-07,
+        "ms": 24.10846408456564,
+        "passed": true,
+        "true_residual": 4.809902476310413e-13
+      },
+      "32": {
+        "energy_per_atom": 1.86658629293864e-09,
+        "iterations": 13,
+        "max_vector": 4.2357467277891e-07,
+        "ms": 25.52862831701835,
+        "passed": true,
+        "true_residual": 2.274846977456946e-13
+      }
+    },
+    "128": {
+      "24": {
+        "energy_per_atom": 1.8047406532180805e-09,
+        "iterations": 11,
+        "max_vector": 4.276403452812189e-07,
+        "ms": 6.347487804790338,
+        "passed": true,
+        "true_residual": 5.024328175728954e-12
+      },
+      "28": {
+        "energy_per_atom": 1.8047406532180805e-09,
+        "iterations": 11,
+        "max_vector": 4.2763931797376617e-07,
+        "ms": 6.39279658595721,
+        "passed": true,
+        "true_residual": 1.3739009929736312e-13
+      },
+      "32": {
+        "energy_per_atom": 1.8047406532180805e-09,
+        "iterations": 11,
+        "max_vector": 4.276392800660926e-07,
+        "ms": 6.506502131621043,
+        "passed": true,
+        "true_residual": 6.404599073306372e-14
+      }
+    },
+    "256": {
+      "24": {
+        "energy_per_atom": 1.8346023959262918e-09,
+        "iterations": 11,
+        "max_vector": 4.269703061613063e-07,
+        "ms": 8.714554707209269,
+        "passed": true,
+        "true_residual": 5.532088676041269e-12
+      },
+      "28": {
+        "energy_per_atom": 1.8346023959262918e-09,
+        "iterations": 11,
+        "max_vector": 4.2697001257663537e-07,
+        "ms": 8.762722959121069,
+        "passed": true,
+        "true_residual": 1.602051824534101e-13
+      },
+      "32": {
+        "energy_per_atom": 1.8346023959262918e-09,
+        "iterations": 11,
+        "max_vector": 4.2696998315248404e-07,
+        "ms": 9.01054572314024,
+        "passed": true,
+        "true_residual": 6.816769371198461e-14
+      }
+    },
+    "32": {
+      "24": {
+        "energy_per_atom": 1.4900554864046474e-09,
+        "iterations": 10,
+        "max_vector": 4.1235340243671067e-07,
+        "ms": 5.504949018359184,
+        "passed": true,
+        "true_residual": 4.751365967337051e-12
+      },
+      "28": {
+        "energy_per_atom": 1.4900554864046474e-09,
+        "iterations": 10,
+        "max_vector": 4.1235211290146127e-07,
+        "ms": 5.161066415409247,
+        "passed": true,
+        "true_residual": 1.2659318038288347e-13
+      },
+      "32": {
+        "energy_per_atom": 1.4900554864046474e-09,
+        "iterations": 10,
+        "max_vector": 4.123520142250902e-07,
+        "ms": 5.185729203124841,
+        "passed": true,
+        "true_residual": 2.443184543565735e-14
+      }
+    },
+    "512": {
+      "24": {
+        "energy_per_atom": 1.8080754671245813e-09,
+        "iterations": 13,
+        "max_vector": 4.2511869591849083e-07,
+        "ms": 14.209466427564621,
+        "passed": true,
+        "true_residual": 5.1780524312761145e-12
+      },
+      "28": {
+        "energy_per_atom": 1.8080754671245813e-09,
+        "iterations": 13,
+        "max_vector": 4.251174885390174e-07,
+        "ms": 14.419299798707167,
+        "passed": true,
+        "true_residual": 1.4932499681208355e-13
+      },
+      "32": {
+        "energy_per_atom": 1.8080754671245813e-09,
+        "iterations": 13,
+        "max_vector": 4.251176316094193e-07,
+        "ms": 14.977323822677135,
+        "passed": true,
+        "true_residual": 4.515485207967629e-14
+      }
+    },
+    "64": {
+      "24": {
+        "energy_per_atom": 1.9754224922508e-09,
+        "iterations": 11,
+        "max_vector": 4.2211025161114695e-07,
+        "ms": 6.130910975237687,
+        "passed": true,
+        "true_residual": 5.261874269635314e-12
+      },
+      "28": {
+        "energy_per_atom": 1.9754224922508e-09,
+        "iterations": 11,
+        "max_vector": 4.2210992722205806e-07,
+        "ms": 6.154340195159118,
+        "passed": true,
+        "true_residual": 1.6858736628933002e-13
+      },
+      "32": {
+        "energy_per_atom": 1.9754224922508e-09,
+        "iterations": 11,
+        "max_vector": 4.221097400671752e-07,
+        "ms": 6.235517871876557,
+        "passed": true,
+        "true_residual": 2.290528877679776e-14
+      }
+    }
+  }
+}

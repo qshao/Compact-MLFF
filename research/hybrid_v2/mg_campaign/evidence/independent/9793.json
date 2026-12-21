@@ -1,0 +1,11 @@
+{
+  "checks": "81437879bde0cfd223bead2bb061eb7833d417611e6f99b9fee49e7e7378facf",
+  "engine": "4ca65c981a8a06c68675216a7eccaa9493c88eac1dc035fccc8e128c241fe850",
+  "gpu": 1,
+  "mpa": "75428afe3a1d7d8062e19bcaabd5c433623cabf308242ec9fb493e38604fb638",
+  "relocated_worker": "eb7afa91ab500ceee57db61a01f1ac23a8b36b5e8e23a10e0dc41ce4de915c92",
+  "sampler": "ff4faf07df0fe5b2da7ae5ee13a15f505615b20adc9db30c5de1f4e271779897",
+  "screen": "973c948b07e2a1d5bd3e309634bbcd6f105bc2014cc4ba979f2a638df33b7c07",
+  "seed": 9793,
+  "shard": 0
+}

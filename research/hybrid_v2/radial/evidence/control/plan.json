@@ -1,0 +1,12 @@
+{
+  "design": "21237cec7dd89f9bbf15d7e88bd3ad502af7e8910bdf02b37834a4f1d013f075",
+  "features": "183326bff26e8d4d93dff5c883b2b9d6a7e1e6e83d18ad403ebab71754c0796a",
+  "labels": "9393d9cc88a72428cdc855b09e18fe76b2455c759786ff60bbaf982c75f7308a",
+  "modes": [
+    "pair",
+    "environment",
+    "dense"
+  ],
+  "prior": "89459f616cabe01adefc62d11b51196780c36327da28dee528c824213d1b1beb",
+  "source": "65f4e85b92ca92e7bc8776fb677ef2747704ce9c84cf760d40d647b18701f30f"
+}

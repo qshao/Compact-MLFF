@@ -1,0 +1,42 @@
+{
+  "combined": {
+    "contact_gradient": 1.6505217725892862e-07,
+    "dt_fs": 1.0,
+    "min_A": 2.041118731402285,
+    "parity": 1.4551915228366852e-11,
+    "peak_meV_atom": 0.0155575288166195,
+    "steps": 40
+  },
+  "compression": {
+    "contact_gradient": 3.9563476494919314e-07,
+    "dt_fs": 1.0,
+    "min_A": 2.0418194208091736,
+    "parity": 1.4551915228366852e-11,
+    "peak_meV_atom": 0.015290235599726051,
+    "steps": 40
+  },
+  "control": {
+    "contact_gradient": 2.4332100156954084e-07,
+    "dt_fs": 1.0,
+    "min_A": 2.0405664861641966,
+    "parity": 2.9103830456733704e-11,
+    "peak_meV_atom": 0.0152653812316809,
+    "steps": 40
+  },
+  "coordination": {
+    "contact_gradient": 1.1210788652959991e-07,
+    "dt_fs": 1.0,
+    "min_A": 2.040237198305995,
+    "parity": 1.4551915228366852e-11,
+    "peak_meV_atom": 0.015485188365952732,
+    "steps": 40
+  },
+  "electrostatic": {
+    "contact_gradient": 4.860365576675463e-07,
+    "dt_fs": 1.0,
+    "min_A": 2.0406475805139457,
+    "parity": 1.4551915228366852e-11,
+    "peak_meV_atom": 0.01527349650132237,
+    "steps": 40
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "checks": {
+    "adaptive-additional": {
+      "exceptions": [
+        {
+          "forces": [
+            46.93117061117025,
+            39.63011479710571,
+            39.62877681041289
+          ],
+          "melt": 9208,
+          "pair": "MgMg"
+        }
+      ],
+      "minimum": 10.637947205258236
+    },
+    "adaptive-original": {
+      "exceptions": [
+        {
+          "forces": [
+            46.77764135985317,
+            39.16726813393528,
+            39.09465225378715
+          ],
+          "melt": 9208,
+          "pair": "MgMg"
+        }
+      ],
+      "minimum": 10.931302903916151
+    },
+    "adaptive-response": {
+      "exceptions": [
+        {
+          "forces": [
+            46.93936318467036,
+            39.644013319093084,
+            39.645045086952344
+          ],
+          "melt": 9208,
+          "pair": "MgMg"
+        }
+      ],
+      "minimum": 10.693009360392221
+    },
+    "dense-additional": {
+      "exceptions": [],
+      "minimum": 10.968271254343955
+    },
+    "dense-original": {
+      "exceptions": [],
+      "minimum": 6.046152593603615
+    },
+    "dense-response": {
+      "exceptions": [],
+      "minimum": 10.987459018406778
+    },
+    "short-additional": {
+      "exceptions": [
+        {
+          "forces": [
+            47.715670860107515,
+            40.27965190134292,
+            40.060753815261066
+          ],
+          "melt": 9204,
+          "pair": "MgMg"
+        },
+        {
+          "forces": [
+            46.97599466337651,
+            39.747458631838185,
+            39.75493237312037
+          ],
+          "melt": 9208,
+          "pair": "MgMg"
+        }
+      ],
+      "minimum": 10.646695321029291
+    },
+    "short-original": {
+      "exceptions": [
+        {
+          "forces": [
+            46.84566985942341,
+            39.31608500609346,
+            39.24723694702402
+          ],
+          "melt": 9208,
+          "pair": "MgMg"
+        }
+      ],
+      "minimum": 10.843417711651494
+    },
+    "short-response": {
+      "exceptions": [
+        {
+          "forces": [
+            47.7144879051977,
+            40.28648016439132,
+            40.07161399270937
+          ],
+          "melt": 9204,
+          "pair": "MgMg"
+        },
+        {
+          "forces": [
+            46.98428484487791,
+            39.76148345229322,
+            39.7710395747505
+          ],
+          "melt": 9208,
+          "pair": "MgMg"
+        }
+      ],
+      "minimum": 10.711978650670584
+    }
+  },
+  "code": "69bfcd432774c1f963c2e6e1fc9aef27f5cc86c39f3a7c720e3ceaa0f0f2bfc3"
+}

@@ -1,0 +1,31 @@
+{
+  "files": {
+    "adaptive.json": "588e5105d9ff030123e8d0f7ff0f2b70aa4f6d892c7bbf1b95abed00a4e40f29",
+    "dataset.json": "588cf601093628f303a5fb69dfa84459530515727690ba9a181dcd9e0c9a0eb7",
+    "dispersion.json": "c8213ec54add4b0fc0b18b7e2c71b09ffdc08eb6c5a6a849cebf1d14dbb0a1e4",
+    "formal.json": "5e97c1c3dbd0d52da781c68ca556f2bc31329a2e01b116eb8ca6bf828f955544",
+    "freeze.json": "4d3bce1dc14fc76c643f7a781576e7ded247be0820efc27e262caacb7c15e702",
+    "local.json": "509486b0a288f8b4452e036280afe87baca97ae2fe6d874a5fa2833e41c92743",
+    "rdf.json": "3a4837bdfbc2ff0aea20b2ec31c581cc8c99ecdfe29eb28225f03c3c6ed29ae8",
+    "selection.json": "081e63823726c88d327694ebb84db6a80384d15921ad9ff7b81f6ed480fe3fc8",
+    "timestep.json": "422f60302363e9a6da852ae9c4a8d17ba42c064bc0d1a82c0f121deaf6ef653a",
+    "train.extxyz": "b3a838e59b433e35dde3530157f441ede8f66769b7eb74fda7403b70ecc4442a",
+    "validation.extxyz": "a5712b06c76ea738a5c738dd33da6c1efe92d404662831ec55c3fb45388ce2af",
+    "validation.json": "a8d592ede8c6557595870fea90f0856d72cf34a8d1340f37183babae00e37229"
+  },
+  "implementation": "c5a3b2dfcafb544b331fba23de3afaacb0656299c642e5a66f2d015d51fa8313",
+  "status": "research screening only",
+  "training_melts": [
+    7401,
+    7402,
+    7403
+  ],
+  "units": [
+    "eV",
+    "angstrom",
+    "eV/angstrom"
+  ],
+  "validation_melts": [
+    7404
+  ]
+}

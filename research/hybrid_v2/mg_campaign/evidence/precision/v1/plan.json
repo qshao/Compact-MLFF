@@ -1,0 +1,11 @@
+{
+  "code": "4a65c4bc8a180d133c16055d8032fa209813c83b0753d44d06c41bb11ff481ef",
+  "engine": "286cc4f34d6e8973b5710bec72604751e5591bb1d48a50de109e1a6132a65ae0",
+  "gpu": 0,
+  "limits": [
+    1e-07,
+    1e-05,
+    1e-09
+  ],
+  "model": "ab351de1fc9ab4edee09b1a9aa0633af235d8258370df7325576a83a9183464e"
+}

@@ -1,0 +1,53 @@
+{
+  "dense": {
+    "ClCl": {
+      "max_rise": -1186.1244967380112,
+      "minimum": 2579.5736569102955,
+      "nonmonotone": 0
+    },
+    "MgCl": {
+      "max_rise": -4.917981548984994,
+      "minimum": 13.19076257828123,
+      "nonmonotone": 0
+    },
+    "MgMg": {
+      "max_rise": -0.1430900767597052,
+      "minimum": 13.058077271238554,
+      "nonmonotone": 0
+    }
+  },
+  "environment": {
+    "ClCl": {
+      "max_rise": -1185.9415752851896,
+      "minimum": 2579.034242875196,
+      "nonmonotone": 0
+    },
+    "MgCl": {
+      "max_rise": -5.116118734387426,
+      "minimum": 13.381220798086357,
+      "nonmonotone": 0
+    },
+    "MgMg": {
+      "max_rise": 0.03579507409643412,
+      "minimum": 20.993255849959674,
+      "nonmonotone": 1
+    }
+  },
+  "pair": {
+    "ClCl": {
+      "max_rise": -1186.194760161336,
+      "minimum": 2579.155439117423,
+      "nonmonotone": 0
+    },
+    "MgCl": {
+      "max_rise": -5.371647227676139,
+      "minimum": 13.765992644868483,
+      "nonmonotone": 0
+    },
+    "MgMg": {
+      "max_rise": 0.04206438746809482,
+      "minimum": 23.246368063632158,
+      "nonmonotone": 1
+    }
+  }
+}

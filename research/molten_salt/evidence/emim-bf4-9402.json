@@ -1,0 +1,63 @@
+{
+  "blocks": [
+    {
+      "E_eV_atom": -5.786579688390096,
+      "anion_exchange_per_cation_atom": 0.6447368421052632,
+      "contacts_3.5A_per_cation_atom": 2.3314802631578946,
+      "fragment_msd_A2": {
+        "-1": 1.526210709360147,
+        "1": 0.8676299922267777
+      },
+      "hb_frames": 0,
+      "hb_identities": 0,
+      "hb_intermittent_fs": {},
+      "temperature_K": 401.26320118912577,
+      "torsion_cosine_memory": 0.6037586002763093,
+      "torsion_hist_30deg": [
+        128,
+        211,
+        115,
+        55,
+        168,
+        218,
+        131,
+        81,
+        126,
+        184,
+        84,
+        99
+      ]
+    },
+    {
+      "E_eV_atom": -5.787812662124634,
+      "anion_exchange_per_cation_atom": 0.6447368421052632,
+      "contacts_3.5A_per_cation_atom": 2.3598355263157895,
+      "fragment_msd_A2": {
+        "-1": 1.473624699815375,
+        "1": 1.3330256500219104
+      },
+      "hb_frames": 0,
+      "hb_identities": 0,
+      "hb_intermittent_fs": {},
+      "temperature_K": 405.88913729031503,
+      "torsion_cosine_memory": 0.5195449866140915,
+      "torsion_hist_30deg": [
+        105,
+        66,
+        99,
+        111,
+        147,
+        198,
+        178,
+        154,
+        122,
+        185,
+        132,
+        103
+      ]
+    }
+  ],
+  "name": "emim-bf4",
+  "passed": true,
+  "seed": 9402
+}

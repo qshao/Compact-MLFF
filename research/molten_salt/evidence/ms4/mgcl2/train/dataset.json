@@ -1,0 +1,69 @@
+{
+  "file": "a0a7fe59df97188625cb01430fa4d0181c65ceebf3a13991dc353bbca3518161",
+  "records": {
+    "mgcl2-9400-10250-original": {
+      "receipt": "fdc08568d4f9782e917a9c143084d9dd89a7fe717fdcf8a427cde0dd4e3453c2",
+      "source": "mgcl2/train/mgcl2-9400-10250-original"
+    },
+    "mgcl2-9400-10250-outer": {
+      "receipt": "40f0093979deba679c3acf7d5a8a757c033616d59debb1985b54fe241f7bb8a9",
+      "source": "mgcl2/train/mgcl2-9400-10250-outer"
+    },
+    "mgcl2-9400-12500-original": {
+      "receipt": "cb2346717765dd187d8e9bc3588edfce0257235ccea25e4bb531f20562b6794b",
+      "source": "mgcl2/convergence/12500/base"
+    },
+    "mgcl2-9400-12500-outer": {
+      "receipt": "22b6d0258fd12092979205a0bde896a435fe07e296466c7246d31da2ae7229a1",
+      "source": "mgcl2/train/mgcl2-9400-12500-outer"
+    },
+    "mgcl2-9400-13850-original": {
+      "receipt": "28b2672b0b8e80a14a23af7034ad435f082a5cadb4ad8ad57a8f89198a44d5ae",
+      "source": "mgcl2/train/mgcl2-9400-13850-original"
+    },
+    "mgcl2-9400-13850-outer": {
+      "receipt": "28c96abb5ea73838666cfcc84b110d85e4fce5cdd3ecb7ca0c2903b3c494e070",
+      "source": "mgcl2/train/mgcl2-9400-13850-outer"
+    },
+    "mgcl2-9400-14950-original": {
+      "receipt": "df6a44b30e497c02725a8372941c3afd4bd39fa10205a8b30bd5edf95c91e3db",
+      "source": "mgcl2/train/mgcl2-9400-14950-original"
+    },
+    "mgcl2-9400-14950-outer": {
+      "receipt": "7fe09fb116c1bcfcfac258ce5d082abc703a5f15c0043ca56804795cbe771c9f",
+      "source": "mgcl2/train/mgcl2-9400-14950-outer"
+    },
+    "mgcl2-9400-16050-original": {
+      "receipt": "adf71b6fc640cad724655dbccdd9b1e5dc1c82851b34a2eb23d1b8dd08f90c75",
+      "source": "mgcl2/train/mgcl2-9400-16050-original"
+    },
+    "mgcl2-9400-16050-outer": {
+      "receipt": "f6fdb00beed2de5164ededb08fb5430b962c7859d222d1952c4e0d8fbb3cea9c",
+      "source": "mgcl2/train/mgcl2-9400-16050-outer"
+    },
+    "mgcl2-9400-17500-original": {
+      "receipt": "385225d4245f171f0f60793dea16b432d003f413d72104e74234fb1d862868dc",
+      "source": "mgcl2/convergence/17500/base"
+    },
+    "mgcl2-9400-17500-outer": {
+      "receipt": "f45644121e908f259f0ef6afd54c5bbf11686ab05849db80fe62195fd26cbba6",
+      "source": "mgcl2/train/mgcl2-9400-17500-outer"
+    },
+    "mgcl2-9400-18100-original": {
+      "receipt": "46157a88df36fb6a74569ef2167defdbafc9bf9fc68d43e4c707aa255a3c089c",
+      "source": "mgcl2/train/mgcl2-9400-18100-original"
+    },
+    "mgcl2-9400-18100-outer": {
+      "receipt": "0ba5de92be0ee369127e8f1284cf788be303c0d677a9f2690af5e7c5f51faf4d",
+      "source": "mgcl2/train/mgcl2-9400-18100-outer"
+    },
+    "mgcl2-9400-19300-original": {
+      "receipt": "c9d2ca327d46648d056709c7cbba360425d78a327351ed85284855b73329b4a7",
+      "source": "mgcl2/train/mgcl2-9400-19300-original"
+    },
+    "mgcl2-9400-19300-outer": {
+      "receipt": "5e103d48389243b8d82328649a70a404d7d224d8bcc27458853bcb0ffa823bef",
+      "source": "mgcl2/train/mgcl2-9400-19300-outer"
+    }
+  }
+}

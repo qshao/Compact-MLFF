@@ -1,0 +1,42 @@
+{
+  "mgcl2": {
+    "plan": {
+      "code": "d2e33b57b7d0e5cf5f87cbce8401da09b29f8e7555e13786dfb79542412c20f8",
+      "comparison": "038464764df5c397cee1d3cc9c24a7b180695ee825a4bcb40717ffec1aabe0c5",
+      "model": "e40cde8fcef1bc1d143e4622ab4ba4bcee47e2de06f943d5e1c2bd859400c31a",
+      "start": "mgcl2-9400-12500-original"
+    },
+    "selected": {
+      "checks": [
+        6.749772784586661e-07,
+        1.8804520170168093e-08,
+        0.00018879368318569512
+      ],
+      "median_ms": 251.34963169693947,
+      "min_A": 1.9734119233948308,
+      "pass": true,
+      "peak_meV_atom": 0.028222981048505364,
+      "steps": 2000
+    }
+  },
+  "nacl": {
+    "plan": {
+      "code": "d2e33b57b7d0e5cf5f87cbce8401da09b29f8e7555e13786dfb79542412c20f8",
+      "comparison": "2856fa03d69ba00142c61ebd9330b7c60776c938eec4c09f2e889688007547e2",
+      "model": "712544a38063f77e79428c6266ec4e379e14bf185b0789600bac72bb4ca43962",
+      "start": "7401-15000"
+    },
+    "selected": {
+      "checks": [
+        4.6894920507911664e-07,
+        1.1426960488947202e-09,
+        9.803785203144066e-05
+      ],
+      "median_ms": 25.78432857990265,
+      "min_A": 2.1302345724631704,
+      "pass": true,
+      "peak_meV_atom": 0.0234508436278702,
+      "steps": 2000
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "adaptive": {
+    "angular_fraction": 0.23542708333333331,
+    "max_force": 4.55284927252049,
+    "min_A": 2.016070437039073,
+    "peak_meV_atom": 0.020708096144517185,
+    "steps": 1000,
+    "trajectory": "4d3d1768e4fcd900e53f4aec460d850fc9a521f76d159f18127faf034409f10e"
+  },
+  "compression": {
+    "angular_fraction": 0.0,
+    "max_force": 4.584316091060526,
+    "min_A": 2.015115878205926,
+    "peak_meV_atom": 0.02211930889946719,
+    "steps": 1000,
+    "trajectory": "b604ec26047dc5e8f55e9b5995ee5f0d96d04e56dc2e8a5b1fe7cff326ffd88e"
+  },
+  "dense": {
+    "angular_fraction": 1.0,
+    "max_force": 5.798192705255878,
+    "min_A": 1.9647657897081332,
+    "peak_meV_atom": 0.0253811354014033,
+    "steps": 1000,
+    "trajectory": "c47485d860dad339a97380ada233592f9455f68093b4b4544a30f72803d223df"
+  },
+  "guarded": {
+    "angular_fraction": 0.0,
+    "max_force": 4.58431609106065,
+    "min_A": 2.015115878205912,
+    "peak_meV_atom": 0.02211930889946719,
+    "steps": 1000,
+    "trajectory": "574507209ddbb8b46423afd19228fb37365c9a65559048fecb9b48943783da78"
+  },
+  "short": {
+    "angular_fraction": 0.0,
+    "max_force": 4.625505093450051,
+    "min_A": 2.0085423013097206,
+    "peak_meV_atom": 0.02191168520463786,
+    "steps": 1000,
+    "trajectory": "160f7c172efdb7a5559969d74066c13e85188f5e3216263c540ba5c6207d5bed"
+  }
+}

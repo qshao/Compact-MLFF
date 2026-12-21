@@ -1,0 +1,21 @@
+{
+  "file": "3b8a012e080cd31cb46f31ae23cbfd9f99fc95b76c360b996be9753ac006e3f2",
+  "records": {
+    "mgcl2-9500-11500-original": {
+      "receipt": "fde4a1ea8bd2020dd88127b6576f789add698ad599ad8de8f44cb47ff7bcd40f",
+      "source": "mgcl2/validation/mgcl2-9500-11500-original"
+    },
+    "mgcl2-9500-11500-outer": {
+      "receipt": "217215929c80ca70914714d36e3f261f8302284fdc1d1162073e07cb2c08f4c7",
+      "source": "mgcl2/validation/mgcl2-9500-11500-outer"
+    },
+    "mgcl2-9500-18500-original": {
+      "receipt": "1a4261e6010a78be397ad2fdcd60063bfb9d23c74d0badfdb1c570cbd9bd7a5d",
+      "source": "mgcl2/validation/mgcl2-9500-18500-original"
+    },
+    "mgcl2-9500-18500-outer": {
+      "receipt": "ab1f54dfa18e5718803540baef6ccfe2c417731890ab986daa4de8dfdbd9fd21",
+      "source": "mgcl2/validation/mgcl2-9500-18500-outer"
+    }
+  }
+}

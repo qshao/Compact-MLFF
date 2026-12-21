@@ -1,0 +1,13 @@
+{
+  "file": "f23d51174c60656b41d176e324ee4a287d4b13197dd85998a8e22c176bfde575",
+  "records": {
+    "licl-075-9509-11500-original": {
+      "receipt": "dcfe28bb8f3612315314a715b9037d508b69e7d7ed5fc3dcabb35057d56fdb04",
+      "source": "licl-075/validation/licl-075-9509-11500-original"
+    },
+    "licl-075-9509-18500-original": {
+      "receipt": "7208b176a6912129f723fd253dae602620f669b833d64c596a69796a4736e002",
+      "source": "licl-075/validation/licl-075-9509-18500-original"
+    }
+  }
+}

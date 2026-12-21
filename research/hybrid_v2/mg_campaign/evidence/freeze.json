@@ -1,0 +1,42 @@
+{
+  "diagnostic": false,
+  "eligible": [
+    "cl_angular-combined",
+    "cl_margin-combined",
+    "control-combined",
+    "cl_margin-targeted",
+    "control-targeted",
+    "both-targeted",
+    "both-combined",
+    "cl_angular-targeted"
+  ],
+  "limits": {
+    "energy_meV_atom": 5.0,
+    "force_rmse": 0.1,
+    "max": 0.8,
+    "p95": 0.35
+  },
+  "models": {
+    "both-combined": "bae699d7f6a51263f04b26ac58535224566fe764f27392c5c3ba7763147cf197",
+    "both-none": "dbe68195e5a4cb164393033f2511e6dd02a8fa492ed766581c138219edfc0d23",
+    "both-ordinary": "cfa25c7f3c7185da34de25c244b78c31a6251185578714db2e661fb010e1d7cd",
+    "both-targeted": "e187799d0300d7e53b76f01fd8d2d8717c34447c59fd081cdee1f8061ff2f983",
+    "cl_angular-combined": "ab351de1fc9ab4edee09b1a9aa0633af235d8258370df7325576a83a9183464e",
+    "cl_angular-none": "391e42bdeca916ed5ab194cfefec85eeca685f794e93c02ffc81cd5ac5d2f3c7",
+    "cl_angular-ordinary": "707da228959237d17c936f7cef09ff32141ba00d2657cd729cce41d20814c6ee",
+    "cl_angular-targeted": "a390bc9a771f2046e69d5bb99d5b3bafa4c0e2de1c299682bf4a588918227562",
+    "cl_margin-combined": "e50e1c784e95d09b249d02883a722f3c2a0e62f9c373a0820cb912de5635e4f2",
+    "cl_margin-none": "08f62f6c41b450dca8bf83a5d0a39b2cac2e6abfd5d5c6e24be55cdb38eaa3ee",
+    "cl_margin-ordinary": "f2a3cb45a76b9307a0d5a7837095af9f6062a5e5db553112ee167230113e8015",
+    "cl_margin-targeted": "39f98e925654e9bd86a350239f40dbd1e8b418b5f5893d7b319443d14104c7c7",
+    "control-combined": "0859769978a267a8786c9a5a9e2701007e77b4ad4fad4588c8eff3df199e0021",
+    "control-none": "79131a5ebaed6ce1f97a003e64249f6c9c1c153293624b15a17517f1e6961502",
+    "control-ordinary": "6f220f85c44bebe8d94b66f2c17093360ddbda28fc6b94f9ca9a5327cb7c93d3",
+    "control-targeted": "aa5c00d0bf4e67dc95b98869f7f2be96d085d2cf6e7637d6d60126122bed554f"
+  },
+  "plan": "df07fe4c7597d349a814ac47a8c910b8396fd2d64f05a3e1ae1eac8ea645cefa",
+  "primary": "cl_angular-combined",
+  "reference": "cl_margin-none",
+  "results": "989a0eeac1be2c8b33e177a76a1df774835b173f0969766453360e629ffc7377",
+  "training": "fa4e50de704f1ddf627427bb4816f8db8ea3dee41d1835f4f9c7a751810c6b5b"
+}

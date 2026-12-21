@@ -1,0 +1,27 @@
+{
+  "arms": {
+    "combined": [
+      "ordinary",
+      "targeted"
+    ],
+    "none": [],
+    "ordinary": [
+      "ordinary"
+    ],
+    "targeted": [
+      "targeted"
+    ]
+  },
+  "code": "946b1f27969f23c9e306b6cee73022e824dce571ee294369d2fd1edcc77c1eee",
+  "features": "9e50c59c27cd16f2563d33dbec9ef1ec48305e5b2b04402f3ed5a7db9bff896e",
+  "grid": "7f6da3a38c977a7bbd908c7fe1e1e82ac65f09b74cdab06d2eb710ddddadf8c8",
+  "labels": "7551a8c890d775a013382296131ebb000f48b7bfff548b72ae9ee4e1841c84d6",
+  "metrics": "16153f8feda988171141c8cc89a522cb11bbe8d3f2d6819a752623ebfaff3e23",
+  "modes": [
+    "cl_margin",
+    "cl_angular",
+    "control",
+    "both"
+  ],
+  "prior": "1194af775d3c8774c65bbf9e3ac09b1506577a18ef60fb61cf1cd01a6da6f15a"
+}

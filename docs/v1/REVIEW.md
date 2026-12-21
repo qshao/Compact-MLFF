@@ -96,3 +96,16 @@ This source revision keeps the rc15 version metadata. Record the Git revision wi
 The neural policy and decision logic are in auto.policy and auto.decision. The runtime separates campaign_config, campaign and campaign_audit. The study CLI delegates persistent GPU submission to study.submission. The shared ASE state checks are in study.calculator. Existing user commands remain available.
 
 The regression checks cover CPU code and the CPU LAMMPS plugin. This review adds no GPU performance or scientific accuracy evidence. Legacy MACE exports still require trusted model and checkpoint inputs.
+
+## Ionic extension review · December 2026
+
+| Area | Change and check |
+|---|---|
+| Grouped fitting | Reject missing, nonfinite and multidimensional fold IDs before allocating residuals. Share normalized ridge equations between the unconstrained fit and contact projection. Test feasible and contradictory dependent contact rows. |
+| Record integrity | Hash and parse the same bytes. Reject duplicate JSON keys and nested symbolic links. Publish immutable records through atomic hard links and exercise two concurrent writers. The study directory must support same-directory hard links. |
+| Liquid diagnostics | Accumulate pair distributions in bounded chunks and unwrap increments one frame at a time. Compare with exhaustive distances in a skewed periodic cell. Pair evaluation remains quadratic in atom count. |
+| Calculator | Separate the ASE interface and geometry basis from campaign scripts. Validate the kernels, coefficient dimensions and charge state. Check a finite-difference force and compare every frozen prediction. |
+| Water MD | Apply the same local topology check at initialization and completion. Remove a stale unresolved function call, unused variables and imports. Bind each PME interpolator to its own derivative function. |
+| Packaging | Keep optional research inputs outside the wheel. Verify the public evidence and run the [ionic checks](IONIC.md) in CI. |
+
+The original frozen calculations remain the reference. Replaying their values tests implementation consistency. It cannot establish accuracy on new systems or replace fresh GPU performance measurements.

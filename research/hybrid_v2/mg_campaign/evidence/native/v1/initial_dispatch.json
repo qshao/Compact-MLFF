@@ -1,0 +1,9 @@
+{
+  "coarse": "d8bd7d5ed3af8b9943e7c99fe863dc8a47ed2df76eb6f98b11bf86b83ce9e65d",
+  "code": "b13204b6f8c0bd204d5cc938f3474fd3685070f9f021adff6ce11ba3c5242dd3",
+  "gpu": 0,
+  "grid": "24",
+  "model": "ab351de1fc9ab4edee09b1a9aa0633af235d8258370df7325576a83a9183464e",
+  "packing": "8e8defb03212d2a958c44630733b549fc44ddd0cc4292507a9de2c79ee877b53",
+  "schedule": "ABBA x 10, 100 steps per block, A Python B C++"
+}

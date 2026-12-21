@@ -1,0 +1,55 @@
+{
+  "10": {
+    "best_same_count_mean_gain": 0.0029375603539613816,
+    "contact_gates": [
+      0.9791186068342872,
+      0.9791186068342872
+    ],
+    "contact_selected_centers": [
+      42
+    ],
+    "pair_fully_on": false,
+    "selected_mean_gate": 0.16092802249447588
+  },
+  "20": {
+    "best_same_count_mean_gain": 0.002472546500813802,
+    "contact_gates": [
+      1.0,
+      1.0
+    ],
+    "contact_selected_centers": [
+      42
+    ],
+    "pair_fully_on": true,
+    "selected_mean_gate": 0.08521306850910473
+  },
+  "30": {
+    "best_same_count_mean_gain": 0.0021388184920415826,
+    "contact_gates": [
+      1.0,
+      1.0
+    ],
+    "contact_selected_centers": [
+      21,
+      42,
+      51,
+      66
+    ],
+    "pair_fully_on": true,
+    "selected_mean_gate": 0.09853069193292922
+  },
+  "single_contact": {
+    "base": [
+      0.8569395535851523,
+      0.875104852295806
+    ],
+    "best": 42,
+    "covering_centers": [
+      42
+    ],
+    "errors": [
+      0.868424295997575,
+      0.8725828117525282
+    ]
+  }
+}

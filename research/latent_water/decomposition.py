@@ -8,7 +8,6 @@ from torchpme.lib.kvectors import get_ns_mesh
 
 def responses(model, g):
     x, cell = g[:2]
-    n = len(x)
     result = []
     for name, factor in [("charge", 14.399645478), ("dispersion", -1.0)]:
         solver = model.solvers[name]
@@ -20,7 +19,7 @@ def responses(model, g):
         op.update(cell, ns)
 
         # Every assignment column depends only on its own atom.
-        def assign(pos):
+        def assign(pos, interp=interp):
             interp.compute_weights(pos)
             w = interp.interpolation_weights
             return (

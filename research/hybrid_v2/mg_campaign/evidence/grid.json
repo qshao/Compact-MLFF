@@ -1,0 +1,166 @@
+{
+  "code": "6ecfb6a14f71584a5d35f6c992f9c3b6eb9cd5fdd3c32b6d6d2d65f6c11f2e7d",
+  "grid": [
+    1.45,
+    1.5,
+    1.55,
+    1.6,
+    1.65,
+    1.7,
+    1.75,
+    1.8,
+    1.85,
+    1.9,
+    1.95,
+    2.0,
+    2.05,
+    2.1
+  ],
+  "parents": [
+    {
+      "fold": 0,
+      "hash": "50282c04f21e15a897faf03194134dba325aa30149ab0ab5b69338a20efaeda7",
+      "index": 16,
+      "pairs": [
+        "MgMg",
+        "MgCl",
+        "ClCl"
+      ],
+      "parent": "mgcl2-9201-12500-original"
+    },
+    {
+      "fold": 1,
+      "hash": "f7a3b805b76d28ea9e77cd0092648cd87a45e1d344eb1d6c5ec059f4cc93c25e",
+      "index": 18,
+      "pairs": [
+        "MgMg",
+        "MgCl",
+        "ClCl"
+      ],
+      "parent": "mgcl2-9202-12500-original"
+    },
+    {
+      "fold": 2,
+      "hash": "9c18c679916f5b40abc228f076fe4558279b6cfb1b7d2314ff2acad42dca4c77",
+      "index": 20,
+      "pairs": [
+        "MgMg",
+        "MgCl",
+        "ClCl"
+      ],
+      "parent": "mgcl2-9203-12500-original"
+    },
+    {
+      "fold": 3,
+      "hash": "6aeac059ec3a3333b8b63a231021d7db3b0f3a61799aab045cf8a16306151705",
+      "index": 22,
+      "pairs": [
+        "MgMg",
+        "MgCl",
+        "ClCl"
+      ],
+      "parent": "mgcl2-9204-12500-original"
+    },
+    {
+      "fold": 0,
+      "hash": "3e03d8a356830f842906439e900fd59917a32344d97bf5c53c53ecbbc6d0234b",
+      "index": 24,
+      "pairs": [
+        "MgMg",
+        "MgCl",
+        "ClCl"
+      ],
+      "parent": "mgcl2-9205-12500-original"
+    },
+    {
+      "fold": 1,
+      "hash": "b4d87af1a885bbc0d899f687da4a617ebf3649389f2b2548dce8c7b08bd403dc",
+      "index": 26,
+      "pairs": [
+        "MgMg",
+        "MgCl",
+        "ClCl"
+      ],
+      "parent": "mgcl2-9206-12500-original"
+    },
+    {
+      "fold": 2,
+      "hash": "051903ea0d56da14982f437615feb4b035b35586cd25b216228e7ff5501cbdee",
+      "index": 28,
+      "pairs": [
+        "MgMg",
+        "MgCl",
+        "ClCl"
+      ],
+      "parent": "mgcl2-9207-12500-original"
+    },
+    {
+      "fold": 3,
+      "hash": "ee2a2afb10e9eaba8c972b41728df9ba9685d0b7ccfa3d0b73766cac60cd7c93",
+      "index": 30,
+      "pairs": [
+        "MgMg",
+        "MgCl",
+        "ClCl"
+      ],
+      "parent": "mgcl2-9208-12500-original"
+    },
+    {
+      "fold": 0,
+      "hash": "bcac87bb9cf59d696073fd7f58998e9d2705b40531c904109cb325350a49908b",
+      "index": 32,
+      "pairs": [
+        "MgMg",
+        "MgCl",
+        "ClCl"
+      ],
+      "parent": "mgcl2-9209-12500-original"
+    },
+    {
+      "fold": 1,
+      "hash": "c42197029fa5c23dc23d71ad7235b2de9b4caeb6e7859709b1f5d9f06ccd1357",
+      "index": 34,
+      "pairs": [
+        "MgMg",
+        "MgCl",
+        "ClCl"
+      ],
+      "parent": "mgcl2-9210-12500-original"
+    },
+    {
+      "fold": 2,
+      "hash": "d85c74ff14164d2ec4e99175b14854e522f72b8f337f1d16eb9225b71b8bb3de",
+      "index": 36,
+      "pairs": [
+        "MgMg",
+        "MgCl",
+        "ClCl"
+      ],
+      "parent": "mgcl2-9211-12500-original"
+    },
+    {
+      "fold": 3,
+      "hash": "e91b12b6e9a7b0b9271680802222d6f90681e3a65bd99f6a2cf27f837560aeba",
+      "index": 38,
+      "pairs": [
+        "MgMg",
+        "MgCl",
+        "ClCl"
+      ],
+      "parent": "mgcl2-9212-12500-original"
+    },
+    {
+      "fold": 0,
+      "hash": "2dc3e04f554dde062c7188dbc3b1d82e707c5d2a4757ac491efbd2ee978ae0ec",
+      "index": 0,
+      "pairs": [
+        "MgMg",
+        "MgCl",
+        "ClCl"
+      ],
+      "parent": "mgcl2-9400-12500-original"
+    }
+  ],
+  "prior": "fc31393b076f72d296a6f777e0255656004eeff9606c5153a493c2f0d241c918",
+  "scan": "8957e6161b4bc03fc045a5dbc0a97e34f2da0e5a4ca28d44cf8b5f8f74b10159"
+}

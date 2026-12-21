@@ -1,0 +1,464 @@
+{
+  "all_melts": {
+    "adaptive": {
+      "ClCl": {
+        "largest_rise": -1184.6162141119194,
+        "largest_rise_from_A": 1.75,
+        "largest_rise_parent": "mgcl2-9204-12500-original",
+        "max_abs_slope": 184219.15117612784,
+        "max_neighbor_energy_change": 0.17949039828090463,
+        "max_neighbor_force_change": 0.21862937003970728,
+        "maximum_force": 31408.766399252658,
+        "minimum_force": 2580.4828972044756,
+        "nonmonotone_parents": 0,
+        "parents": 13
+      },
+      "MgCl": {
+        "largest_rise": 2.2279465982111546,
+        "largest_rise_from_A": 1.45,
+        "largest_rise_parent": "mgcl2-9210-12500-original",
+        "max_abs_slope": 893.196302441898,
+        "max_neighbor_energy_change": 0.016470425747684203,
+        "max_neighbor_force_change": 0.03213279188434637,
+        "maximum_force": 172.7812004730939,
+        "minimum_force": 12.223537236400436,
+        "nonmonotone_parents": 1,
+        "parents": 13
+      },
+      "MgMg": {
+        "largest_rise": 0.03404692733620607,
+        "largest_rise_from_A": 1.75,
+        "largest_rise_parent": "mgcl2-9208-12500-original",
+        "max_abs_slope": 248.1419534855806,
+        "max_neighbor_energy_change": 0.2195969864842482,
+        "max_neighbor_force_change": 0.28797506491918057,
+        "maximum_force": 95.3859728421014,
+        "minimum_force": 21.6433881771015,
+        "nonmonotone_parents": 1,
+        "parents": 13
+      }
+    },
+    "dense": {
+      "ClCl": {
+        "largest_rise": -1184.8096049272654,
+        "largest_rise_from_A": 1.75,
+        "largest_rise_parent": "mgcl2-9204-12500-original",
+        "max_abs_slope": 184217.36709683746,
+        "max_neighbor_energy_change": 0.17992081862757914,
+        "max_neighbor_force_change": 0.2224769559179549,
+        "maximum_force": 31408.09225772664,
+        "minimum_force": 2581.400006480404,
+        "nonmonotone_parents": 0,
+        "parents": 13
+      },
+      "MgCl": {
+        "largest_rise": -4.264017746644662,
+        "largest_rise_from_A": 1.45,
+        "largest_rise_parent": "mgcl2-9210-12500-original",
+        "max_abs_slope": 884.6900093458157,
+        "max_neighbor_energy_change": 0.01645152056880761,
+        "max_neighbor_force_change": 0.03202169623920348,
+        "maximum_force": 172.14560980918628,
+        "minimum_force": 12.938269284159883,
+        "nonmonotone_parents": 0,
+        "parents": 13
+      },
+      "MgMg": {
+        "largest_rise": -0.13569578879528876,
+        "largest_rise_from_A": 1.75,
+        "largest_rise_parent": "mgcl2-9205-12500-original",
+        "max_abs_slope": 307.19766751872766,
+        "max_neighbor_energy_change": 0.2374846248421818,
+        "max_neighbor_force_change": 0.3410084027913882,
+        "maximum_force": 110.16974662751986,
+        "minimum_force": 10.032577903170305,
+        "nonmonotone_parents": 0,
+        "parents": 13
+      }
+    },
+    "guarded": {
+      "ClCl": {
+        "largest_rise": -1184.123888429192,
+        "largest_rise_from_A": 1.75,
+        "largest_rise_parent": "mgcl2-9204-12500-original",
+        "max_abs_slope": 184218.910755952,
+        "max_neighbor_energy_change": 0.18284407479222864,
+        "max_neighbor_force_change": 0.21401629158754076,
+        "maximum_force": 31408.82926457172,
+        "minimum_force": 2580.5286640707286,
+        "nonmonotone_parents": 0,
+        "parents": 13
+      },
+      "MgCl": {
+        "largest_rise": 18.172312683413498,
+        "largest_rise_from_A": 1.45,
+        "largest_rise_parent": "mgcl2-9210-12500-original",
+        "max_abs_slope": 363.44625366826995,
+        "max_neighbor_energy_change": 0.016459603313705884,
+        "max_neighbor_force_change": 0.03196949017943762,
+        "maximum_force": 101.1821725397995,
+        "minimum_force": 13.04073812515767,
+        "nonmonotone_parents": 10,
+        "parents": 13
+      },
+      "MgMg": {
+        "largest_rise": 0.022300853310120772,
+        "largest_rise_from_A": 1.75,
+        "largest_rise_parent": "mgcl2-9208-12500-original",
+        "max_abs_slope": 248.24390315210167,
+        "max_neighbor_energy_change": 0.2215705949201947,
+        "max_neighbor_force_change": 0.2625927361486262,
+        "maximum_force": 95.74833638597671,
+        "minimum_force": 21.60976217492406,
+        "nonmonotone_parents": 1,
+        "parents": 13
+      }
+    },
+    "short": {
+      "ClCl": {
+        "largest_rise": -1184.315137294389,
+        "largest_rise_from_A": 1.75,
+        "largest_rise_parent": "mgcl2-9204-12500-original",
+        "max_abs_slope": 184218.78220613842,
+        "max_neighbor_energy_change": 0.17713668158103246,
+        "max_neighbor_force_change": 0.21278190695375088,
+        "maximum_force": 31408.55517199033,
+        "minimum_force": 2580.655812718793,
+        "nonmonotone_parents": 0,
+        "parents": 13
+      },
+      "MgCl": {
+        "largest_rise": 3.1348046226997184,
+        "largest_rise_from_A": 1.45,
+        "largest_rise_parent": "mgcl2-9210-12500-original",
+        "max_abs_slope": 802.387762868787,
+        "max_neighbor_energy_change": 0.01644647092325613,
+        "max_neighbor_force_change": 0.03187075916418891,
+        "maximum_force": 160.85799212956994,
+        "minimum_force": 12.113359439352399,
+        "nonmonotone_parents": 1,
+        "parents": 13
+      },
+      "MgMg": {
+        "largest_rise": 0.03216093495533556,
+        "largest_rise_from_A": 1.75,
+        "largest_rise_parent": "mgcl2-9208-12500-original",
+        "max_abs_slope": 247.25915437197074,
+        "max_neighbor_energy_change": 0.21720350635587238,
+        "max_neighbor_force_change": 0.28360721825558244,
+        "maximum_force": 95.04782800941177,
+        "minimum_force": 21.9580881326009,
+        "nonmonotone_parents": 1,
+        "parents": 13
+      }
+    }
+  },
+  "baseline": {
+    "adaptive": {
+      "ClCl": {
+        "largest_rise": -1184.6136892532163,
+        "largest_rise_from_A": 1.75,
+        "largest_rise_parent": "mgcl2-9204-12500-original",
+        "max_abs_slope": 184218.88898186028,
+        "max_neighbor_energy_change": 0.018299520292202942,
+        "max_neighbor_force_change": 0.025524124006551574,
+        "maximum_force": 31404.744811932767,
+        "minimum_force": 2580.4809817298583,
+        "nonmonotone_parents": 0,
+        "parents": 4
+      },
+      "MgCl": {
+        "largest_rise": 2.2261666867948335,
+        "largest_rise_from_A": 1.45,
+        "largest_rise_parent": "mgcl2-9210-12500-original",
+        "max_abs_slope": 414.01972514645024,
+        "max_neighbor_energy_change": 0.010956317913951352,
+        "max_neighbor_force_change": 0.03213279188434637,
+        "maximum_force": 108.37859177563068,
+        "minimum_force": 12.22409598615884,
+        "nonmonotone_parents": 1,
+        "parents": 4
+      },
+      "MgMg": {
+        "largest_rise": 18.55601865799656,
+        "largest_rise_from_A": 1.7,
+        "largest_rise_parent": "mgcl2-9209-12500-original",
+        "max_abs_slope": 371.1203731599312,
+        "max_neighbor_energy_change": 0.14904519547417294,
+        "max_neighbor_force_change": 0.18142341998371592,
+        "maximum_force": 95.3859728421014,
+        "minimum_force": 1.4908208530951363,
+        "nonmonotone_parents": 3,
+        "parents": 4
+      }
+    },
+    "dense": {
+      "ClCl": {
+        "largest_rise": -1184.8096049272654,
+        "largest_rise_from_A": 1.75,
+        "largest_rise_parent": "mgcl2-9204-12500-original",
+        "max_abs_slope": 184217.0172988196,
+        "max_neighbor_energy_change": 0.019027448506676592,
+        "max_neighbor_force_change": 0.028060771232048864,
+        "maximum_force": 31403.67158738784,
+        "minimum_force": 2581.3983462288406,
+        "nonmonotone_parents": 0,
+        "parents": 4
+      },
+      "MgCl": {
+        "largest_rise": -4.264049487349325,
+        "largest_rise_from_A": 1.45,
+        "largest_rise_parent": "mgcl2-9210-12500-original",
+        "max_abs_slope": 502.7247988426109,
+        "max_neighbor_energy_change": 0.011042908328818157,
+        "max_neighbor_force_change": 0.03202169623920348,
+        "maximum_force": 121.28046324078548,
+        "minimum_force": 12.938215633087212,
+        "nonmonotone_parents": 0,
+        "parents": 4
+      },
+      "MgMg": {
+        "largest_rise": 18.136488000195165,
+        "largest_rise_from_A": 1.7,
+        "largest_rise_parent": "mgcl2-9209-12500-original",
+        "max_abs_slope": 362.72976000390327,
+        "max_neighbor_energy_change": 0.15811367619608063,
+        "max_neighbor_force_change": 0.21353550103513896,
+        "maximum_force": 110.16974662751986,
+        "minimum_force": 1.9883318731743884,
+        "nonmonotone_parents": 2,
+        "parents": 4
+      }
+    },
+    "guarded": {
+      "ClCl": {
+        "largest_rise": -1184.1217931525707,
+        "largest_rise_from_A": 1.75,
+        "largest_rise_parent": "mgcl2-9204-12500-original",
+        "max_abs_slope": 184218.61820931,
+        "max_neighbor_energy_change": 0.018087918215314858,
+        "max_neighbor_force_change": 0.02446229412817047,
+        "maximum_force": 31404.758695519773,
+        "minimum_force": 2580.5268452574105,
+        "nonmonotone_parents": 0,
+        "parents": 4
+      },
+      "MgCl": {
+        "largest_rise": 18.16868880895902,
+        "largest_rise_from_A": 1.45,
+        "largest_rise_parent": "mgcl2-9210-12500-original",
+        "max_abs_slope": 363.37377617918037,
+        "max_neighbor_energy_change": 0.011028144625015557,
+        "max_neighbor_force_change": 0.03196949017943762,
+        "maximum_force": 51.5723023388228,
+        "minimum_force": 13.04136145624229,
+        "nonmonotone_parents": 4,
+        "parents": 4
+      },
+      "MgMg": {
+        "largest_rise": 18.603710346336193,
+        "largest_rise_from_A": 1.7,
+        "largest_rise_parent": "mgcl2-9209-12500-original",
+        "max_abs_slope": 372.07420692672383,
+        "max_neighbor_energy_change": 0.16405433317413554,
+        "max_neighbor_force_change": 0.20417959635376803,
+        "maximum_force": 95.74833638597671,
+        "minimum_force": 1.352626875871365,
+        "nonmonotone_parents": 3,
+        "parents": 4
+      }
+    },
+    "short": {
+      "ClCl": {
+        "largest_rise": -1184.3131534217496,
+        "largest_rise_from_A": 1.75,
+        "largest_rise_parent": "mgcl2-9204-12500-original",
+        "max_abs_slope": 184218.52328034234,
+        "max_neighbor_energy_change": 0.018293079498107545,
+        "max_neighbor_force_change": 0.025959435841286904,
+        "maximum_force": 31404.560673313976,
+        "minimum_force": 2580.6537277894886,
+        "nonmonotone_parents": 0,
+        "parents": 4
+      },
+      "MgCl": {
+        "largest_rise": 3.13073862470047,
+        "largest_rise_from_A": 1.45,
+        "largest_rise_parent": "mgcl2-9210-12500-original",
+        "max_abs_slope": 358.83887866528113,
+        "max_neighbor_energy_change": 0.011010278321919031,
+        "max_neighbor_force_change": 0.03187075916418891,
+        "maximum_force": 99.65423545552733,
+        "minimum_force": 12.113761054573164,
+        "nonmonotone_parents": 1,
+        "parents": 4
+      },
+      "MgMg": {
+        "largest_rise": 18.607023753444928,
+        "largest_rise_from_A": 1.7,
+        "largest_rise_parent": "mgcl2-9209-12500-original",
+        "max_abs_slope": 372.1404750688985,
+        "max_neighbor_energy_change": 0.14666221616789699,
+        "max_neighbor_force_change": 0.17542630114517976,
+        "maximum_force": 95.04782800941177,
+        "minimum_force": 1.378384107508343,
+        "nonmonotone_parents": 3,
+        "parents": 4
+      }
+    }
+  },
+  "ordered": {
+    "adaptive": {
+      "ClCl": {
+        "largest_rise": -1184.6162141119194,
+        "largest_rise_from_A": 1.75,
+        "largest_rise_parent": "mgcl2-9204-12500-original",
+        "max_abs_slope": 184218.88603249987,
+        "max_neighbor_energy_change": 0.018299520292202942,
+        "max_neighbor_force_change": 0.025524124006551574,
+        "maximum_force": 31404.7429235511,
+        "minimum_force": 2580.4828972044756,
+        "nonmonotone_parents": 0,
+        "parents": 4
+      },
+      "MgCl": {
+        "largest_rise": 2.2279465982111546,
+        "largest_rise_from_A": 1.45,
+        "largest_rise_parent": "mgcl2-9210-12500-original",
+        "max_abs_slope": 414.07019100014963,
+        "max_neighbor_energy_change": 0.010956352707580663,
+        "max_neighbor_force_change": 0.03213279188434637,
+        "maximum_force": 108.3848699329988,
+        "minimum_force": 12.223537236400436,
+        "nonmonotone_parents": 1,
+        "parents": 4
+      },
+      "MgMg": {
+        "largest_rise": -0.10568964405085524,
+        "largest_rise_from_A": 1.7,
+        "largest_rise_parent": "mgcl2-9204-12500-original",
+        "max_abs_slope": 248.1419534855806,
+        "max_neighbor_energy_change": 0.14904519547417294,
+        "max_neighbor_force_change": 0.18142341998371592,
+        "maximum_force": 95.3859728421014,
+        "minimum_force": 22.226229501319782,
+        "nonmonotone_parents": 0,
+        "parents": 4
+      }
+    },
+    "dense": {
+      "ClCl": {
+        "largest_rise": -1184.8096049272654,
+        "largest_rise_from_A": 1.75,
+        "largest_rise_parent": "mgcl2-9204-12500-original",
+        "max_abs_slope": 184217.01486130236,
+        "max_neighbor_energy_change": 0.019027448506676592,
+        "max_neighbor_force_change": 0.028060771232048864,
+        "maximum_force": 31403.67017061703,
+        "minimum_force": 2581.400006480404,
+        "nonmonotone_parents": 0,
+        "parents": 4
+      },
+      "MgCl": {
+        "largest_rise": -4.264017746644662,
+        "largest_rise_from_A": 1.45,
+        "largest_rise_parent": "mgcl2-9210-12500-original",
+        "max_abs_slope": 502.7851642921891,
+        "max_neighbor_energy_change": 0.011042908328818157,
+        "max_neighbor_force_change": 0.03202169623920348,
+        "maximum_force": 121.2876032653182,
+        "minimum_force": 12.938269284159883,
+        "nonmonotone_parents": 0,
+        "parents": 4
+      },
+      "MgMg": {
+        "largest_rise": -0.19777467523115178,
+        "largest_rise_from_A": 1.75,
+        "largest_rise_parent": "mgcl2-9210-12500-original",
+        "max_abs_slope": 307.19766751872766,
+        "max_neighbor_energy_change": 0.15811367619608063,
+        "max_neighbor_force_change": 0.21353550103513896,
+        "maximum_force": 110.16974662751986,
+        "minimum_force": 10.96853507012433,
+        "nonmonotone_parents": 0,
+        "parents": 4
+      }
+    },
+    "guarded": {
+      "ClCl": {
+        "largest_rise": -1184.123888429192,
+        "largest_rise_from_A": 1.75,
+        "largest_rise_parent": "mgcl2-9204-12500-original",
+        "max_abs_slope": 184218.61543169906,
+        "max_neighbor_energy_change": 0.018087918215314858,
+        "max_neighbor_force_change": 0.02446229412817047,
+        "maximum_force": 31404.75693493796,
+        "minimum_force": 2580.5286640707286,
+        "nonmonotone_parents": 0,
+        "parents": 4
+      },
+      "MgCl": {
+        "largest_rise": 18.172312683413498,
+        "largest_rise_from_A": 1.45,
+        "largest_rise_parent": "mgcl2-9210-12500-original",
+        "max_abs_slope": 363.44625366826995,
+        "max_neighbor_energy_change": 0.01102817697392311,
+        "max_neighbor_force_change": 0.03196949017943762,
+        "maximum_force": 51.57643776208582,
+        "minimum_force": 13.04073812515767,
+        "nonmonotone_parents": 4,
+        "parents": 4
+      },
+      "MgMg": {
+        "largest_rise": -0.085066707703632,
+        "largest_rise_from_A": 1.7,
+        "largest_rise_parent": "mgcl2-9204-12500-original",
+        "max_abs_slope": 248.24390315210167,
+        "max_neighbor_energy_change": 0.16405433317413554,
+        "max_neighbor_force_change": 0.20417959635376803,
+        "maximum_force": 95.74833638597671,
+        "minimum_force": 22.382886355989395,
+        "nonmonotone_parents": 0,
+        "parents": 4
+      }
+    },
+    "short": {
+      "ClCl": {
+        "largest_rise": -1184.315137294389,
+        "largest_rise_from_A": 1.75,
+        "largest_rise_parent": "mgcl2-9204-12500-original",
+        "max_abs_slope": 184218.52009094646,
+        "max_neighbor_energy_change": 0.018293079498107545,
+        "max_neighbor_force_change": 0.025959435841286904,
+        "maximum_force": 31404.558533959855,
+        "minimum_force": 2580.655812718793,
+        "nonmonotone_parents": 0,
+        "parents": 4
+      },
+      "MgCl": {
+        "largest_rise": 3.1348046226997184,
+        "largest_rise_from_A": 1.45,
+        "largest_rise_parent": "mgcl2-9210-12500-original",
+        "max_abs_slope": 358.86384227162694,
+        "max_neighbor_energy_change": 0.01101031361031346,
+        "max_neighbor_force_change": 0.03187075916418891,
+        "maximum_force": 99.66649299386805,
+        "minimum_force": 12.113359439352399,
+        "nonmonotone_parents": 1,
+        "parents": 4
+      },
+      "MgMg": {
+        "largest_rise": -0.09629968984933868,
+        "largest_rise_from_A": 1.7,
+        "largest_rise_parent": "mgcl2-9204-12500-original",
+        "max_abs_slope": 247.25915437197074,
+        "max_neighbor_energy_change": 0.14666221616789699,
+        "max_neighbor_force_change": 0.17542630114517976,
+        "maximum_force": 95.04782800941177,
+        "minimum_force": 22.448679788081773,
+        "nonmonotone_parents": 0,
+        "parents": 4
+      }
+    }
+  }
+}

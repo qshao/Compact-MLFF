@@ -1,0 +1,13 @@
+{
+  "cache": "0b8b8e3b673ac171a6bc4cd621334d7663afe930e76ea66e161abb8bf962b24d",
+  "kernel": "20f9c8ac41ec8478d886b5449a281a701f2ac19f376d414412302d5077f3f60b",
+  "modes": [
+    "compression",
+    "electrostatic",
+    "coordination",
+    "combined"
+  ],
+  "parts": 47,
+  "protocol": "e78d5a4225740fdb94ddea30e2750d1eae04ae989ce4e682988f41b77facd8b1",
+  "solver": "478f07b363b4a4de8613072cf45c598fff045b0cbf4e964fb530337dbfc22dd4"
+}

@@ -1,0 +1,21 @@
+{
+  "control": "adaptive",
+  "decisions": {
+    "field": {
+      "cpu_time_ratio": 2.020764730264212,
+      "pair_gain": 0.4780593749473563,
+      "screen": false
+    },
+    "mutual": {
+      "cpu_time_ratio": 4.743246069091257,
+      "pair_gain": 0.4993739966811991,
+      "screen": false
+    },
+    "three": {
+      "cpu_time_ratio": 2.8205918775404824,
+      "pair_gain": 0.499398072193448,
+      "screen": false
+    }
+  },
+  "scope": "100 step CPU screening only"
+}

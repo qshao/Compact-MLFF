@@ -1,0 +1,37 @@
+{
+  "file": "8fb66690d6ba1c296d0af48343605059917917435ab77252239a91290c8521c6",
+  "records": {
+    "licl-025-9407-10400-original": {
+      "receipt": "8f7395b84a9f400c382d242d5d5041de1ffc259c3d718b7a0fe79f42aaf8bfef",
+      "source": "licl-025/train/licl-025-9407-10400-original"
+    },
+    "licl-025-9407-11000-original": {
+      "receipt": "d6702798292edf62634c14a673b960ca92e2f7391fa7dc508bc5582452aa5621",
+      "source": "licl-025/train/licl-025-9407-11000-original"
+    },
+    "licl-025-9407-12500-original": {
+      "receipt": "dd9017fe4ebf9e8ebed2bcfe4fcc9ee5c20363a225e4297d5f9e5bdb989f550f",
+      "source": "licl-025/train/licl-025-9407-12500-original"
+    },
+    "licl-025-9407-14450-original": {
+      "receipt": "1a9d6458f066cb1c25dc0411762471f7302b7f15d57a154d5df104b1cbd936c5",
+      "source": "licl-025/train/licl-025-9407-14450-original"
+    },
+    "licl-025-9407-15100-original": {
+      "receipt": "a36bd17bdaf8ddc9aa82adc8e51d469887ceaf459250f8c180e8d1bcee98dd47",
+      "source": "licl-025/train/licl-025-9407-15100-original"
+    },
+    "licl-025-9407-15850-original": {
+      "receipt": "6015006718061b72335f05bf6c41d62734888a30d0f2f6de5703857444d612ce",
+      "source": "licl-025/train/licl-025-9407-15850-original"
+    },
+    "licl-025-9407-16700-original": {
+      "receipt": "a0e95c425ac412df8cd8afb1c10e5b01b744b017e29abee9d562d3b75037a130",
+      "source": "licl-025/train/licl-025-9407-16700-original"
+    },
+    "licl-025-9407-17500-original": {
+      "receipt": "e4084e090bdf856e08e8452420a5cf77432d9e59b04fae77e98ca17255c05f6c",
+      "source": "licl-025/train/licl-025-9407-17500-original"
+    }
+  }
+}

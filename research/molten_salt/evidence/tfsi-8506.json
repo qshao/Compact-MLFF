@@ -1,0 +1,411 @@
+{
+  "log": [
+    {
+      "distance": 1.9703206718323802,
+      "elements": [
+        "O",
+        "N"
+      ],
+      "first": 132,
+      "fragments": [
+        7,
+        9
+      ],
+      "max_force": 7.946211814880371,
+      "second": 159,
+      "step": 0
+    },
+    {
+      "distance": 1.9765859632940534,
+      "elements": [
+        "O",
+        "N"
+      ],
+      "first": 132,
+      "fragments": [
+        7,
+        9
+      ],
+      "max_force": 6.832123279571533,
+      "second": 159,
+      "step": 5
+    },
+    {
+      "distance": 1.9839392803968845,
+      "elements": [
+        "O",
+        "N"
+      ],
+      "first": 132,
+      "fragments": [
+        7,
+        9
+      ],
+      "max_force": 5.563449859619141,
+      "second": 159,
+      "step": 10
+    },
+    {
+      "distance": 1.9910686980087613,
+      "elements": [
+        "C",
+        "N"
+      ],
+      "first": 64,
+      "fragments": [
+        3,
+        8
+      ],
+      "max_force": 4.423548221588135,
+      "second": 144,
+      "step": 15
+    },
+    {
+      "distance": 1.996571784210909,
+      "elements": [
+        "C",
+        "N"
+      ],
+      "first": 64,
+      "fragments": [
+        3,
+        8
+      ],
+      "max_force": 3.566959857940674,
+      "second": 144,
+      "step": 20
+    },
+    {
+      "distance": 2.0015979459490354,
+      "elements": [
+        "C",
+        "N"
+      ],
+      "first": 64,
+      "fragments": [
+        3,
+        8
+      ],
+      "max_force": 2.8172309398651123,
+      "second": 144,
+      "step": 25
+    },
+    {
+      "distance": 2.005680760289031,
+      "elements": [
+        "C",
+        "N"
+      ],
+      "first": 64,
+      "fragments": [
+        3,
+        8
+      ],
+      "max_force": 2.27831768989563,
+      "second": 144,
+      "step": 30
+    },
+    {
+      "distance": 2.008467927202418,
+      "elements": [
+        "C",
+        "N"
+      ],
+      "first": 64,
+      "fragments": [
+        3,
+        8
+      ],
+      "max_force": 1.954282522201538,
+      "second": 144,
+      "step": 35
+    },
+    {
+      "distance": 2.009867423502619,
+      "elements": [
+        "C",
+        "N"
+      ],
+      "first": 64,
+      "fragments": [
+        3,
+        8
+      ],
+      "max_force": 1.7718666791915894,
+      "second": 144,
+      "step": 40
+    },
+    {
+      "distance": 2.0097278519146453,
+      "elements": [
+        "C",
+        "N"
+      ],
+      "first": 64,
+      "fragments": [
+        3,
+        8
+      ],
+      "max_force": 1.6992895603179932,
+      "second": 144,
+      "step": 45
+    },
+    {
+      "distance": 2.007820919735961,
+      "elements": [
+        "C",
+        "N"
+      ],
+      "first": 64,
+      "fragments": [
+        3,
+        8
+      ],
+      "max_force": 1.605183482170105,
+      "second": 144,
+      "step": 50
+    },
+    {
+      "distance": 2.0039037544033396,
+      "elements": [
+        "C",
+        "N"
+      ],
+      "first": 64,
+      "fragments": [
+        3,
+        8
+      ],
+      "max_force": 1.4986263513565063,
+      "second": 144,
+      "step": 55
+    },
+    {
+      "distance": 1.9977543772945732,
+      "elements": [
+        "C",
+        "N"
+      ],
+      "first": 64,
+      "fragments": [
+        3,
+        8
+      ],
+      "max_force": 1.4317171573638916,
+      "second": 144,
+      "step": 60
+    },
+    {
+      "distance": 1.9891934061716523,
+      "elements": [
+        "C",
+        "N"
+      ],
+      "first": 64,
+      "fragments": [
+        3,
+        8
+      ],
+      "max_force": 1.3902027606964111,
+      "second": 144,
+      "step": 65
+    },
+    {
+      "distance": 1.978099421882702,
+      "elements": [
+        "C",
+        "N"
+      ],
+      "first": 64,
+      "fragments": [
+        3,
+        8
+      ],
+      "max_force": 1.3149540424346924,
+      "second": 144,
+      "step": 70
+    },
+    {
+      "distance": 1.9644082849579334,
+      "elements": [
+        "C",
+        "N"
+      ],
+      "first": 64,
+      "fragments": [
+        3,
+        8
+      ],
+      "max_force": 1.2070151567459106,
+      "second": 144,
+      "step": 75
+    },
+    {
+      "distance": 1.9481047878665168,
+      "elements": [
+        "C",
+        "N"
+      ],
+      "first": 64,
+      "fragments": [
+        3,
+        8
+      ],
+      "max_force": 1.0867297649383545,
+      "second": 144,
+      "step": 80
+    },
+    {
+      "distance": 1.9292146051145593,
+      "elements": [
+        "C",
+        "N"
+      ],
+      "first": 64,
+      "fragments": [
+        3,
+        8
+      ],
+      "max_force": 0.9758062362670898,
+      "second": 144,
+      "step": 85
+    },
+    {
+      "distance": 1.9077827505134355,
+      "elements": [
+        "C",
+        "N"
+      ],
+      "first": 64,
+      "fragments": [
+        3,
+        8
+      ],
+      "max_force": 0.9018865823745728,
+      "second": 144,
+      "step": 90
+    },
+    {
+      "distance": 1.8838393883351507,
+      "elements": [
+        "C",
+        "N"
+      ],
+      "first": 64,
+      "fragments": [
+        3,
+        8
+      ],
+      "max_force": 0.9227938652038574,
+      "second": 144,
+      "step": 95
+    },
+    {
+      "distance": 1.8573755749771155,
+      "elements": [
+        "C",
+        "N"
+      ],
+      "first": 64,
+      "fragments": [
+        3,
+        8
+      ],
+      "max_force": 0.9455914497375488,
+      "second": 144,
+      "step": 100
+    },
+    {
+      "distance": 1.8283404618535246,
+      "elements": [
+        "C",
+        "N"
+      ],
+      "first": 64,
+      "fragments": [
+        3,
+        8
+      ],
+      "max_force": 0.9711703062057495,
+      "second": 144,
+      "step": 105
+    },
+    {
+      "distance": 1.7966546184961851,
+      "elements": [
+        "C",
+        "N"
+      ],
+      "first": 64,
+      "fragments": [
+        3,
+        8
+      ],
+      "max_force": 0.9992119073867798,
+      "second": 144,
+      "step": 110
+    },
+    {
+      "distance": 1.7622379599622937,
+      "elements": [
+        "C",
+        "N"
+      ],
+      "first": 64,
+      "fragments": [
+        3,
+        8
+      ],
+      "max_force": 1.0267853736877441,
+      "second": 144,
+      "step": 115
+    },
+    {
+      "distance": 1.7250601850819642,
+      "elements": [
+        "C",
+        "N"
+      ],
+      "first": 64,
+      "fragments": [
+        3,
+        8
+      ],
+      "max_force": 1.0453310012817383,
+      "second": 144,
+      "step": 120
+    },
+    {
+      "distance": 1.6852347130345053,
+      "elements": [
+        "C",
+        "N"
+      ],
+      "first": 64,
+      "fragments": [
+        3,
+        8
+      ],
+      "max_force": 1.0365668535232544,
+      "second": 144,
+      "step": 125
+    },
+    {
+      "distance": 1.6431889603340677,
+      "elements": [
+        "C",
+        "N"
+      ],
+      "first": 64,
+      "fragments": [
+        3,
+        8
+      ],
+      "max_force": 0.9693624973297119,
+      "second": 144,
+      "step": 130
+    }
+  ],
+  "mpa": "75428afe3a1d7d8062e19bcaabd5c433623cabf308242ec9fb493e38604fb638",
+  "stop": "Interfragment heavy-atom collision"
+}

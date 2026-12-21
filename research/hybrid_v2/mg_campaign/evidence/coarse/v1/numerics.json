@@ -1,0 +1,282 @@
+{
+  "code": "aa978738fc6f5f47e0ac8f29feb2d3e2426dfc2cff7f923d98f1003a0949cc4a",
+  "gpu": 0,
+  "maxima": {
+    "derivative": 6.569247634757858e-08,
+    "energy_per_atom": 2.9411542830833546e-09,
+    "force": 4.4152727150688417e-07,
+    "net": 3.953432207911872e-06,
+    "residual": 8.4842410874586e-12,
+    "translation_energy_per_atom": 2.602367506672939e-09,
+    "translation_force": 6.817112677368351e-07
+  },
+  "passed": true,
+  "predictions": "f6c8893bafa04e62627752d62b1704d63857f4ad227ef1295c6c499acf03412d",
+  "records": [
+    {
+      "derivative": 2.21083561458002e-08,
+      "energy_per_atom": 6.669627813001474e-10,
+      "force": 3.7686614799330205e-07,
+      "id": "eval-9791-11000-ordinary",
+      "net": 9.734081735106609e-07,
+      "passed": true,
+      "residual": 5.0531800965814e-12,
+      "translation_energy_per_atom": 6.621121428906918e-10,
+      "translation_force": 6.177807173821113e-07
+    },
+    {
+      "derivative": 2.6612956283145195e-08,
+      "energy_per_atom": 7.92624632595107e-10,
+      "force": 3.868912835611158e-07,
+      "id": "eval-9791-11000-targeted",
+      "net": 1.6890307525840616e-06,
+      "passed": true,
+      "residual": 5.418249182653767e-12,
+      "translation_energy_per_atom": 1.153542446748664e-10,
+      "translation_force": 5.061153888129854e-07
+    },
+    {
+      "derivative": 3.791674552111601e-08,
+      "energy_per_atom": 9.469355669959139e-10,
+      "force": 4.2194298158329197e-07,
+      "id": "eval-9791-13500-ordinary",
+      "net": 2.8958733720518376e-06,
+      "passed": true,
+      "residual": 5.4909132796154836e-12,
+      "translation_energy_per_atom": 4.550505157870551e-10,
+      "translation_force": 6.80553881573708e-07
+    },
+    {
+      "derivative": 3.407743776051575e-08,
+      "energy_per_atom": 9.390532795805484e-10,
+      "force": 4.2219170300405716e-07,
+      "id": "eval-9791-13500-targeted",
+      "net": 3.1880349727182768e-06,
+      "passed": true,
+      "residual": 5.6073756748986625e-12,
+      "translation_energy_per_atom": 2.602367506672939e-09,
+      "translation_force": 5.541284800063489e-07
+    },
+    {
+      "derivative": 3.3621493367164135e-09,
+      "energy_per_atom": 1.8705274366463223e-10,
+      "force": 4.1653312130630604e-07,
+      "id": "eval-9791-16500-ordinary",
+      "net": 2.6342583571153506e-06,
+      "passed": true,
+      "residual": 5.365957678193922e-12,
+      "translation_energy_per_atom": 1.05289169975246e-09,
+      "translation_force": 6.268786393748264e-07
+    },
+    {
+      "derivative": 6.569247634757858e-08,
+      "energy_per_atom": 2.3783286451362073e-10,
+      "force": 4.164807180844793e-07,
+      "id": "eval-9791-16500-targeted",
+      "net": 2.723938636146814e-06,
+      "passed": true,
+      "residual": 5.775158129495139e-12,
+      "translation_energy_per_atom": 1.5640277221488457e-09,
+      "translation_force": 5.343113948643377e-07
+    },
+    {
+      "derivative": 1.8391550227203624e-08,
+      "energy_per_atom": 1.3794002976889411e-11,
+      "force": 4.1788912003813546e-07,
+      "id": "eval-9791-19000-ordinary",
+      "net": 2.3674789857479502e-07,
+      "passed": true,
+      "residual": 6.4347693840005604e-12,
+      "translation_energy_per_atom": 5.748006515204906e-10,
+      "translation_force": 6.317408466316951e-07
+    },
+    {
+      "derivative": 1.0556246099469035e-08,
+      "energy_per_atom": 7.800432892205814e-10,
+      "force": 3.9911937001219445e-07,
+      "id": "eval-9791-19000-targeted",
+      "net": 4.384585013858834e-07,
+      "passed": true,
+      "residual": 6.587730361218291e-12,
+      "translation_energy_per_atom": 1.3624230632558465e-09,
+      "translation_force": 6.600409777216806e-07
+    },
+    {
+      "derivative": 3.2114782166914324e-08,
+      "energy_per_atom": 1.108219294110313e-09,
+      "force": 3.956727327266893e-07,
+      "id": "eval-9792-11000-ordinary",
+      "net": 6.898431394638387e-07,
+      "passed": true,
+      "residual": 5.341421749349706e-12,
+      "translation_energy_per_atom": 7.586701637289176e-10,
+      "translation_force": 5.174173809057964e-07
+    },
+    {
+      "derivative": 3.769108491979978e-08,
+      "energy_per_atom": 1.7428950134975214e-09,
+      "force": 3.958569186477114e-07,
+      "id": "eval-9792-11000-targeted",
+      "net": 3.806918326779659e-07,
+      "passed": true,
+      "residual": 6.0977334292999785e-12,
+      "translation_energy_per_atom": 1.1915896417728315e-09,
+      "translation_force": 6.620235150949824e-07
+    },
+    {
+      "derivative": 1.0356990154392065e-08,
+      "energy_per_atom": 4.626296383018295e-10,
+      "force": 4.175646167899354e-07,
+      "id": "eval-9792-13500-ordinary",
+      "net": 2.7956769462910365e-06,
+      "passed": true,
+      "residual": 6.10464456762827e-12,
+      "translation_energy_per_atom": 1.6931759698006015e-09,
+      "translation_force": 4.585354218879628e-07
+    },
+    {
+      "derivative": 3.219050803693335e-09,
+      "energy_per_atom": 1.018482483535384e-09,
+      "force": 4.173940612521103e-07,
+      "id": "eval-9792-13500-targeted",
+      "net": 2.963927130824416e-06,
+      "passed": true,
+      "residual": 7.1709027604782705e-12,
+      "translation_energy_per_atom": 2.439416372605289e-09,
+      "translation_force": 6.704553498324488e-07
+    },
+    {
+      "derivative": 1.695823170777544e-08,
+      "energy_per_atom": 1.2044741500479479e-09,
+      "force": 4.1346422321543395e-07,
+      "id": "eval-9792-16500-ordinary",
+      "net": 2.2315147698842e-06,
+      "passed": true,
+      "residual": 5.854788875936379e-12,
+      "translation_energy_per_atom": 6.757545634172857e-10,
+      "translation_force": 4.994232004286961e-07
+    },
+    {
+      "derivative": 1.590005282992024e-08,
+      "energy_per_atom": 8.291560031163195e-10,
+      "force": 4.135193444386888e-07,
+      "id": "eval-9792-16500-targeted",
+      "net": 2.3783337077463603e-06,
+      "passed": true,
+      "residual": 6.936146101921281e-12,
+      "translation_energy_per_atom": 2.1256407004936286e-09,
+      "translation_force": 6.817112677368351e-07
+    },
+    {
+      "derivative": 1.541401457860747e-08,
+      "energy_per_atom": 2.8330759960226715e-10,
+      "force": 3.992503714253535e-07,
+      "id": "eval-9792-19000-ordinary",
+      "net": 1.7410966413440958e-06,
+      "passed": true,
+      "residual": 5.300843097799657e-12,
+      "translation_energy_per_atom": 8.303686627186835e-10,
+      "translation_force": 5.742348372909802e-07
+    },
+    {
+      "derivative": 4.340570036731606e-08,
+      "energy_per_atom": 2.15550244320184e-10,
+      "force": 3.9923129909392606e-07,
+      "id": "eval-9792-19000-targeted",
+      "net": 1.935112497725265e-06,
+      "passed": true,
+      "residual": 5.1378901133602994e-12,
+      "translation_energy_per_atom": 1.7447140029010673e-09,
+      "translation_force": 6.59032397498886e-07
+    },
+    {
+      "derivative": 1.3098128026634015e-08,
+      "energy_per_atom": 7.41996094196414e-10,
+      "force": 4.4121486817923915e-07,
+      "id": "eval-9793-11000-ordinary",
+      "net": 1.8983889757748438e-06,
+      "passed": true,
+      "residual": 5.350497822576017e-12,
+      "translation_energy_per_atom": 1.697723443309466e-10,
+      "translation_force": 4.819063267553816e-07
+    },
+    {
+      "derivative": 2.3042087349267604e-08,
+      "energy_per_atom": 1.355147105641663e-10,
+      "force": 4.4152727150688417e-07,
+      "id": "eval-9793-11000-targeted",
+      "net": 1.8948721471278483e-06,
+      "passed": true,
+      "residual": 5.909384093172321e-12,
+      "translation_energy_per_atom": 1.6357262211386114e-09,
+      "translation_force": 6.642819974907714e-07
+    },
+    {
+      "derivative": 1.7193976797891253e-08,
+      "energy_per_atom": 3.8956689725940424e-10,
+      "force": 3.7747181928942786e-07,
+      "id": "eval-9793-13500-ordinary",
+      "net": 3.62209096386235e-06,
+      "passed": true,
+      "residual": 6.629807813851585e-12,
+      "translation_energy_per_atom": 1.2751115718856454e-09,
+      "translation_force": 4.974303333902992e-07
+    },
+    {
+      "derivative": 2.1074221923100822e-08,
+      "energy_per_atom": 2.2024930027934411e-10,
+      "force": 3.785343678579845e-07,
+      "id": "eval-9793-13500-targeted",
+      "net": 3.953432207911872e-06,
+      "passed": true,
+      "residual": 6.790457085514845e-12,
+      "translation_energy_per_atom": 1.008781206716473e-09,
+      "translation_force": 5.607163507805103e-07
+    },
+    {
+      "derivative": 3.05851806103874e-08,
+      "energy_per_atom": 2.9411542830833546e-09,
+      "force": 3.7221492950463715e-07,
+      "id": "eval-9793-16500-ordinary",
+      "net": 6.690411854610544e-07,
+      "passed": true,
+      "residual": 7.110978472724128e-12,
+      "translation_energy_per_atom": 1.7193997337017208e-09,
+      "translation_force": 6.017584825434203e-07
+    },
+    {
+      "derivative": 8.908615178881973e-09,
+      "energy_per_atom": 2.4303214255875596e-09,
+      "force": 3.722325280780711e-07,
+      "id": "eval-9793-16500-targeted",
+      "net": 4.5861596306259683e-07,
+      "passed": true,
+      "residual": 8.4842410874586e-12,
+      "translation_energy_per_atom": 1.7589627532288432e-09,
+      "translation_force": 5.912617071677844e-07
+    },
+    {
+      "derivative": 1.2344261501873177e-08,
+      "energy_per_atom": 2.6864957665869347e-09,
+      "force": 4.235382598223997e-07,
+      "id": "eval-9793-19000-ordinary",
+      "net": 1.8959552712321776e-06,
+      "passed": true,
+      "residual": 6.217748538261958e-12,
+      "translation_energy_per_atom": 1.5649372168506186e-09,
+      "translation_force": 6.574220669695186e-07
+    },
+    {
+      "derivative": 3.6562424199360066e-08,
+      "energy_per_atom": 2.7634996513370425e-09,
+      "force": 4.2356348668232867e-07,
+      "id": "eval-9793-19000-targeted",
+      "net": 2.3914204803360953e-06,
+      "passed": true,
+      "residual": 5.400319080806071e-12,
+      "translation_energy_per_atom": 1.4310899132397026e-09,
+      "translation_force": 5.631648324035034e-07
+    }
+  ],
+  "solver": "d8bd7d5ed3af8b9943e7c99fe863dc8a47ed2df76eb6f98b11bf86b83ce9e65d"
+}

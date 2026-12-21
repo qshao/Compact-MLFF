@@ -1,0 +1,270 @@
+{
+  "adaptive": {
+    "all": {
+      "delta_vector_rmse": 0.022247692410985228,
+      "energy_meV_atom": 1.4432595767528535,
+      "max": 0.5511556772093682,
+      "p75": 0.09265033531088601,
+      "p95": 0.14010930830592203,
+      "p99": 0.17992986394165675,
+      "response": 0.015631283531955916,
+      "rmse": 0.046918435408641865,
+      "stiffness_rmse": 0.034252814610075344
+    },
+    "folds": [
+      {
+        "held": [
+          9201,
+          9205,
+          9209,
+          9400
+        ],
+        "minimum": 12.446607705656724,
+        "model": "0eb5cb52e9e04c846d49dbf1c6c7b86db283c69ca190e1bbb6baf7955560561c",
+        "order_min": 0.7182489857553414,
+        "violations": 0
+      },
+      {
+        "held": [
+          9202,
+          9206,
+          9210
+        ],
+        "minimum": 10.931302903916151,
+        "model": "260a3cb3084f0bf8a79d5c81d08b0ca7355e1d22b49de6cc25ce3fe01622cabd",
+        "order_min": 0.33788485847736816,
+        "violations": 0
+      },
+      {
+        "held": [
+          9203,
+          9207,
+          9211
+        ],
+        "minimum": 11.606234599465697,
+        "model": "9e573c7fc1b3d1254297661197b80470fc17ad9c01115b5f95d7ace826c98263",
+        "order_min": 11.606234599465697,
+        "violations": 0
+      },
+      {
+        "held": [
+          9204,
+          9208,
+          9212
+        ],
+        "minimum": 12.063510139128883,
+        "model": "9b805384e4e44e3c05606782edc2089b0bffc29e3c41762b9d9b42f75d6e35b5",
+        "order_min": 0.07261588014813825,
+        "violations": 1
+      }
+    ],
+    "gates": {
+      "energy_meV_atom": "pass",
+      "max": "pass",
+      "p95": "pass",
+      "rmse": "pass"
+    },
+    "model": "9d2efdda4de684e8a8ae7c020cbd36ab80bafcb893fccf8da865a4de0c1d463b"
+  },
+  "dense": {
+    "all": {
+      "delta_vector_rmse": 0.021560912972625797,
+      "energy_meV_atom": 1.4124450522608252,
+      "max": 0.6107595338371207,
+      "p75": 0.09077546928183461,
+      "p95": 0.1375631984796607,
+      "p99": 0.17771349604245507,
+      "response": 0.015344255398793655,
+      "rmse": 0.04612258724439903,
+      "stiffness_rmse": 0.033326274384006885
+    },
+    "folds": [
+      {
+        "held": [
+          9201,
+          9205,
+          9209,
+          9400
+        ],
+        "minimum": 12.966438597209475,
+        "model": "adf432f285a6d72934b167f025269f8cb2e19d6e90009670b467fbefbd7ba42c",
+        "order_min": 0.5498437278680566,
+        "violations": 0
+      },
+      {
+        "held": [
+          9202,
+          9206,
+          9210
+        ],
+        "minimum": 11.501164600960674,
+        "model": "09115f68e7b57b8a2fbc9f3f84dfa30cb48eedb3e58d2a3720501693c990dfe9",
+        "order_min": 0.4982893067732519,
+        "violations": 0
+      },
+      {
+        "held": [
+          9203,
+          9207,
+          9211
+        ],
+        "minimum": 6.046152593603615,
+        "model": "aa06b9f981f819a88a7193bf87dc0779f93c6c1f7ad52942a720e515e98bd6ea",
+        "order_min": 6.046152593603615,
+        "violations": 0
+      },
+      {
+        "held": [
+          9204,
+          9208,
+          9212
+        ],
+        "minimum": 12.537515793671187,
+        "model": "5725e73a36d9d9575a0312d2ff70cea9e60790181c207c803b7f6e36b15292ba",
+        "order_min": 11.27213394923525,
+        "violations": 0
+      }
+    ],
+    "gates": {
+      "energy_meV_atom": "pass",
+      "max": "pass",
+      "p95": "pass",
+      "rmse": "pass"
+    },
+    "model": "07be018fde91d6d83bb074a86c9df499b22344dc21f8b37f0e6fb9d32c1416a7"
+  },
+  "guarded": {
+    "all": {
+      "delta_vector_rmse": 0.022441006657959797,
+      "energy_meV_atom": 1.4361834707926053,
+      "max": 0.5562297499733918,
+      "p75": 0.09256668324997605,
+      "p95": 0.14001686017348125,
+      "p99": 0.17964513399231202,
+      "response": 0.015560791773750866,
+      "rmse": 0.046963503538642815,
+      "stiffness_rmse": 0.03536921746527504
+    },
+    "folds": [
+      {
+        "held": [
+          9201,
+          9205,
+          9209,
+          9400
+        ],
+        "minimum": 12.6960127193416,
+        "model": "d05f25e8b640db8e45a0f4b81d4855d53636d417f9133dc6b5738c9fe7ae38e9",
+        "order_min": 0.7043470279283621,
+        "violations": 0
+      },
+      {
+        "held": [
+          9202,
+          9206,
+          9210
+        ],
+        "minimum": 11.705789164358395,
+        "model": "17b86413c8640e3966675e75665d46aea2b4fe8ba92a09799576fdc0a478915f",
+        "order_min": 0.32606341565572805,
+        "violations": 0
+      },
+      {
+        "held": [
+          9203,
+          9207,
+          9211
+        ],
+        "minimum": 12.902571331212087,
+        "model": "9a2957f5185a41f71c2d091f9195541be05b491605dfd78fade3f84b69375784",
+        "order_min": 12.807366822528692,
+        "violations": 0
+      },
+      {
+        "held": [
+          9204,
+          9208,
+          9212
+        ],
+        "minimum": 12.390045569759216,
+        "model": "b8ab481906752b2aac1491077a2c7b04903664146d79c53f8325e7cad253e76f",
+        "order_min": 0.08837768214647213,
+        "violations": 1
+      }
+    ],
+    "gates": {
+      "energy_meV_atom": "pass",
+      "max": "pass",
+      "p95": "pass",
+      "rmse": "pass"
+    },
+    "model": "a938942fcbd28a9137b127a8e61d7c1a6da9f8cd8515c7658bab38b1d59aaa8c"
+  },
+  "short": {
+    "all": {
+      "delta_vector_rmse": 0.021802985400859093,
+      "energy_meV_atom": 1.4416694453131855,
+      "max": 0.5521507770932901,
+      "p75": 0.09261522988598542,
+      "p95": 0.13988096047282378,
+      "p99": 0.17975242807492697,
+      "response": 0.015594937463053979,
+      "rmse": 0.046919717201534455,
+      "stiffness_rmse": 0.033794224691943625
+    },
+    "folds": [
+      {
+        "held": [
+          9201,
+          9205,
+          9209,
+          9400
+        ],
+        "minimum": 12.273244144215607,
+        "model": "dd362f468d9c0015582d6ef064034733e52d48c4de2e4c1b8990a5b0d4740dda",
+        "order_min": 0.7200263753788896,
+        "violations": 0
+      },
+      {
+        "held": [
+          9202,
+          9206,
+          9210
+        ],
+        "minimum": 10.843417711651494,
+        "model": "4cbf03fecf80dfeddb7df87b71161d203c425633cf6621e4c5635b875b56ae88",
+        "order_min": 0.2935796959665655,
+        "violations": 0
+      },
+      {
+        "held": [
+          9203,
+          9207,
+          9211
+        ],
+        "minimum": 11.550584803381568,
+        "model": "f13e9f3244872df6d6beba98c09e8fc0b5a5e052040a6beaadd3c3a74a022d40",
+        "order_min": 11.550584803381568,
+        "violations": 0
+      },
+      {
+        "held": [
+          9204,
+          9208,
+          9212
+        ],
+        "minimum": 11.952389195502617,
+        "model": "cd2f007981efcbb6f822908ee4bc8b8060d7efc6963e578693c94aeb261890dd",
+        "order_min": 0.06884805906945957,
+        "violations": 1
+      }
+    ],
+    "gates": {
+      "energy_meV_atom": "pass",
+      "max": "pass",
+      "p95": "pass",
+      "rmse": "pass"
+    },
+    "model": "4fa9b59704b8f62541128da85b13c66be83b131c18c7f6f2f17c34ab6143c768"
+  }
+}

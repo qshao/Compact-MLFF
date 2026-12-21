@@ -1,0 +1,63 @@
+{
+  "blocks": [
+    {
+      "E_eV_atom": -5.684164578306908,
+      "anion_exchange_per_cation_atom": 0.5877192982456141,
+      "contacts_3.5A_per_cation_atom": 2.4287719298245616,
+      "fragment_msd_A2": {
+        "-1": 0.22723178411532385,
+        "1": 1.2652967875509649
+      },
+      "hb_frames": 0,
+      "hb_identities": 0,
+      "hb_intermittent_fs": {},
+      "temperature_K": 406.46288498967107,
+      "torsion_cosine_memory": 0.18399214221113613,
+      "torsion_hist_30deg": [
+        65,
+        72,
+        99,
+        69,
+        88,
+        143,
+        94,
+        132,
+        134,
+        135,
+        97,
+        72
+      ]
+    },
+    {
+      "E_eV_atom": -5.685083336923636,
+      "anion_exchange_per_cation_atom": 0.5526315789473685,
+      "contacts_3.5A_per_cation_atom": 2.434517543859649,
+      "fragment_msd_A2": {
+        "-1": 0.591155614275379,
+        "1": 0.6240760226864329
+      },
+      "hb_frames": 0,
+      "hb_identities": 0,
+      "hb_intermittent_fs": {},
+      "temperature_K": 411.77733803228693,
+      "torsion_cosine_memory": 0.3564208822822151,
+      "torsion_hist_30deg": [
+        155,
+        139,
+        68,
+        65,
+        83,
+        66,
+        63,
+        67,
+        91,
+        98,
+        192,
+        113
+      ]
+    }
+  ],
+  "name": "emim-tfsi",
+  "passed": true,
+  "seed": 9403
+}

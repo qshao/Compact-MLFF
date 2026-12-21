@@ -1,0 +1,10 @@
+{
+  "gpu": 1,
+  "hash": "e2d9d66c9d5db50bcd3ad182e6a4d920eb2d4fa4ace1fe2a1052208755cf382c",
+  "median_ms": 95.67913971841335,
+  "min_A": 2.002075647701607,
+  "passed": true,
+  "peak_meV_atom": 0.02183709693781566,
+  "primary": "cl_angular-combined",
+  "steps": 2000
+}

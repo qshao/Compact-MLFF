@@ -1,0 +1,32 @@
+{
+  "binary": "5532a21d4cb64841215afdc44eaa414749967ddea506fbf887ceefaf0c9546ba",
+  "code": "f69febadce76fe8bc841e3c86aa377b36623c1003a646ab4b699b8978d911d38",
+  "evidence": "bdebe2960a0e0764c185f3a732bb4f62790acf76e6c0e714ca6fecebd17ca70a",
+  "profile": {
+    "conv_thr": 1e-10,
+    "ecutrho": 480,
+    "ecutwfc": 60,
+    "executable": "runs/p7/gpu_engines_001/github-qe76/PW/src/pw.x",
+    "gamma_only": true,
+    "image": "nvcr.io/nvidia/nvhpc@sha256:d3c6b4b5ec0deecf37a509894e0b811f2818c3959e2ba97e6bb37d7ac5b5c2a0",
+    "kpts": [
+      1,
+      1,
+      1
+    ],
+    "pseudopotentials": {
+      "Cl": "runs/molten_salt/nacl-001/pseudo/Cl.pbe-n-kjpaw_psl.1.0.0.UPF",
+      "Mg": "runs/molten_salt/pslibrary/Mg.pbe-spnl-kjpaw_psl.1.0.0.UPF"
+    }
+  },
+  "pseudos": {
+    "Cl": "74008956dde5d235330a1561c180273fc78996eed51dca09039362f89a0988ab",
+    "Mg": "c6420b82107b1fe96a798a0232093dacb0e0917dbb49bccbff5f845525b2810a"
+  },
+  "setting": "david4+minimal",
+  "spec": [
+    60,
+    480,
+    1
+  ]
+}

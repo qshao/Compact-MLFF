@@ -1,0 +1,26 @@
+{
+  "blind_labels": false,
+  "counts": {
+    "mgcl2/train": 16,
+    "mgcl2/validation": 4
+  },
+  "files": {
+    "cost.json": "7052f2e8e029c539302b12268ad9682570f985d0bd27a4055bd591ef42864291",
+    "decision.json": "4ebde939b5623004c16ef721fdcf9d96eb51a1daa2e2e0f09656d72ebd87c4a8",
+    "freeze.json": "e3fedce87fe5f164e817ea777be39fb5a3ec9425d21bc9e0dbbe48b0969f19cc",
+    "mgcl2/reference.json": "ea3490e1373cfb26176d5b54744803c3ddc2812e31919ab7a5b450c91330e532",
+    "mgcl2/train/data.extxyz": "a0a7fe59df97188625cb01430fa4d0181c65ceebf3a13991dc353bbca3518161",
+    "mgcl2/train/dataset.json": "e498ca51411ac9df56e417649ba9036a955e7c5b68043650ce58dd31eb24c86a",
+    "mgcl2/train/input.json": "eefe2b19785cbefb42e6e4c529612b987c3f7beec185d43d74e2726d62985766",
+    "mgcl2/train/screen.json": "37991e08a893ad6e8aea58a381dd53c1660c0003dea86e5a7841e38e693fc012",
+    "mgcl2/train/selection.json": "1ad7a579fb4f4744c029691cf6756046c9aa20877a4e793fd7dedfc755d37f5c",
+    "mgcl2/validation/data.extxyz": "3b8a012e080cd31cb46f31ae23cbfd9f99fc95b76c360b996be9753ac006e3f2",
+    "mgcl2/validation/dataset.json": "75cdce659922a8fa2bc9586001203f9d4c0d01fea10557f2f0e6ec074e85e7c0",
+    "mgcl2/validation/input.json": "eefe2b19785cbefb42e6e4c529612b987c3f7beec185d43d74e2726d62985766",
+    "mgcl2/validation/screen.json": "615e8c295f58c0f5843289b1668fc6a2ef6781373984236e3313a5042a601f84",
+    "mgcl2/validation/selection.json": "68336ee64ee6c7f189c9ca3fb8f844164d62f937270b0022af7f0de19c15bff7",
+    "validation.json": "a249cb76abb8882f1d79367392da6d3b08e5eb0f6b3b573f9db76ecd6ec1a3a7"
+  },
+  "stage": 4,
+  "status": "development only"
+}

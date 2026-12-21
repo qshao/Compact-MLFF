@@ -1,0 +1,142 @@
+{
+  "identity": {
+    "code": "b0f73c35b1a495487cf4ddffa7d3ef6a013c5e4471a17f4931eba1498036cb32",
+    "engine": "286cc4f34d6e8973b5710bec72604751e5591bb1d48a50de109e1a6132a65ae0",
+    "gpu": 0,
+    "local": "c4c5a81c90802df9dace706501fe353ea5f359469ea3b6857ed2fc74e2fac98f",
+    "mesh_cuda": "215a87bc92c53447f948f0b24ca76600b2c37db92fbba2b84d17cc963407a48c",
+    "model": "ab351de1fc9ab4edee09b1a9aa0633af235d8258370df7325576a83a9183464e",
+    "torch": "2.11.0+cu126"
+  },
+  "results": {
+    "1024": {
+      "displaced": {
+        "energy_per_atom": 1.86658629293864e-09,
+        "max_residual": 2.1369191138820298e-14,
+        "max_vector": 4.235747552384745e-07,
+        "net": 7.779349350920942e-05,
+        "size": 1024,
+        "static_ms": 58.44429011146227,
+        "steps": 27
+      },
+      "replicated": {
+        "energy_per_atom": 1.7025740817189217e-09,
+        "max_residual": 1.330532906074211e-15,
+        "max_vector": 4.1032630804099263e-07,
+        "net": 7.913119596283263e-05,
+        "size": 1024,
+        "static_ms": 58.42995482186476,
+        "steps": 27
+      }
+    },
+    "128": {
+      "displaced": {
+        "energy_per_atom": 1.8047406532180805e-09,
+        "max_residual": 4.5584412980415046e-14,
+        "max_vector": 4.276391595517088e-07,
+        "net": 1.0313217013736225e-05,
+        "size": 128,
+        "static_ms": 9.627236239612103,
+        "steps": 21
+      },
+      "replicated": {
+        "energy_per_atom": 1.9255518661035844e-09,
+        "max_residual": 1.3877787807814457e-15,
+        "max_vector": 4.1038722421224803e-07,
+        "net": 9.891983922780432e-06,
+        "size": 128,
+        "static_ms": 9.912690644462904,
+        "steps": 21
+      }
+    },
+    "256": {
+      "displaced": {
+        "energy_per_atom": 1.8346023959262918e-09,
+        "max_residual": 2.813721478034381e-14,
+        "max_vector": 4.269700446166309e-07,
+        "net": 1.9488477866690995e-05,
+        "size": 256,
+        "static_ms": 15.125434286892414,
+        "steps": 22
+      },
+      "replicated": {
+        "energy_per_atom": 1.9255518661035844e-09,
+        "max_residual": 7.147060721024445e-16,
+        "max_vector": 4.103872211002996e-07,
+        "net": 1.9783967788099887e-05,
+        "size": 256,
+        "static_ms": 15.297013459106287,
+        "steps": 22
+      }
+    },
+    "32": {
+      "displaced": {
+        "energy_per_atom": 1.4900554864046474e-09,
+        "max_residual": 3.089889455409889e-14,
+        "max_vector": 4.1235200252864456e-07,
+        "net": 2.1298723631022245e-06,
+        "size": 32,
+        "static_ms": 6.492608351012071,
+        "steps": 19
+      },
+      "replicated": {
+        "energy_per_atom": 1.9255518661035844e-09,
+        "max_residual": 3.0302149678362866e-14,
+        "max_vector": 4.103872222108764e-07,
+        "net": 2.472996010912795e-06,
+        "size": 32,
+        "static_ms": 6.494126096367836,
+        "steps": 19
+      }
+    },
+    "512": {
+      "displaced": {
+        "energy_per_atom": 1.8080754671245813e-09,
+        "max_residual": 4.567179967551738e-14,
+        "max_vector": 4.2511752199797114e-07,
+        "net": 3.857309262821719e-05,
+        "size": 512,
+        "static_ms": 28.07390782982111,
+        "steps": 23
+      },
+      "replicated": {
+        "energy_per_atom": 1.8065596426216264e-09,
+        "max_residual": 8.27463098040937e-16,
+        "max_vector": 4.104381005759867e-07,
+        "net": 3.956777397418305e-05,
+        "size": 512,
+        "static_ms": 28.071981233855087,
+        "steps": 23
+      }
+    },
+    "64": {
+      "displaced": {
+        "energy_per_atom": 1.9754224922508e-09,
+        "max_residual": 2.5818756854700808e-14,
+        "max_vector": 4.221098170407191e-07,
+        "net": 4.2874701305821445e-06,
+        "size": 64,
+        "static_ms": 7.512865091363589,
+        "steps": 20
+      },
+      "replicated": {
+        "energy_per_atom": 1.9255518661035844e-09,
+        "max_residual": 5.843416028827875e-15,
+        "max_vector": 4.103872097403743e-07,
+        "net": 4.945991992427261e-06,
+        "size": 64,
+        "static_ms": 7.636721742649873,
+        "steps": 20
+      }
+    },
+    "compressed": {
+      "energy_per_atom": 1.2657134599673252e-09,
+      "max_residual": 3.70085906364892e-14,
+      "max_vector": 3.704173257391154e-07,
+      "net": 1.6761136657831201e-06,
+      "size": 32,
+      "static_ms": 6.740844498078029,
+      "steps": 19
+    }
+  }
+}

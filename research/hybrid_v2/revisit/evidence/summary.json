@@ -1,0 +1,233 @@
+{
+  "anchored": {
+    "contact_misses": 1,
+    "scan": {
+      "ClCl": {
+        "maximum": 3602.702903285117,
+        "minimum": 187.61078323021547,
+        "reversals": 0
+      },
+      "MgCl": {
+        "maximum": 174.5691316785586,
+        "minimum": 13.383443488313581,
+        "reversals": 0
+      },
+      "MgMg": {
+        "maximum": 921.0214884195464,
+        "minimum": 86.57352211954131,
+        "reversals": 2
+      }
+    },
+    "speedup": 1.172328066387125
+  },
+  "angular": {
+    "contact_misses": 1,
+    "scan": {
+      "ClCl": {
+        "maximum": 3673.607116596497,
+        "minimum": 182.28557457080615,
+        "reversals": 0
+      },
+      "MgCl": {
+        "maximum": 176.15320965574267,
+        "minimum": 13.184426493268925,
+        "reversals": 0
+      },
+      "MgMg": {
+        "maximum": 1114.0462473697482,
+        "minimum": 38.3786190630476,
+        "reversals": 2
+      }
+    },
+    "speedup": 1.1541269818299986
+  },
+  "angular_control": {
+    "contact_misses": 0,
+    "scan": {
+      "ClCl": {
+        "maximum": 31410.590277786312,
+        "minimum": 2579.573656910295,
+        "reversals": 0
+      },
+      "MgCl": {
+        "maximum": 176.39662483771284,
+        "minimum": 13.190762578281543,
+        "reversals": 0
+      },
+      "MgMg": {
+        "maximum": 105.54362458751075,
+        "minimum": 13.058077271238636,
+        "reversals": 0
+      }
+    },
+    "speedup": 1.1129346315920603
+  },
+  "both": {
+    "contact_misses": 1,
+    "scan": {
+      "ClCl": {
+        "maximum": 3602.7028733736624,
+        "minimum": 187.61091302005252,
+        "reversals": 0
+      },
+      "MgCl": {
+        "maximum": 174.56913162020982,
+        "minimum": 13.38344345115492,
+        "reversals": 0
+      },
+      "MgMg": {
+        "maximum": 933.0480444796166,
+        "minimum": 87.10261485563022,
+        "reversals": 2
+      }
+    },
+    "speedup": 1.1007158121470715
+  },
+  "cl": {
+    "contact_misses": 2,
+    "scan": {
+      "ClCl": {
+        "maximum": 3601.7966376672593,
+        "minimum": 187.57350314147425,
+        "reversals": 0
+      },
+      "MgCl": {
+        "maximum": 174.599514896819,
+        "minimum": 13.385099439706174,
+        "reversals": 0
+      },
+      "MgMg": {
+        "maximum": 94.79873030174149,
+        "minimum": 21.762100470074987,
+        "reversals": 1
+      }
+    },
+    "speedup": 1.1598451585649847
+  },
+  "cl_angular": {
+    "contact_misses": 0,
+    "scan": {
+      "ClCl": {
+        "maximum": 3672.023419129273,
+        "minimum": 182.20388489529296,
+        "reversals": 0
+      },
+      "MgCl": {
+        "maximum": 176.17042485732364,
+        "minimum": 13.185913273033348,
+        "reversals": 0
+      },
+      "MgMg": {
+        "maximum": 104.550882978154,
+        "minimum": 13.736914254502377,
+        "reversals": 0
+      }
+    },
+    "speedup": 1.0957061572659577
+  },
+  "cl_margin": {
+    "contact_misses": 0,
+    "scan": {
+      "ClCl": {
+        "maximum": 3601.8158499794263,
+        "minimum": 187.5733630540044,
+        "reversals": 0
+      },
+      "MgCl": {
+        "maximum": 174.59951489681893,
+        "minimum": 13.385081405787883,
+        "reversals": 0
+      },
+      "MgMg": {
+        "maximum": 94.79873030174164,
+        "minimum": 21.762100470074877,
+        "reversals": 0
+      }
+    },
+    "speedup": 1.1189925399901457
+  },
+  "control": {
+    "contact_misses": 2,
+    "scan": {
+      "ClCl": {
+        "maximum": 31410.618731499177,
+        "minimum": 2579.034242875196,
+        "reversals": 0
+      },
+      "MgCl": {
+        "maximum": 174.60075185601394,
+        "minimum": 13.381220798086357,
+        "reversals": 0
+      },
+      "MgMg": {
+        "maximum": 95.92047485321108,
+        "minimum": 20.993255849959674,
+        "reversals": 1
+      }
+    },
+    "speedup": 1.1621917439289238
+  },
+  "cores": {
+    "contact_misses": 2,
+    "scan": {
+      "ClCl": {
+        "maximum": 5012.009520732343,
+        "minimum": 307.1602427484477,
+        "reversals": 0
+      },
+      "MgCl": {
+        "maximum": 174.65122264864505,
+        "minimum": 13.381554903766759,
+        "reversals": 0
+      },
+      "MgMg": {
+        "maximum": 1061.700077624074,
+        "minimum": 20.718207476123236,
+        "reversals": 8
+      }
+    },
+    "speedup": 1.1715135046650245
+  },
+  "distance": {
+    "contact_misses": 1,
+    "scan": {
+      "ClCl": {
+        "maximum": 3625.1908805354615,
+        "minimum": 187.08362114745205,
+        "reversals": 0
+      },
+      "MgCl": {
+        "maximum": 189.3922397154352,
+        "minimum": 13.777735715445353,
+        "reversals": 0
+      },
+      "MgMg": {
+        "maximum": 971.7385195138324,
+        "minimum": 88.03544329854243,
+        "reversals": 2
+      }
+    },
+    "speedup": 1.1530067860992759
+  },
+  "mg": {
+    "contact_misses": 1,
+    "scan": {
+      "ClCl": {
+        "maximum": 31410.62581786549,
+        "minimum": 2579.0295806584445,
+        "reversals": 0
+      },
+      "MgCl": {
+        "maximum": 174.56991708167092,
+        "minimum": 13.37952290875552,
+        "reversals": 0
+      },
+      "MgMg": {
+        "maximum": 945.7696497116829,
+        "minimum": 83.22212577955766,
+        "reversals": 2
+      }
+    },
+    "speedup": 1.1316357157657615
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "blocks": [
+    {
+      "end": 100,
+      "min_A": 1.9718965639078028,
+      "peak": 0.009046471034205675,
+      "rebuilds": 9,
+      "seconds": 4.979456186294556,
+      "thermo": "d05663a7a06ad82cacf09279080c6d8c0dd9895bf6a7bb58f1ea466fe8b118ec"
+    },
+    {
+      "end": 200,
+      "min_A": 1.9613807360129836,
+      "peak": 0.007269045509517014,
+      "rebuilds": 10,
+      "seconds": 5.369453445076942,
+      "thermo": "9c5fdc8da2baed4ed17af8e5fa7b0e8a2667531f2d08488f52c9619bffacf0f6"
+    },
+    {
+      "end": 300,
+      "min_A": 1.9613807360129836,
+      "peak": 0.007585605420246111,
+      "rebuilds": 10,
+      "seconds": 5.3304828107357025,
+      "thermo": "1d837d33d3bcf2ab5623b3e2b68ec232ff3a0af403b3a19099ba3edbd9da6a5a"
+    },
+    {
+      "end": 400,
+      "min_A": 1.9579555740788783,
+      "peak": 0.008678305675265582,
+      "rebuilds": 10,
+      "seconds": 5.038267659023404,
+      "thermo": "91fec102723d424b4a3b41bfd9135e900be454fff3d0b10e7acbe1bb609767ed"
+    },
+    {
+      "end": 500,
+      "min_A": 1.9579555740788783,
+      "peak": 0.009495281002950643,
+      "rebuilds": 10,
+      "seconds": 5.328903339803219,
+      "thermo": "06462d4dbb0f4b656b4c4a92007462127b447a2a3e40c7231e2f8a4c82795a11"
+    },
+    {
+      "end": 600,
+      "min_A": 1.9579555740788783,
+      "peak": 0.008163342568442053,
+      "rebuilds": 10,
+      "seconds": 5.0525426510721445,
+      "thermo": "d28e0f1ba4219b3e9fccd017df7b07ddcb31c6606128d6a1511c18bd11a5c2c7"
+    },
+    {
+      "end": 700,
+      "min_A": 1.9579555740788783,
+      "peak": 0.010045696307988313,
+      "rebuilds": 10,
+      "seconds": 5.328129114583135,
+      "thermo": "1d8ad0ffc3016ff23f7c86b66e3cadf2ac8b62cbe787a109659b889fc538bc2b"
+    },
+    {
+      "end": 800,
+      "min_A": 1.9579555740788783,
+      "peak": 0.006923811946298504,
+      "rebuilds": 10,
+      "seconds": 5.356095163151622,
+      "thermo": "12200031654cf3c2ef2cd1216e5669ce54761a02cde3f7aa3ec237fca341e5ad"
+    },
+    {
+      "end": 900,
+      "min_A": 1.957378433399187,
+      "peak": 0.008847446338222653,
+      "rebuilds": 10,
+      "seconds": 5.0747397020459175,
+      "thermo": "c9b415a8d01aedd8b125341dc9e7ab58431567939e124c7432dba22cb9c0b3fd"
+    },
+    {
+      "end": 1000,
+      "min_A": 1.957378433399187,
+      "peak": 0.008945429740947475,
+      "rebuilds": 10,
+      "seconds": 5.378383340314031,
+      "thermo": "37a90c61819e7ec72dce69f1f95fa60a8e7a215b474bb4c53a2573010b9c725f"
+    },
+    {
+      "end": 1100,
+      "min_A": 1.893048021098267,
+      "peak": 0.006598329036933137,
+      "rebuilds": 10,
+      "seconds": 5.398194011300802,
+      "thermo": "d3d3d2cad8d628bdc7cfbff3043cc0f7623af5b66618de1040e608bc6be2a2ea"
+    },
+    {
+      "end": 1200,
+      "min_A": 1.893048021098267,
+      "peak": 0.00873592263476534,
+      "rebuilds": 10,
+      "seconds": 5.080668028444052,
+      "thermo": "f2fc147dac47bea8a25364783b8250f16b610641702f94f9b571cd4454924f84"
+    },
+    {
+      "end": 1300,
+      "min_A": 1.893048021098267,
+      "peak": 0.006547112963180742,
+      "rebuilds": 10,
+      "seconds": 5.357228791341186,
+      "thermo": "55988c1039d67251a5ce2c4f9d39cf1abd77ae4b53c5782bc69c0c3787b2d40d"
+    },
+    {
+      "end": 1400,
+      "min_A": 1.893048021098267,
+      "peak": 0.008504129522653633,
+      "rebuilds": 10,
+      "seconds": 5.359724119305611,
+      "thermo": "4b0ecd2b30dc4637afd5d9d6ca1f389fb7378099aea95f91b6011ebcde29f59e"
+    },
+    {
+      "end": 1500,
+      "min_A": 1.893048021098267,
+      "peak": 0.008543859944865062,
+      "rebuilds": 10,
+      "seconds": 5.097054781392217,
+      "thermo": "726b5cceccd8346df86e227fb7f41eac0b3134f8b103a6ec9e93528ceba3abd9"
+    },
+    {
+      "end": 1600,
+      "min_A": 1.893048021098267,
+      "peak": 0.009394949699981225,
+      "rebuilds": 10,
+      "seconds": 5.345568727701902,
+      "thermo": "8075ef7a028e815b9cf0e74678b62d36c3516259e5e1093a9e4558d937c617f1"
+    },
+    {
+      "end": 1700,
+      "min_A": 1.893048021098267,
+      "peak": 0.007202599214532294,
+      "rebuilds": 11,
+      "seconds": 5.112792182713747,
+      "thermo": "b2954015692456561a87b6687a47120d9c73980d9ec41754511dd9e0c6daa914"
+    },
+    {
+      "end": 1800,
+      "min_A": 1.893048021098267,
+      "peak": 0.008031343201153618,
+      "rebuilds": 9,
+      "seconds": 5.283774023875594,
+      "thermo": "468e5cc0315d18b450a9dbc222d209d35e9782272ad49a9f8630839cb1137521"
+    },
+    {
+      "end": 1900,
+      "min_A": 1.893048021098267,
+      "peak": 0.007996883917134786,
+      "rebuilds": 10,
+      "seconds": 5.377640901133418,
+      "thermo": "0cbc91d1934ba110b588909af677e43bb89074b3522e4e06b8d9ad4fee38cb6c"
+    },
+    {
+      "end": 2000,
+      "min_A": 1.893048021098267,
+      "peak": 0.007248309314533685,
+      "rebuilds": 10,
+      "seconds": 5.078053383156657,
+      "thermo": "da885c0a1f05abc5d6b05c50e8e106730556ec12dea44efdcc459c668a8e3194"
+    }
+  ],
+  "checks": [
+    {
+      "double": [
+        1.4686036908055182e-06,
+        5.784536265838739e-05
+      ],
+      "numerical_pass": false,
+      "single": [
+        0.0,
+        1.051287895405964e-05
+      ]
+    },
+    {
+      "double": [
+        3.5380693083434758e-06,
+        7.898720934913478e-05
+      ],
+      "numerical_pass": false,
+      "single": [
+        1.9073486328125e-06,
+        1.2612976962938312e-05
+      ]
+    }
+  ],
+  "identity": {
+    "arm": "mpa32",
+    "code": "eecf69534a7d76ca87bb126c453fbac79eb874cb01b88463a48396312663a4e0",
+    "engine": "286cc4f34d6e8973b5710bec72604751e5591bb1d48a50de109e1a6132a65ae0",
+    "freeze": "46fcc94cc1f52de31022e441da1c6ed32e486efc28e5962873e004ed29a4d4ba",
+    "geometry": "5d8d8ad1c1fa8316878ba10bc80314a5ebdb81e787da57e8ee04f6652cb7bf56",
+    "gpu": 1,
+    "input": "c1315a285a5e4f3a9a3c7a3de42e8fc421233e78d53e1d69c979b1093f4316bc",
+    "model": "75428afe3a1d7d8062e19bcaabd5c433623cabf308242ec9fb493e38604fb638",
+    "name": "NVIDIA RTX A6000",
+    "precision": "float32",
+    "size": 1024,
+    "steps": 2000,
+    "torch": "2.11.0+cu126"
+  },
+  "min_A": 1.893048021098267,
+  "ms_step": 52.36357618123293,
+  "numerical_pass": false,
+  "peak_meV_atom": 0.010045696307988313,
+  "stable": true,
+  "steps": 2000
+}

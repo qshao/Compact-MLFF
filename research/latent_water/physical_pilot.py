@@ -6,7 +6,7 @@ import numpy as np
 import torch
 from compact_mlff.data.split import sha256
 from compact_mlff.latent.experiment import save
-from compact_mlff.study.storage import read, write
+from compact_mlff.study.storage import write
 
 from bond_fit import check
 from capacity_tails import summary

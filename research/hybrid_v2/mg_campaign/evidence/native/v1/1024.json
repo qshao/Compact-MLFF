@@ -1,0 +1,122 @@
+[
+  {
+    "capacity": 108685,
+    "native_ms": 2.3347120732069016,
+    "python_ms": 44.10987347364426,
+    "snapshot": "75c9963e4ba39097f4a25e7d0833470fca53e8a57164ce715a45cddd0fb45106"
+  },
+  {
+    "capacity": 108485,
+    "native_ms": 2.111785113811493,
+    "python_ms": 40.20749032497406,
+    "snapshot": "9080b4a9b7f3fb6677f735f19ccbd546cb18af961f3483a8197c757a2669b056"
+  },
+  {
+    "capacity": 108375,
+    "native_ms": 2.101091668009758,
+    "python_ms": 39.616428315639496,
+    "snapshot": "d0ff7c3d044f094731d3846dd3ae4e20b44f09b9d4c2df33686d362f5d174959"
+  },
+  {
+    "capacity": 108154,
+    "native_ms": 2.126520499587059,
+    "python_ms": 39.11164961755276,
+    "snapshot": "ba04bc5ac99ca7600c862e34b4b4817ca427cf6c4696b1721fde4053157e239a"
+  },
+  {
+    "capacity": 108306,
+    "native_ms": 2.1033715456724167,
+    "python_ms": 300.8748907595873,
+    "snapshot": "72d007cea3911264a6dd010629a4f1a70fc1084781a2ae93edd2b50515421cea"
+  },
+  {
+    "capacity": 108204,
+    "native_ms": 2.0910128951072693,
+    "python_ms": 38.95594738423824,
+    "snapshot": "68348402aaabfa7b5ecadaed1a2981d9b6c25d4faa25a38311c215116d5d0649"
+  },
+  {
+    "capacity": 108186,
+    "native_ms": 1.8491949886083603,
+    "python_ms": 39.39713165163994,
+    "snapshot": "34f166dfaccdc4fff8437cb20d0f7a536366ab05715b6727d4ec42aa5949ae93"
+  },
+  {
+    "capacity": 108046,
+    "native_ms": 1.8009413033723831,
+    "python_ms": 34.37923453748226,
+    "snapshot": "7ad5f3263ee6aa9396e11d869618b72477ef0eb0dbe24d5f7c090a3708cce847"
+  },
+  {
+    "capacity": 108145,
+    "native_ms": 1.7854440957307816,
+    "python_ms": 34.50932539999485,
+    "snapshot": "439741d5a5b8d7bb2b0ef9ed68292206acacd982c2ad3f29d1177a742d83a786"
+  },
+  {
+    "capacity": 108158,
+    "native_ms": 1.798255369067192,
+    "python_ms": 34.179819747805595,
+    "snapshot": "bf5c401a4a5494c138144d51ddb63c64fd56b4673a5fe038ce6cf9ba0e569e90"
+  },
+  {
+    "capacity": 107726,
+    "native_ms": 1.7482563853263855,
+    "python_ms": 33.93855132162571,
+    "snapshot": "a18ecc0cc848750759b3a29b699fbea6a44bd1a6009bb65ee251113cd96180e5"
+  },
+  {
+    "capacity": 107738,
+    "native_ms": 1.8817558884620667,
+    "python_ms": 34.41239893436432,
+    "snapshot": "d3ac67b285d83ef6bb4628731f638907d5b592f6977c57328a296e7a39b00a7c"
+  },
+  {
+    "capacity": 107577,
+    "native_ms": 2.906469628214836,
+    "python_ms": 253.93925048410892,
+    "snapshot": "0a17ffcfc8c7dc71beb2dcda5d3aa0ec00cd34e327f3d90d4a03b6ff21c5e988"
+  },
+  {
+    "capacity": 107804,
+    "native_ms": 2.018911764025688,
+    "python_ms": 38.98494690656662,
+    "snapshot": "0ca47fe918e3e7776edd79da2a24a1cdd281249d5850e13b6e68762c3b9cd131"
+  },
+  {
+    "capacity": 107537,
+    "native_ms": 2.0051468163728714,
+    "python_ms": 39.65737298130989,
+    "snapshot": "5e3e70675c92bfa9f1d5ac67554e6d20aea1890fe77d802cdc3243a95aa23413"
+  },
+  {
+    "capacity": 107671,
+    "native_ms": 4.232235252857208,
+    "python_ms": 45.989057049155235,
+    "snapshot": "cb165adbd714eedd6005eb5417fea536904a13de94ff1e8f76907818f45e6f76"
+  },
+  {
+    "capacity": 107864,
+    "native_ms": 2.4940669536590576,
+    "python_ms": 45.90963199734688,
+    "snapshot": "16a6d12a96f72d16cf74deac308862fdf3954801b5812e5e3f0dd903cac09099"
+  },
+  {
+    "capacity": 107850,
+    "native_ms": 1.8412023782730103,
+    "python_ms": 35.63905134797096,
+    "snapshot": "699d613a20e4cf38bed0ad3ae6cb62ac972cd2be7627f7e337e5be06120815dd"
+  },
+  {
+    "capacity": 107666,
+    "native_ms": 1.8689986318349838,
+    "python_ms": 35.5849526822567,
+    "snapshot": "d2f04af04737e52dcac47dd09c720e7a4a1db9be56e01bdc213d54ae7e70c783"
+  },
+  {
+    "capacity": 107742,
+    "native_ms": 2.470770850777626,
+    "python_ms": 35.40676459670067,
+    "snapshot": "7e71265cb73a9a66614f45ceab73165a70dce645a177141454383bcfa577b389"
+  }
+]

@@ -1,0 +1,63 @@
+{
+  "blocks": [
+    {
+      "E_eV_atom": -5.7235054143269855,
+      "anion_exchange_per_cation_atom": 0.625,
+      "contacts_3.5A_per_cation_atom": 1.8216750000000002,
+      "fragment_msd_A2": {
+        "-1": 1.3328082168693176,
+        "1": 1.8161152509737806
+      },
+      "hb_frames": 0,
+      "hb_identities": 0,
+      "hb_intermittent_fs": {},
+      "temperature_K": 401.1775753132276,
+      "torsion_cosine_memory": 0.5316078391653184,
+      "torsion_hist_30deg": [
+        0,
+        30,
+        137,
+        33,
+        39,
+        538,
+        552,
+        95,
+        35,
+        109,
+        30,
+        2
+      ]
+    },
+    {
+      "E_eV_atom": -5.723686091105143,
+      "anion_exchange_per_cation_atom": 0.52,
+      "contacts_3.5A_per_cation_atom": 1.8069499999999998,
+      "fragment_msd_A2": {
+        "-1": 1.1519176634810329,
+        "1": 0.35613924796730545
+      },
+      "hb_frames": 0,
+      "hb_identities": 0,
+      "hb_intermittent_fs": {},
+      "temperature_K": 400.012717914588,
+      "torsion_cosine_memory": 0.6217618816120356,
+      "torsion_hist_30deg": [
+        0,
+        26,
+        145,
+        29,
+        71,
+        605,
+        610,
+        87,
+        19,
+        8,
+        0,
+        0
+      ]
+    }
+  ],
+  "name": "bmim-bf4",
+  "passed": true,
+  "seed": 9504
+}

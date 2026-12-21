@@ -1,0 +1,9 @@
+{
+  "checks": "81437879bde0cfd223bead2bb061eb7833d417611e6f99b9fee49e7e7378facf",
+  "engine": "4ca65c981a8a06c68675216a7eccaa9493c88eac1dc035fccc8e128c241fe850",
+  "gpu": 1,
+  "mpa": "75428afe3a1d7d8062e19bcaabd5c433623cabf308242ec9fb493e38604fb638",
+  "sampler": "ff4faf07df0fe5b2da7ae5ee13a15f505615b20adc9db30c5de1f4e271779897",
+  "screen": "9d1db645b75b6dfcad349ddd19d84c084266e4da2ce9d1f84f7d9103a00c5dcb",
+  "seed": 9792
+}

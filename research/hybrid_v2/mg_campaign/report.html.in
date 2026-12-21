@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MgCl₂ • Coverage and scaling</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1060px;padding:3rem 1rem 5rem;background:#f7f7f2;color:#172d36;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}h1,h2,p{margin:0 0 .65rem}h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.15;letter-spacing:-.045em}h2{font-size:1.45rem;letter-spacing:-.025em}p{max-width:82ch}header{padding:1.5rem 0}.kicker{color:#006755;font-size:.8rem;letter-spacing:.13em;font-weight:720;text-transform:uppercase}section{background:white;border:1px solid #d6dfdd;padding:clamp(1rem,3vw,2rem);margin-bottom:1.3rem;border-radius:13px}.row{display:flex;align-items:flex-end;flex-wrap:wrap;gap:.8rem;margin:1em 0}label,small{font-size:.86rem;color:#395560}select{display:block;border:1px solid #819594;border-radius:6px;padding:.42rem;margin-top:.25rem;background:white;color:#15343c;font:inherit}table{border-collapse:collapse;white-space:nowrap;width:100%;font-size:.88rem}td,th{padding:.48rem;border-bottom:1px solid #dce4e3;text-align:right}td:first-child,th:first-child{text-align:left}th{font-weight:600;color:#395560}.scroll{overflow-x:auto;margin:.8rem 0}.bar{height:.75rem;background:#e3ecea;border-radius:3px;overflow:hidden}.bar span{display:block;height:100%;background:#327669}.above span{background:#bd5a2d}.highlight{background:#ebf5ef;font-weight:bold}.muted{color:#536970}.chart{display:block;width:100%;max-width:880px;margin:auto}.chip{font-size:.8em;border:1px solid currentColor;padding:.04rem .36rem;border-radius:4px;color:#03634c}.stat{font-size:1.15rem;font-weight:600;color:#035e52}.coral{color:#a94422}a{color:#005e55}svg text{font-size:14px;fill:#395560}
+</style></head><body>
+<header>
+<p class="kicker">Compact MLFF &nbsp; / &nbsp; MgCl₂ &nbsp; / &nbsp; 21 December 2026</p>
+<h1>How close contacts change the fit</h1>
+<p>Eight compressed training frames, eight matched controls and a prospective test on three new melts. Each 96-ion cell contains 32 formula units.</p>
+</header>
+<section>
+<h2>Which errors improved?</h2>
+<p>The primary model was fixed before the new melts were sampled. Switch between the development folds, the independent pilot and individual seeds. Each seed contributes four routine and four compressed structures.</p>
+<div class="row">
+<label>Data<select id="dataset"><option value="independent">Independent pilot</option><option value="development">Development folds</option><option>9791</option><option>9792</option><option>9793</option></select></label>
+<label>Geometries<select id="stratum"><option value="targeted">Compressed</option><option value="ordinary">Ordinary</option></select></label>
+<label>Observable<select id="metric"><option value="max">Worst atomic force error</option><option value="p95">Atomic P95</option><option value="p75">Atomic P75</option><option value="force_rmse">Component RMSE</option><option value="energy_meV_atom">Energy RMSE</option><option value="pair_change_rmse">Pair-change RMSE</option></select></label>
+</div>
+<p id="headline" class="stat" aria-live="polite"></p>
+<div class="scroll"><table><thead><tr><th>Representation</th><th>Added labels</th><th id="unit">eV/Å</th><th style="width:38%">Relative magnitude</th></tr></thead><tbody id="errors"></tbody></table></div>
+<small id="limit"></small>
+<p class="muted">The same model can perform differently across melts. The frozen comparison tests coverage at one state point. It does not select a new model from the independent data.</p>
+</section>
+<section>
+<h2>Full LAMMPS step time</h2>
+<p>Two thousand NVE steps per run on one RTX A6000. Each step includes neighbor handling, force evaluation, transfers, integration and energy logging. The hybrid variants share weights. Coarse uses a smaller mesh only inside the mixed-precision solver.</p>
+<div class="row"><label>Performance measure<select id="measure"><option value="ms_step">ms per step</option><option value="ns_day">ns per day</option><option value="speedup">Speed vs MACE FP64</option><option value="ratio32">Speed vs MACE FP32</option><option value="peak_meV_atom">Peak energy deviation in meV/atom</option><option value="gpu_GiB">Peak PyTorch allocation in GiB</option></select></label></div>
+<div class="scroll"><table><thead><tr><th>MgCl₂ units</th><th>Ions</th><th>FP64</th><th>Mixed</th><th>Coarse</th><th>MACE FP64</th><th>MACE FP32</th></tr></thead><tbody id="speed"></tbody></table></div>
+<small>One trajectory per size and implementation. MACE FP32 is a separate precision sensitivity check. Timing ratios apply to this workstation and callback. They do not compare DFT accuracy between force fields.</small>
+</section>
+<section>
+<h2>Liquid structure</h2>
+<p>Three paired 12 ps continuations at 1150 K. Each curve averages the last 10 ps. Shading shows the range across the three trajectory means.</p>
+<div class="row"><label>Pair<select id="pair"></select></label><span class="stat">Hybrid</span><span class="stat coral">MACE-MPA-0</span></div>
+<svg id="rdf" class="chart" role="img" aria-label="Partial radial distribution versus distance" viewBox="0 0 780 320"></svg>
+<p id="coord"></p>
+<small>Coordination uses a 3.15 Å Mg–Cl cutoff. MACE provides a model comparison. These cells and durations cannot establish experimental accuracy, conductivity or diffusion coefficients.</small>
+</section>
+<footer><a href="README.md">Methods and limitations</a> &nbsp; · &nbsp; <a href="evidence/manifest.json">Evidence manifest</a></footer>
+<script>
+"use strict";
+const study=__STUDY__;
+const el=id=>document.getElementById(id);
+function errors(){
+ const d=study.sets[el("dataset").value],m=el("metric").value,s=el("stratum").value,paired=m==="pair_change_rmse";
+ el("stratum").disabled=paired;
+ const get=k=>paired?d[k][m]:d[k][s][m],limit=({max:.8,p95:.35,force_rmse:.10,energy_meV_atom:5})[m],unit=m==="energy_meV_atom"?"meV/atom":"eV/Å";
+ const top=Math.max(...Object.keys(d).map(get),1e-12);
+ el("unit").textContent=unit;
+ el("headline").textContent="Fixed comparator "+get(study.reference).toFixed(4)+"  ·  Frozen primary "+get(study.primary).toFixed(4)+" "+unit;
+ el("limit").textContent=limit?"Orange bars exceed the "+limit+" "+unit+" engineering limit for this observable.":"No threshold was set for this observable.";
+ let html="";
+ for(const mode of ["cl_margin","cl_angular","control","both"])for(const arm of ["none","ordinary","targeted","combined"]){
+ const k=mode+"-"+arm,v=get(k);
+ html+='<tr class="'+(k===study.primary?"highlight":"")+'"><td>'+mode+(k===study.primary?' <span class="chip">Primary</span>':k===study.reference?' <span class="chip">Comparator</span>':'')+'</td><td>'+arm+'</td><td>'+v.toFixed(4)+'</td><td><div class="bar '+(v>limit?"above":"")+'"><span style="width:'+100*v/top+'%"></span></div></td></tr>';
+ }
+ el("errors").innerHTML=html;
+}
+function timings(){
+ const m=el("measure").value;
+ el("speed").innerHTML=Object.entries(study.md).map(([n,r])=>"<tr><td>"+n+"</td><td>"+3*n+"</td>"+["hybrid","mixed","coarse","mpa","mpa32"].map(k=>"<td>"+(m==="speedup"?r.speedup[k].toFixed(2)+"×":m==="ratio32"?(r.mpa32.ms_step/r[k].ms_step).toFixed(2)+"×":r[k][m]===undefined?"—":r[k][m].toFixed(m==="ms_step"?2:4))+"</td>").join("")+"</tr>").join("");
+}
+const liquid=study.liquid;
+for(const k of Object.keys(liquid.partials))el("pair").add(new Option(k,k));
+el("pair").value="Cl-Mg";
+function rdf(){
+ const r=liquid.partials[el("pair").value],t=liquid.centers_A;
+ const upper=Math.ceil(Math.max(...r.hybrid.max,...r.mpa.max));
+ const x=d=>52+700*d/7.4,y=g=>270-248*g/upper;
+ let svg='<text x="10" y="16">g(r)</text><text x="358" y="314">Distance (Å)</text>';
+ for(let v=0;v<=upper;v+=Math.ceil(upper/6))svg+='<path stroke="#dce4e3" d="M52 '+y(v)+'H752"/><text x="30" y="'+(y(v)+5)+'">'+v+'</text>';
+ for(let v=0;v<=7;v++)svg+='<text x="'+(x(v)-4)+'" y="290">'+v+'</text>';
+ for(const [key,color] of [["hybrid","#03634c"],["mpa","#b54522"]]){
+ const coords=arr=>arr.map((p,i)=>x(t[i])+","+y(p));
+ svg+='<polygon fill="'+color+'" opacity=".15" points="'+coords(r[key].min).concat(coords(r[key].max).reverse()).join(" ")+'"/><polyline fill="none" stroke-width="2.5" stroke="'+color+'" points="'+coords(r[key].mean).join(" ")+'"/>';
+ }
+ el("rdf").innerHTML=svg;
+ const c=liquid.summary.coordination;el("coord").textContent="Mean Mg coordination was "+c.hybrid.toFixed(2)+" for the hybrid and "+c.mpa.toFixed(2)+" for MACE-MPA-0.";
+}
+for(const id of ["dataset","metric","stratum"])el(id).onchange=errors;
+el("measure").onchange=timings;el("pair").onchange=rdf;
+errors();timings();rdf();
+</script>
+</body></html>

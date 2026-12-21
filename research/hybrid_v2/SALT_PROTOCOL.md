@@ -1,0 +1,7 @@
+# Hybrid V2 inorganic replay
+
+Recheck all 24 NaCl pilot fits. Extend the comparison to the MS3 and MS4 development bundles only, excluding 50% LiCl and all blind evaluations. No new sampling. Preserve the previous [gates](../molten_salt/TRANSFER_PROTOCOL.md). Report energy per atom, force components, atomic vector tails and Mg response. Accuracy requires ≤5 meV/atom, ≤0.10 eV/Å component RMSE, ≤0.35 P95 and ≤0.8 maximum per composition. No deployment without independent dynamics and confirmation.
+
+- MS3 uses radial and angular bases with local, formal and neutral adaptive PME (amplitude ±0.075 or zero). Compare normalized ridge 0.001, 0.01 and 0.1. Hold out each training composition in turn. Estimate both endmember energy origins within each fit. Retain the original pooled formal ridge 0.01 control.
+- MS4 uses both bases with local, formal, adaptive and formal plus induction. Compare independent dipoles (−½ α E², ignoring dipole coupling), two and three iterations of the existing variational solver. Keep MS4 polarizabilities, Gaussian kernel, reciprocal limit 10 and paired training folds. Require ≥10% reduction in central paired vector RMSE versus the better angular formal/adaptive control and ≤2× CPU step cost for induction. Static CPU timings are exploratory only.
+- Rank each family by mean grouped component MSE plus 16 times energy-per-atom MSE. Freeze all choices before development scoring. Previously inspected validation sets provide retrospective diagnostics only.

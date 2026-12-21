@@ -1,0 +1,19 @@
+{
+  "code": "1194af775d3c8774c65bbf9e3ac09b1506577a18ef60fb61cf1cd01a6da6f15a",
+  "design": "97f44ac9b6b68fee12b74829b0ac7ae388e6a898db98cd495b7aeae7a52c7da3",
+  "labels": "9393d9cc88a72428cdc855b09e18fe76b2455c759786ff60bbaf982c75f7308a",
+  "modes": [
+    "control",
+    "cl_angular",
+    "anchored",
+    "cl_margin",
+    "mg",
+    "cl",
+    "both",
+    "angular",
+    "distance",
+    "cores",
+    "angular_control"
+  ],
+  "previous": "c4ab170e12bd241de5c4994a583e147334cf8f5aa66d096710340f3d2992f798"
+}

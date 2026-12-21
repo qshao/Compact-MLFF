@@ -1,0 +1,54 @@
+{
+  "7402-13150": [
+    {
+      "predicted_change_eV": 0.6460919850360369,
+      "predicted_eV_A": 0.2610234968863318,
+      "qe_change_eV": 0.8743503359146416,
+      "qe_eV_A": 2.625262055866068,
+      "r_A": 2.1,
+      "receipt": "4b31751fdd11f5f718918f47a9bade1c28823f368f3351b4ad28502a5b17d10d"
+    },
+    {
+      "predicted_change_eV": 0.5185042887169402,
+      "predicted_eV_A": -1.3033785078137106,
+      "qe_change_eV": 1.4557633216900285,
+      "qe_eV_A": 3.9639231719229766,
+      "r_A": 1.92,
+      "receipt": "8416925907f46b8628e9dab1dfb7a7ce2bcfb92f48e5bd15e9518fca66919f89"
+    },
+    {
+      "predicted_change_eV": 0.4331503339926712,
+      "predicted_eV_A": 0.04565354479986891,
+      "qe_change_eV": 1.9081200608343352,
+      "qe_eV_A": 5.156933774007826,
+      "r_A": 1.82,
+      "receipt": "0872b467be2200f9cec2fa3331e24c6df2537e52e3529991ebfeb3994092d687"
+    }
+  ],
+  "7403-16750": [
+    {
+      "predicted_change_eV": 0.6909411865781294,
+      "predicted_eV_A": 0.2170850279485548,
+      "qe_change_eV": 0.9069731116323965,
+      "qe_eV_A": 2.355329323934492,
+      "r_A": 2.1,
+      "receipt": "8b8889dff3755f10bc3bc7e9685bcbae269a34ace0447f8ea978627eeda2db20"
+    },
+    {
+      "predicted_change_eV": 0.5609194407879841,
+      "predicted_eV_A": -1.301413067569507,
+      "qe_change_eV": 1.4329773251811275,
+      "qe_eV_A": 3.6213075316741983,
+      "r_A": 1.92,
+      "receipt": "d19994bfbce5939bc162b695bc7b251a58a49b99f1413aadf04f151b6514ad54"
+    },
+    {
+      "predicted_change_eV": 0.4749604689422995,
+      "predicted_eV_A": 0.025059521162932523,
+      "qe_change_eV": 1.8494844266679138,
+      "qe_eV_A": 4.783640562944533,
+      "r_A": 1.82,
+      "receipt": "96f60cc793ed798915447e1b87ff875b32e8ff41ea19694578e91033f0f352d0"
+    }
+  ]
+}

@@ -50,3 +50,7 @@ SOFTWARE.
 The optional inference library builds locally using CMake, OpenMP and OpenSSL libcrypto. The CUDA option also needs the NVIDIA toolkit and Thrust. The LAMMPS pair plugin and callback use a separately installed LAMMPS library. The plugin also requires matching MPI libraries. Review the terms of linked components before distributing a compiled runtime or executable. The portable archives contain the source files only.
 
 NVIDIA cuPotential and the nv-openmm-plugin wheel are separately licensed optional dependencies. Review [the component licenses](https://github.com/NVIDIA/cuPotential/blob/main/LICENSE) before use or redistribution. No NVIDIA plugin or runtime binaries are included in the portable release.
+
+## Salt research files
+
+The source repository includes project-generated geometries, numeric DFT results, fitted compact coefficients and performance records. The optional MACE-MPA-0 reference, LAMMPS installation, Quantum ESPRESSO executable, NVIDIA software and pseudopotential files must be obtained separately under their respective terms. See the [study guide](docs/v1/IONIC.md).

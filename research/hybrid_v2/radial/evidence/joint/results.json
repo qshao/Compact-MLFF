@@ -1,0 +1,518 @@
+{
+  "dense": {
+    "all": {
+      "energy_meV_atom": 2.0032691262721274,
+      "force_rmse": 0.04985924113212706,
+      "interaction_rmse": 0.0010625206956381846,
+      "max": 0.40797594764566186,
+      "neighbor": {
+        "atomic_change_rmse": 0.0016365740475163747,
+        "energy_change_meV_cell": 2.8315550662970184,
+        "pair_change_max": 0.00410940126611925,
+        "pair_change_rmse": 0.00217405955883453
+      },
+      "p95": 0.1487011440249037,
+      "pair_rmse": 0.16713104972990467,
+      "radial": {
+        "atomic_change_rmse": 0.01862754719980406,
+        "energy_change_meV_cell": 9.963874110360813,
+        "pair_change_max": 0.24474392199617498,
+        "pair_change_rmse": 0.127750811405073
+      }
+    },
+    "archive_energy_meV_atom": 1.4101929128783415,
+    "archive_max": 0.5722816709115368,
+    "archive_p95": 0.1385462442681202,
+    "archive_rmse": 0.04623414830609603,
+    "folds": [
+      {
+        "contact_min": 12.127366115178695,
+        "held": [
+          9201,
+          9205,
+          9209,
+          9400
+        ],
+        "metrics": {
+          "energy_meV_atom": 3.2154907815870217,
+          "force_rmse": 0.050873696188475155,
+          "interaction_rmse": 0.0009306411734673684,
+          "max": 0.2797765173664652,
+          "neighbor": {
+            "atomic_change_rmse": 0.0016283745679152133,
+            "energy_change_meV_cell": 4.532019842330745,
+            "pair_change_max": 0.0018274213945057433,
+            "pair_change_rmse": 0.001439389404911498
+          },
+          "p95": 0.15568358542226363,
+          "pair_rmse": 0.021236393145304462,
+          "radial": {
+            "atomic_change_rmse": 0.0023881158741097227,
+            "energy_change_meV_cell": 1.475209918055272,
+            "pair_change_max": 0.004087643801486549,
+            "pair_change_rmse": 0.0036520882684535037
+          }
+        },
+        "misses": 0,
+        "model": "8cf188f6c377122bef8ae1099e6e518e740a040065c28feb641b52684c8bf9eb",
+        "order_min": 0.5374872323459243
+      },
+      {
+        "contact_min": 11.690193815286245,
+        "held": [
+          9202,
+          9206,
+          9210
+        ],
+        "metrics": {
+          "energy_meV_atom": 2.052462917124631,
+          "force_rmse": 0.053871105528560156,
+          "interaction_rmse": 6.357270018107763e-05,
+          "max": 0.20448408683977637,
+          "neighbor": {
+            "atomic_change_rmse": 0.0014905427265398724,
+            "energy_change_meV_cell": 2.1193256164508307,
+            "pair_change_max": 0.001540134165490866,
+            "pair_change_rmse": 0.0015086827049698083
+          },
+          "p95": 0.16156882248818902,
+          "pair_rmse": 0.017835659707008497,
+          "radial": {
+            "atomic_change_rmse": 0.002472166584706774,
+            "energy_change_meV_cell": 1.144190041679561,
+            "pair_change_max": 0.00021778815573187185,
+            "pair_change_rmse": 0.000188698287628464
+          }
+        },
+        "misses": 0,
+        "model": "9b47de504af2a4e29ee7632615c9e5a04029568e0efcfe6da2ac4f2d4d9a31d2",
+        "order_min": 0.5664372912980635
+      },
+      {
+        "contact_min": 9.483098261614995,
+        "held": [
+          9203,
+          9207,
+          9211
+        ],
+        "metrics": {
+          "energy_meV_atom": 0.6146775840310476,
+          "force_rmse": 0.05030706262873093,
+          "interaction_rmse": 0.0018460488251019203,
+          "max": 0.40797594764566186,
+          "neighbor": {
+            "atomic_change_rmse": 0.001963187373324675,
+            "energy_change_meV_cell": 1.028884367091709,
+            "pair_change_max": 0.00410940126611925,
+            "pair_change_rmse": 0.003317374190398304
+          },
+          "p95": 0.13738937416018387,
+          "pair_rmse": 0.2923541465768342,
+          "radial": {
+            "atomic_change_rmse": 0.03534523042448399,
+            "energy_change_meV_cell": 16.65219750867862,
+            "pair_change_max": 0.24474392199617498,
+            "pair_change_rmse": 0.2438226447083007
+          }
+        },
+        "misses": 0,
+        "model": "b68b6fa1869a7276804b5be876bc2cd5abf2497b0d0214c7a37ae5ffeb163217",
+        "order_min": 9.483098261614995
+      },
+      {
+        "contact_min": 11.954256665614531,
+        "held": [
+          9204,
+          9208,
+          9212
+        ],
+        "metrics": {
+          "energy_meV_atom": 1.059497637631753,
+          "force_rmse": 0.04384912975201184,
+          "interaction_rmse": 0.0004876168249933477,
+          "max": 0.2138792688319557,
+          "neighbor": {
+            "atomic_change_rmse": 0.001409280822320771,
+            "energy_change_meV_cell": 2.4457040731084474,
+            "pair_change_max": 0.002112968768664042,
+            "pair_change_rmse": 0.0018849941588959555
+          },
+          "p95": 0.1382232948821246,
+          "pair_rmse": 0.15965935288483504,
+          "radial": {
+            "atomic_change_rmse": 0.011262417143452306,
+            "energy_change_meV_cell": 10.785826446157202,
+            "pair_change_max": 0.07652070129468964,
+            "pair_change_rmse": 0.07627728253093148
+          }
+        },
+        "misses": 0,
+        "model": "aabecd74f4934556c48d449371dd1dc7ed34c7431a6efd4745df85ce2f783fb6",
+        "order_min": 10.590820292967154
+      }
+    ],
+    "model": "651694b87bd82db5eb769656c50e6f4b3e5b595ab234853d61d0597fe3c37a51",
+    "predicted_pair": [
+      5.039397195835051,
+      5.107619400730882,
+      3.3655299458661476,
+      3.4382348058624568,
+      5.875254885758262,
+      5.904013725834072,
+      4.1611642290915505,
+      4.188735081907177,
+      6.941207682006843,
+      6.9908635237844425,
+      4.598071028877812,
+      4.654203997244056,
+      4.730866827872931,
+      4.805309952541763,
+      3.0566181310125136,
+      3.1407317863351394
+    ]
+  },
+  "environment": {
+    "all": {
+      "energy_meV_atom": 1.817405956296964,
+      "force_rmse": 0.04894742628955294,
+      "interaction_rmse": 0.0007840360733238137,
+      "max": 0.2833255143948598,
+      "neighbor": {
+        "atomic_change_rmse": 0.0016978559844246625,
+        "energy_change_meV_cell": 2.532686872517631,
+        "pair_change_max": 0.0045819007973914305,
+        "pair_change_rmse": 0.0022467879325090514
+      },
+      "p95": 0.14802275762111577,
+      "pair_rmse": 0.11527719211072619,
+      "radial": {
+        "atomic_change_rmse": 0.012691825361524732,
+        "energy_change_meV_cell": 6.866338614614905,
+        "pair_change_max": 0.16059066510868902,
+        "pair_change_rmse": 0.08584391686518397
+      }
+    },
+    "archive_energy_meV_atom": 1.4432212595483536,
+    "archive_max": 0.5242082067639067,
+    "archive_p95": 0.1403000004065189,
+    "archive_rmse": 0.04702060582122999,
+    "folds": [
+      {
+        "contact_min": 12.178245882162104,
+        "held": [
+          9201,
+          9205,
+          9209,
+          9400
+        ],
+        "metrics": {
+          "energy_meV_atom": 2.387799898450037,
+          "force_rmse": 0.049394483351438784,
+          "interaction_rmse": 0.0005474459106702741,
+          "max": 0.26974507796641445,
+          "neighbor": {
+            "atomic_change_rmse": 0.0016402854126593516,
+            "energy_change_meV_cell": 4.190410450379112,
+            "pair_change_max": 0.0015608559278813975,
+            "pair_change_rmse": 0.0013159162379472239
+          },
+          "p95": 0.1583558466742823,
+          "pair_rmse": 0.014289417417561649,
+          "radial": {
+            "atomic_change_rmse": 0.0025741503080991025,
+            "energy_change_meV_cell": 0.959922932709834,
+            "pair_change_max": 0.010287912686951912,
+            "pair_change_rmse": 0.010017929937721479
+          }
+        },
+        "misses": 0,
+        "model": "8f1858a0f656aeb2bade64fdd661112fc8a62bd3d794d05eb8969d8aa576485b",
+        "order_min": 0.7296203068338354
+      },
+      {
+        "contact_min": 11.825744749014936,
+        "held": [
+          9202,
+          9206,
+          9210
+        ],
+        "metrics": {
+          "energy_meV_atom": 2.5251421598042794,
+          "force_rmse": 0.05409801234851783,
+          "interaction_rmse": 0.00014457587325234465,
+          "max": 0.20834916063803288,
+          "neighbor": {
+            "atomic_change_rmse": 0.001376862544834626,
+            "energy_change_meV_cell": 1.9640195504040683,
+            "pair_change_max": 0.0017523108293929293,
+            "pair_change_rmse": 0.0016815773743726608
+          },
+          "p95": 0.15022910197758338,
+          "pair_rmse": 0.0159234837989102,
+          "radial": {
+            "atomic_change_rmse": 0.0023171689770055577,
+            "energy_change_meV_cell": 0.9980719716630246,
+            "pair_change_max": 0.0005493420027597919,
+            "pair_change_rmse": 0.00048249987336401387
+          }
+        },
+        "misses": 0,
+        "model": "99f9b36ce48a561aeed561b4e305e087fb84c1d01f0a0172b7b72b247335f95a",
+        "order_min": 0.28676612029522275
+      },
+      {
+        "contact_min": 12.414723142296811,
+        "held": [
+          9203,
+          9207,
+          9211
+        ],
+        "metrics": {
+          "energy_meV_atom": 0.763499542661788,
+          "force_rmse": 0.04808039092146195,
+          "interaction_rmse": 0.0014614038109334593,
+          "max": 0.2833255143948598,
+          "neighbor": {
+            "atomic_change_rmse": 0.002171723359541999,
+            "energy_change_meV_cell": 0.4943450234636366,
+            "pair_change_max": 0.0045819007973914305,
+            "pair_change_rmse": 0.0039199053789364295
+          },
+          "p95": 0.13634854173845687,
+          "pair_rmse": 0.18705354257062046,
+          "radial": {
+            "atomic_change_rmse": 0.02339685585866587,
+            "energy_change_meV_cell": 10.288891890742287,
+            "pair_change_max": 0.16059066510868902,
+            "pair_change_rmse": 0.15986163317259786
+          }
+        },
+        "misses": 0,
+        "model": "512af02b8a3eac8407f518c93415d91b089dfdc2772c16f9d16c59e3d46c7666",
+        "order_min": 12.414723142296811
+      },
+      {
+        "contact_min": 12.073183416267039,
+        "held": [
+          9204,
+          9208,
+          9212
+        ],
+        "metrics": {
+          "energy_meV_atom": 0.7422902437934501,
+          "force_rmse": 0.04364937851457133,
+          "interaction_rmse": 5.0497032041268985e-05,
+          "max": 0.18259656075467354,
+          "neighbor": {
+            "atomic_change_rmse": 0.001492712538519935,
+            "energy_change_meV_cell": 1.9991802414123212,
+            "pair_change_max": 0.0005415724221125018,
+            "pair_change_rmse": 0.0005169408704708959
+          },
+          "p95": 0.14047211878529456,
+          "pair_rmse": 0.13307348161480825,
+          "radial": {
+            "atomic_change_rmse": 0.009215277428373959,
+            "energy_change_meV_cell": 8.989300742853302,
+            "pair_change_max": 0.06183445597384017,
+            "pair_change_rmse": 0.061809212614717356
+          }
+        },
+        "misses": 2,
+        "model": "bbf841574b8edd81be79de887fdcb0a292e39fb345e1da2498b380ad62589a88",
+        "order_min": 0.08021194204165027
+      }
+    ],
+    "model": "289312eb30b7068b48052d562a5e8f2b866dbd3c4eb07e83e0ab422fb42fb1d2",
+    "predicted_pair": [
+      5.024666137169758,
+      5.093154907532212,
+      3.364626997778621,
+      3.437215227978758,
+      5.873514236071921,
+      5.902205475357082,
+      4.159236601431434,
+      4.186531704882977,
+      6.802377652762823,
+      6.852505994071694,
+      4.5430096115071095,
+      4.599999724418794,
+      4.76291453103289,
+      4.8389290520482735,
+      3.0744167086445753,
+      3.159664640520801
+    ]
+  },
+  "pair": {
+    "all": {
+      "energy_meV_atom": 1.8405208128950121,
+      "force_rmse": 0.049536593017262154,
+      "interaction_rmse": 0.0008221056505411476,
+      "max": 0.3584984386982666,
+      "neighbor": {
+        "atomic_change_rmse": 0.00167860679937341,
+        "energy_change_meV_cell": 2.5605179282339425,
+        "pair_change_max": 0.004841825862926807,
+        "pair_change_rmse": 0.002283157114710112
+      },
+      "p95": 0.14880476855552507,
+      "pair_rmse": 0.1421976803437393,
+      "radial": {
+        "atomic_change_rmse": 0.017371507815085716,
+        "energy_change_meV_cell": 8.229080376074906,
+        "pair_change_max": 0.22441908200640476,
+        "pair_change_rmse": 0.11919943683137364
+      }
+    },
+    "archive_energy_meV_atom": 1.4450163115898043,
+    "archive_max": 0.5090740733909547,
+    "archive_p95": 0.14023431329922414,
+    "archive_rmse": 0.047021686855689,
+    "folds": [
+      {
+        "contact_min": 12.15205900109556,
+        "held": [
+          9201,
+          9205,
+          9209,
+          9400
+        ],
+        "metrics": {
+          "energy_meV_atom": 2.385360393161287,
+          "force_rmse": 0.04977061157299684,
+          "interaction_rmse": 0.0005701314794697848,
+          "max": 0.27973841902455937,
+          "neighbor": {
+            "atomic_change_rmse": 0.0016336535960873684,
+            "energy_change_meV_cell": 4.286100628787299,
+            "pair_change_max": 0.001253673936927359,
+            "pair_change_rmse": 0.0010096852557302395
+          },
+          "p95": 0.15794320300052006,
+          "pair_rmse": 0.015375015512748627,
+          "radial": {
+            "atomic_change_rmse": 0.004710743799003178,
+            "energy_change_meV_cell": 0.32327379528692435,
+            "pair_change_max": 0.02946619702599145,
+            "pair_change_rmse": 0.029182523633533
+          }
+        },
+        "misses": 0,
+        "model": "3f3ccec970a2a7d3e96355683c2f1569b1b2f2238eca3d6f4ff6d5e7ec2aefcc",
+        "order_min": 0.7270333045147996
+      },
+      {
+        "contact_min": 12.162716713371173,
+        "held": [
+          9202,
+          9206,
+          9210
+        ],
+        "metrics": {
+          "energy_meV_atom": 2.5805303434935456,
+          "force_rmse": 0.05405434595845292,
+          "interaction_rmse": 0.00016398206821808398,
+          "max": 0.2103033779736474,
+          "neighbor": {
+            "atomic_change_rmse": 0.001358162209980334,
+            "energy_change_meV_cell": 2.0244685992498437,
+            "pair_change_max": 0.0016181838621481936,
+            "pair_change_rmse": 0.00153837932077664
+          },
+          "p95": 0.1547602409582869,
+          "pair_rmse": 0.010828838843313374,
+          "radial": {
+            "atomic_change_rmse": 0.002350309110299649,
+            "energy_change_meV_cell": 0.5017083340084008,
+            "pair_change_max": 0.005145087405762024,
+            "pair_change_rmse": 0.005063760203477241
+          }
+        },
+        "misses": 0,
+        "model": "d1e8a73469fa0368bc09bb7d977cb106613bef4c752384453ac9c4ddbf80456e",
+        "order_min": 0.28067733535438144
+      },
+      {
+        "contact_min": 12.76036696771789,
+        "held": [
+          9203,
+          9207,
+          9211
+        ],
+        "metrics": {
+          "energy_meV_atom": 0.7961712982500994,
+          "force_rmse": 0.0498137982835086,
+          "interaction_rmse": 0.001524358194293196,
+          "max": 0.3584984386982666,
+          "neighbor": {
+            "atomic_change_rmse": 0.0021523397107243557,
+            "energy_change_meV_cell": 0.24626633521880814,
+            "pair_change_max": 0.004841825862926807,
+            "pair_change_rmse": 0.004150233091004411
+          },
+          "p95": 0.1380870752007297,
+          "pair_rmse": 0.23985820548551776,
+          "radial": {
+            "atomic_change_rmse": 0.032413955706263646,
+            "energy_change_meV_cell": 12.882247434732,
+            "pair_change_max": 0.22441908200640476,
+            "pair_change_rmse": 0.22365820158433147
+          }
+        },
+        "misses": 0,
+        "model": "98284f9691e2dd58bb69e936c249a34dc06a81e6f39f1d71303672fbac360ebc",
+        "order_min": 12.76036696771789
+      },
+      {
+        "contact_min": 12.202664204861101,
+        "held": [
+          9204,
+          9208,
+          9212
+        ],
+        "metrics": {
+          "energy_meV_atom": 0.7530588660178742,
+          "force_rmse": 0.04398972150690586,
+          "interaction_rmse": 0.00016680190502040004,
+          "max": 0.2070440786461517,
+          "neighbor": {
+            "atomic_change_rmse": 0.001457699645544896,
+            "energy_change_meV_cell": 1.9222979545138552,
+            "pair_change_max": 0.0005668882460616864,
+            "pair_change_rmse": 0.0004906278446086705
+          },
+          "p95": 0.14085452827316738,
+          "pair_rmse": 0.15164137822216106,
+          "radial": {
+            "atomic_change_rmse": 0.011344494281232204,
+            "energy_change_meV_cell": 10.225582583638575,
+            "pair_change_max": 0.07711432668360974,
+            "pair_change_rmse": 0.07703097087995875
+          }
+        },
+        "misses": 2,
+        "model": "1f5bf1b8da76225ca50063958edef12159334af898789e5aa7e268f79bcb5b53",
+        "order_min": 0.07096052689399279
+      }
+    ],
+    "model": "e57ee3af7ccebaee0066fe07412b35bd9a1f86f86aedb12a48c4caf4ac66b621",
+    "predicted_pair": [
+      4.996739824633346,
+      5.0655357769867555,
+      3.35585628401245,
+      3.428774381772341,
+      5.870331645285748,
+      5.899176417733119,
+      4.151477671437224,
+      4.1789069018560125,
+      6.877225505386485,
+      6.9276137717608925,
+      4.554092001616416,
+      4.611279085210276,
+      4.738082861985726,
+      4.814072067177159,
+      3.064748605434201,
+      3.1500875263594565
+    ]
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "export": "8fbc1efd1b7b85bec4134f1fa0c476d3e6ef1757011bf2e4dee68af85913e5c2",
+  "frames": [
+    {
+      "config_id": "ms8-nacl-7609-20000-0",
+      "disagreement": 0.324336838063387,
+      "distance": 2.55,
+      "group_id": 7609,
+      "i": 61,
+      "j": 63,
+      "partner_index": 0,
+      "role": "unlabeled_training_candidate",
+      "step": 20000,
+      "system": "nacl",
+      "variant": "17-17-2.55"
+    },
+    {
+      "config_id": "ms8-nacl-7602-15700-0",
+      "disagreement": 0.3118234425073744,
+      "distance": 2.55,
+      "group_id": 7602,
+      "i": 39,
+      "j": 45,
+      "partner_index": 0,
+      "role": "unlabeled_training_candidate",
+      "step": 15700,
+      "system": "nacl",
+      "variant": "17-17-2.55"
+    },
+    {
+      "config_id": "ms8-nacl-7605-10050-0",
+      "disagreement": 0.2120435637038496,
+      "distance": 2.65,
+      "group_id": 7605,
+      "i": 29,
+      "j": 55,
+      "partner_index": 0,
+      "role": "unlabeled_training_candidate",
+      "step": 10050,
+      "system": "nacl",
+      "variant": "17-17-2.65"
+    },
+    {
+      "config_id": "ms8-nacl-7614-20000-0",
+      "disagreement": 0.17451473987838959,
+      "distance": 2.65,
+      "group_id": 7614,
+      "i": 1,
+      "j": 33,
+      "partner_index": 0,
+      "role": "unlabeled_training_candidate",
+      "step": 20000,
+      "system": "nacl",
+      "variant": "17-17-2.65"
+    },
+    {
+      "config_id": "ms8-nacl-7611-20000-0",
+      "disagreement": 0.714956826643883,
+      "distance": 2.05,
+      "group_id": 7611,
+      "i": 36,
+      "j": 1,
+      "partner_index": 0,
+      "role": "unlabeled_training_candidate",
+      "step": 20000,
+      "system": "nacl",
+      "variant": "11-17-2.05"
+    },
+    {
+      "config_id": "ms8-nacl-7608-12100-0",
+      "disagreement": 0.68634109755165,
+      "distance": 2.05,
+      "group_id": 7608,
+      "i": 2,
+      "j": 21,
+      "partner_index": 0,
+      "role": "unlabeled_training_candidate",
+      "step": 12100,
+      "system": "nacl",
+      "variant": "11-17-2.05"
+    },
+    {
+      "config_id": "ms8-nacl-7604-17900-0",
+      "disagreement": 0.5992216615786814,
+      "distance": 1.92,
+      "group_id": 7604,
+      "i": 10,
+      "j": 20,
+      "partner_index": 0,
+      "role": "unlabeled_training_candidate",
+      "step": 17900,
+      "system": "nacl",
+      "variant": "11-11-1.92"
+    },
+    {
+      "config_id": "ms8-nacl-7613-20000-0",
+      "disagreement": 0.5643180206133652,
+      "distance": 1.92,
+      "group_id": 7613,
+      "i": 10,
+      "j": 12,
+      "partner_index": 0,
+      "role": "unlabeled_training_candidate",
+      "step": 20000,
+      "system": "nacl",
+      "variant": "11-11-1.92"
+    }
+  ],
+  "model": "712544a38063f77e79428c6266ec4e379e14bf185b0789600bac72bb4ca43962",
+  "source": "04b09aa14691e8a58ceaa4c56f1fe84addf0a6a45698c308eb27adb574288851",
+  "total_units": 109
+}

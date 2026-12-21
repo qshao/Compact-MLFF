@@ -1,0 +1,8 @@
+{
+  "after_gpu": 1,
+  "before_gpu": 0,
+  "initial": "bfd66cd72642ef7cd25af7e1b3a0e5fa3e9639f161b1f9c26699b043406df7fe",
+  "restart": "5448d6d336a1a2b8181c27f30bb86dfdcaf1d099ad3ec6821629088152bc393c",
+  "state": "9d819631b125303e9d014ec963df3b0146d2b6a529cfe4fb90b2da0cb89e34d5",
+  "step": 8900
+}

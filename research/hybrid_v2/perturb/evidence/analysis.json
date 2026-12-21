@@ -1,0 +1,10 @@
+{
+  "arms": [
+    "original",
+    "additional",
+    "response"
+  ],
+  "code": "4b3ac3b0ee9af4b34847ab0a90faaf05cf93336cb249d5aa9609f094751a0711",
+  "metrics": "a833235204bb117d7b19f691b2cbf6bf798049f5f60b61cfe2f5fe9475dc2566",
+  "plan": "85f976d5cb482e6904680d5d5ac61cc21247246920f152acee4294289760b58d"
+}

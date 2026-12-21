@@ -1,0 +1,95 @@
+{
+  "candidates": "ab1c44d742334658687554deab675efd201bbf006331cd977c463938133d201d",
+  "model": "ce923420675a18bcb7386540169908880d322e804da1716fa7e89d1b85546234",
+  "rows": [
+    {
+      "delta_max": 0.0012192127798174024,
+      "delta_meV_atom": 0.07090976623658207,
+      "finer_energy": 1.469743438065052e-09,
+      "finer_max": 1.8831936010599293e-10,
+      "id": "ms8-mgcl2-9203-15050-0",
+      "net_direct": 1.6969714442517927e-14,
+      "net_mesh": 0.01427003924788853,
+      "translation_energy": 0.0,
+      "translation_force": 1.9984014443252818e-14
+    },
+    {
+      "delta_max": 0.0011956785908497913,
+      "delta_meV_atom": 0.07182198442023946,
+      "finer_energy": 1.4406396076083183e-09,
+      "finer_max": 2.0452206594967492e-10,
+      "id": "ms8-mgcl2-9203-15050-1",
+      "net_direct": 3.0679642801390796e-14,
+      "net_mesh": 0.004475806011954086,
+      "translation_energy": 0.0,
+      "translation_force": 2.220446049250313e-14
+    },
+    {
+      "delta_max": 0.0012310331130631624,
+      "delta_meV_atom": 0.07051414104353171,
+      "finer_energy": 1.760781742632389e-09,
+      "finer_max": 1.7102080862585467e-10,
+      "id": "ms8-mgcl2-9205-19000-0",
+      "net_direct": 9.145409518051727e-15,
+      "net_mesh": 0.00839371015045923,
+      "translation_energy": 0.0,
+      "translation_force": 2.1649348980190553e-14
+    },
+    {
+      "delta_max": 0.0011753157556255722,
+      "delta_meV_atom": 0.06855592118881759,
+      "finer_energy": 1.760781742632389e-09,
+      "finer_max": 1.619239187178323e-10,
+      "id": "ms8-mgcl2-9205-19000-1",
+      "net_direct": 2.999959901009889e-14,
+      "net_mesh": 0.007234090416714618,
+      "translation_energy": 0.0,
+      "translation_force": 1.7763568394002505e-14
+    },
+    {
+      "delta_max": 0.0012173165500566352,
+      "delta_meV_atom": 0.06668326553456912,
+      "finer_energy": 1.6152625903487206e-09,
+      "finer_max": 1.9210366630773024e-10,
+      "id": "ms8-mgcl2-9201-16000-0",
+      "net_direct": 2.6524805745641002e-14,
+      "net_mesh": 0.006233520925675252,
+      "translation_energy": 0.0,
+      "translation_force": 2.020605904817785e-14
+    },
+    {
+      "delta_max": 0.0012009712981838616,
+      "delta_meV_atom": 0.06863594990136335,
+      "finer_energy": 1.5861587598919868e-09,
+      "finer_max": 1.8568946380526086e-10,
+      "id": "ms8-mgcl2-9201-16000-1",
+      "net_direct": 2.943689145256744e-14,
+      "net_mesh": 0.011976634080830637,
+      "translation_energy": 0.0,
+      "translation_force": 4.529709940470639e-14
+    },
+    {
+      "delta_max": 0.00128338106507897,
+      "delta_meV_atom": 0.0706121989727156,
+      "finer_energy": 1.7316779121756554e-09,
+      "finer_max": 2.1110713177563412e-10,
+      "id": "ms8-mgcl2-9209-16950-0",
+      "net_direct": 2.180818296389595e-14,
+      "net_mesh": 0.007297557269133683,
+      "translation_energy": 0.0,
+      "translation_force": 2.042810365310288e-14
+    },
+    {
+      "delta_max": 0.001284723756485029,
+      "delta_meV_atom": 0.07054678462736774,
+      "finer_energy": 1.7025740817189217e-09,
+      "finer_max": 1.7291901244220753e-10,
+      "id": "ms8-mgcl2-9209-16950-1",
+      "net_direct": 2.2468511332229273e-14,
+      "net_mesh": 0.010762130702928611,
+      "translation_energy": 0.0,
+      "translation_force": 1.865174681370263e-14
+    }
+  ],
+  "source": "3d5b4377325ef4b33ce922819c22046c4eda7598b3c6fd451e8fdcfa255b56f1"
+}

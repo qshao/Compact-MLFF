@@ -1,0 +1,60 @@
+{
+  "records": {
+    "combined": {
+      "distance": 1.5500000000000012,
+      "fold": 1,
+      "indices": [
+        15,
+        66
+      ],
+      "pair": "MgMg",
+      "parent": "mgcl2-9210-12500-original",
+      "signed": -0.36291152524496995
+    },
+    "compression": {
+      "distance": 1.5500000000000012,
+      "fold": 1,
+      "indices": [
+        15,
+        66
+      ],
+      "pair": "MgMg",
+      "parent": "mgcl2-9210-12500-original",
+      "signed": -0.33562347951607774
+    },
+    "control": {
+      "distance": 1.5500000000000012,
+      "fold": 1,
+      "indices": [
+        15,
+        66
+      ],
+      "pair": "MgMg",
+      "parent": "mgcl2-9210-12500-original",
+      "signed": -0.4012426152419215
+    },
+    "coordination": {
+      "distance": 1.5500000000000012,
+      "fold": 1,
+      "indices": [
+        15,
+        66
+      ],
+      "pair": "MgMg",
+      "parent": "mgcl2-9210-12500-original",
+      "signed": -0.3878407163002578
+    },
+    "electrostatic": {
+      "distance": 1.5500000000000012,
+      "fold": 1,
+      "indices": [
+        15,
+        66
+      ],
+      "pair": "MgMg",
+      "parent": "mgcl2-9210-12500-original",
+      "signed": -0.41165270717141883
+    }
+  },
+  "source": "bac9f1a5f7a682fd5b995751c1f47071808e520bfac54caff4308bf4ab5438c4"
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "dt_fs": 1.0,
+    "mean_active": 12.475,
+    "min_A": 2.0392024283150265,
+    "peak_meV_atom": 0.015763901653068995,
+    "steps": 40,
+    "switches": 8
+  },
+  {
+    "dt_fs": 0.5,
+    "mean_active": 12.45,
+    "min_A": 2.039289202328738,
+    "peak_meV_atom": 0.003952578329820729,
+    "steps": 80,
+    "switches": 8
+  }
+]

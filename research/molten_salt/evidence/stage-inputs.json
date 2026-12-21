@@ -1,0 +1,233 @@
+{
+  "pseudopotentials": {
+    "B": {
+      "name": "B.pbe-n-kjpaw_psl.1.0.0.UPF",
+      "rho": 324.5670417417,
+      "sha256": "4a41b06dfc361efde113fc033a06b9103e6d09df58f6f167c44b47e5ed082135",
+      "valence": 3.0,
+      "wfc": 42.58873786381
+    },
+    "C": {
+      "name": "C.pbe-n-kjpaw_psl.1.0.0.UPF",
+      "rho": 326.2605925982,
+      "sha256": "8a25fbf64c4fa257c68c01dc9a96e5b23c6a5ac0b09f45f271e1c946a65ed657",
+      "valence": 4.0,
+      "wfc": 40.1867666283
+    },
+    "Cl": {
+      "name": "Cl.pbe-n-kjpaw_psl.1.0.0.UPF",
+      "rho": 223.2093827183,
+      "sha256": "74008956dde5d235330a1561c180273fc78996eed51dca09039362f89a0988ab",
+      "valence": 7.0,
+      "wfc": 45.33117906858
+    },
+    "F": {
+      "name": "F.pbe-n-kjpaw_psl.1.0.0.UPF",
+      "rho": 316.4771053167,
+      "sha256": "5c9f2b7e1ccf5b407dab5d218b3a560cef816d916ca5f07fe5612435f01d237c",
+      "valence": 7.0,
+      "wfc": 49.14615866846
+    },
+    "H": {
+      "name": "H.pbe-kjpaw_psl.1.0.0.UPF",
+      "rho": 220.9107022339,
+      "sha256": "dd48be99c7a91c4163ed123cdac938af189a9f62f382c41e3f664d00a586839d",
+      "valence": 1.0,
+      "wfc": 45.65576003474
+    },
+    "K": {
+      "name": "K.pbe-spn-kjpaw_psl.1.0.0.UPF",
+      "rho": 277.3005359788,
+      "sha256": "97fd1473cd2760bc8ca02f526a6a2c826b191970172207a42befc6933261c037",
+      "valence": 9.0,
+      "wfc": 40.87562317274
+    },
+    "Li": {
+      "name": "Li.pbe-s-kjpaw_psl.1.0.0.UPF",
+      "rho": 410.04715516,
+      "sha256": "3833fa602cd3fce43a547282c63ebd7b3183c391ad332a2535cdf6293a22147f",
+      "valence": 3.0,
+      "wfc": 102.51178879
+    },
+    "Mg": {
+      "name": "Mg.pbe-spnl-kjpaw_psl.1.0.0.UPF",
+      "rho": 385.1152484009,
+      "sha256": "c6420b82107b1fe96a798a0232093dacb0e0917dbb49bccbff5f845525b2810a",
+      "valence": 10.0,
+      "wfc": 58.12090792647
+    },
+    "N": {
+      "name": "N.pbe-n-kjpaw_psl.1.0.0.UPF",
+      "rho": 320.2708079763,
+      "sha256": "abe5bd581a36b8873ea610a60244f5609cc3c8f2044ae382b8bff0142616fd2c",
+      "valence": 5.0,
+      "wfc": 43.91651705523
+    },
+    "Na": {
+      "name": "Na.pbe-spn-kjpaw_psl.1.0.0.UPF",
+      "rho": 323.0163948142,
+      "sha256": "2ef613181778bf298af56327b0ac4ee4c85a8714d7c2967cb3e7e250e3a3404f",
+      "valence": 9.0,
+      "wfc": 66.10405946263
+    },
+    "O": {
+      "name": "O.pbe-n-kjpaw_psl.1.0.0.UPF",
+      "rho": 323.0246528712,
+      "sha256": "6d4f573d1f5d8fab1d334ed76fefbac21fdbb2c406af7f85ab8c6aab0e84ccc0",
+      "valence": 6.0,
+      "wfc": 46.64946111663
+    },
+    "S": {
+      "name": "S.pbe-n-kjpaw_psl.1.0.0.UPF",
+      "rho": 180.9699790421,
+      "sha256": "eef73cde70eab05e898f3a68cdb263ca5f70b3a31604743d6cc2ad9bfd419736",
+      "valence": 6.0,
+      "wfc": 39.13492220961
+    }
+  },
+  "systems": {
+    "bmim-bf4": {
+      "atoms": 240,
+      "electrons": 704.0,
+      "formula": "C64H120B8F32N16",
+      "geometry": "83ffe892d63d0fa200daca6145e8c4a16048e5e7d8abe6d3aecb900d3cf693e8",
+      "paw_lower_bounds": [
+        50,
+        327
+      ],
+      "requires_periodic_images": false,
+      "split": "pool",
+      "status": "unrelaxed"
+    },
+    "bmim-tfsi": {
+      "atoms": 240,
+      "electrons": 888.0,
+      "formula": "C60H90F36N18O24S12",
+      "geometry": "6995abfe954877d2e7cd5b334cde1b8a3dddaf6e2b804b12a053e1213b1dd6b0",
+      "paw_lower_bounds": [
+        50,
+        327
+      ],
+      "requires_periodic_images": false,
+      "split": "reserved_pair",
+      "status": "unrelaxed"
+    },
+    "emim-bf4": {
+      "atoms": 192,
+      "electrons": 608.0,
+      "formula": "C48H88B8F32N16",
+      "geometry": "91348864beb06408cc9e2961b5640abafa611e355f461c350e8b98fb9d1e8c2f",
+      "paw_lower_bounds": [
+        50,
+        327
+      ],
+      "requires_periodic_images": false,
+      "split": "pool",
+      "status": "unrelaxed"
+    },
+    "emim-tfsi": {
+      "atoms": 204,
+      "electrons": 816.0,
+      "formula": "C48H66F36N18O24S12",
+      "geometry": "079b4e312a96e220bb420b7546b752567d65ee9d865fe7d04910974d029622e8",
+      "paw_lower_bounds": [
+        50,
+        327
+      ],
+      "requires_periodic_images": false,
+      "split": "pool",
+      "status": "unrelaxed"
+    },
+    "licl-000": {
+      "atoms": 64,
+      "electrons": 512.0,
+      "formula": "Cl32K32",
+      "geometry": "252975c26fb581031415b26098bbd8913b3cebf05eb729f6ea7d74d7de57b9dc",
+      "paw_lower_bounds": [
+        46,
+        278
+      ],
+      "requires_periodic_images": false,
+      "split": "pool",
+      "status": "unrelaxed"
+    },
+    "licl-025": {
+      "atoms": 64,
+      "electrons": 464.0,
+      "formula": "Cl32K24Li8",
+      "geometry": "b6a9f5883f93ab7dee7fdaa3f8ca0c01515ea81b7ed13e241f3159c0893fe174",
+      "paw_lower_bounds": [
+        103,
+        411
+      ],
+      "requires_periodic_images": false,
+      "split": "pool",
+      "status": "unrelaxed"
+    },
+    "licl-050": {
+      "atoms": 64,
+      "electrons": 416.0,
+      "formula": "Cl32K16Li16",
+      "geometry": "248a1329e0c0aa0e72873111d8096dec1ee8cdf40cf79869f1707c3e32e28126",
+      "paw_lower_bounds": [
+        103,
+        411
+      ],
+      "requires_periodic_images": false,
+      "split": "reserved_composition",
+      "status": "unrelaxed"
+    },
+    "licl-075": {
+      "atoms": 64,
+      "electrons": 368.0,
+      "formula": "Cl32K8Li24",
+      "geometry": "4deaa10dafa2827fdffa267aa11c7d169851d9b9ba37611bf228c270338b01e9",
+      "paw_lower_bounds": [
+        103,
+        411
+      ],
+      "requires_periodic_images": false,
+      "split": "pool",
+      "status": "unrelaxed"
+    },
+    "licl-100": {
+      "atoms": 64,
+      "electrons": 320.0,
+      "formula": "Cl32Li32",
+      "geometry": "c3e03cdbf558be7254d30b606fc70637bbbdadb3d3293b2e410b72be6c035cf5",
+      "paw_lower_bounds": [
+        103,
+        411
+      ],
+      "requires_periodic_images": true,
+      "split": "pool",
+      "status": "unrelaxed"
+    },
+    "mgcl2": {
+      "atoms": 96,
+      "electrons": 768.0,
+      "formula": "Cl64Mg32",
+      "geometry": "84160bdecaabad795aac8b5c17f5d94b462fc891f44486b4408cd421d711cbe1",
+      "paw_lower_bounds": [
+        59,
+        386
+      ],
+      "requires_periodic_images": false,
+      "split": "pool",
+      "status": "unrelaxed"
+    },
+    "reline": {
+      "atoms": 152,
+      "electrons": 400.0,
+      "formula": "C28H88Cl4N20O12",
+      "geometry": "b776f9da053553cdc4a0be37e1d26dcc66f3f919785e3e75f88b72f99f423179",
+      "paw_lower_bounds": [
+        47,
+        327
+      ],
+      "requires_periodic_images": true,
+      "split": "pool",
+      "status": "unrelaxed"
+    }
+  }
+}

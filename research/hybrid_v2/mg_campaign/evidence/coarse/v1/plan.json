@@ -1,0 +1,13 @@
+{
+  "code": "d8bd7d5ed3af8b9943e7c99fe863dc8a47ed2df76eb6f98b11bf86b83ce9e65d",
+  "gpu": 0,
+  "grid": [
+    24,
+    28,
+    32
+  ],
+  "max_residual": 1e-09,
+  "model": "ab351de1fc9ab4edee09b1a9aa0633af235d8258370df7325576a83a9183464e",
+  "pilot": "d0ab0fd9741b5741702e5071ec23879c1ea6c1a105708cea169112a3919cbbe9",
+  "selection": "Smallest grid passing all static cases with at least 10x residual margin"
+}

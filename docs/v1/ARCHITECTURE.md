@@ -78,3 +78,7 @@ The [adapter examples](../../examples/adapters/portable_fixtures.py) implement t
 The project runner in portfolio.workflow connects study inputs, coverage, optional auto.workflow selection and runtime.campaign sampling. The campaign records the active model digest and the last accepted restart. runtime.guard evaluates physical signals at block boundaries. runtime.revision screens candidates and compares guarded repairs before a trial can replace the active model. Replay reads the campaign evidence without a reference engine.
 
 The science.transfer workflow consumes stored development studies independently. It locks the selected ASE model before validation and evaluates exclusions using a fixed local baseline. The native plugin consumes exported neural models. See [rc15 scope and evidence](RC15.md).
+
+## Ionic inference
+
+The [MgCl₂ calculator and module map](IONIC.md) describe the optional dense ASE path. Calibration, campaign scheduling and the large-cell LAMMPS mesh remain in the research tree.

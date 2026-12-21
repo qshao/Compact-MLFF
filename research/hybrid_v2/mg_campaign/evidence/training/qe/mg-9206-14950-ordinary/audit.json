@@ -1,0 +1,12 @@
+{
+  "energy_eV": 1.9863364286720753e-08,
+  "force_eV_A": 1.2793598036520137e-07,
+  "net_force": 3.3607177158851807e-15,
+  "stderr": [
+    "Warning: ieee_invalid is signaling",
+    "Warning: ieee_divide_by_zero is signaling",
+    "Warning: ieee_inexact is signaling",
+    "FORTRAN STOP"
+  ],
+  "xml": "94119449c5d8736bc82c5683378d0fbbe5c6ec7e8a198ba5c5b51791886f252d"
+}

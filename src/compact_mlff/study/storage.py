@@ -1,5 +1,6 @@
 """Atomic local records and content checks for restart and relocation."""
 
+import hashlib
 import json
 import math
 import os
@@ -16,26 +17,49 @@ def _finite(value):
     return number
 
 
+def _unique_fields(pairs):
+    record = dict(pairs)
+    if len(record) != len(pairs):
+        raise ValueError("Duplicate key in evidence")
+    return record
+
+
 def read(path, digest=None):
     path = Path(path)
-    if digest is not None and sha256(path) != digest:
+    raw = path.read_bytes()
+    if digest is not None and hashlib.sha256(raw).hexdigest() != digest:
         raise ValueError(f"Changed file {path}")
-    return json.loads(path.read_text(), parse_constant=_finite, parse_float=_finite)
+    return json.loads(
+        raw,
+        object_pairs_hook=_unique_fields,
+        parse_constant=_finite,
+        parse_float=_finite,
+    )
 
 
 def write(path, data, *, replace=False):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(data, sort_keys=True, indent=2, allow_nan=False) + "\n"
-    if path.exists() and not replace:
-        if path.read_text() != text:
-            raise ValueError(f"Immutable record changed at {path}")
-        return
-    with tempfile.NamedTemporaryFile(dir=path.parent, mode="w", delete=False) as f:
-        f.write(text)
-        f.flush()
-        os.fsync(f.fileno())
-    os.replace(f.name, path)
+    tmp = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=path.parent, mode="w", delete=False) as f:
+            tmp = Path(f.name)
+            f.write(text)
+            f.flush()
+            os.fsync(f.fileno())
+        if replace:
+            os.replace(tmp, path)
+        else:
+            # Publish once, even when two workers finish the same trial together.
+            try:
+                os.link(tmp, path)
+            except FileExistsError:
+                if path.is_symlink() or path.read_text() != text:
+                    raise ValueError(f"Immutable record changed at {path}") from None
+    finally:
+        if tmp is not None:
+            tmp.unlink(missing_ok=True)
 
 
 def inventory(root):
@@ -56,6 +80,7 @@ def local_payload(root, name):
     target = root / path
     if (
         not target.resolve().is_relative_to(root.resolve())
+        or any((root / parent).is_symlink() for parent in path.parents)
         or target.is_symlink()
         or not target.is_file()
     ):

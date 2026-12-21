@@ -251,7 +251,7 @@ def run(folder, mode, steps=20):
             drift_meV_atom=1000 * (l.get_thermo("etotal") - initial) / len(a),
         )
         try:
-            result["topology"] = topology == infer_molecules(end)
+            result["topology"] = topology == local_topology(end)
         except ValueError:
             result["topology"] = False
         np.save(folder / "positions.npy", end.positions)

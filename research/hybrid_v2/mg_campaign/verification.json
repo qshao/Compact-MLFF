@@ -1,0 +1,233 @@
+{
+  "code": "fab5aa375d92f967d2891944424bbf67ca7070c0c3853ebad5b9adaf90b53331",
+  "count": 640,
+  "manifest": "1899d09df72fb5d8907ef73e4786794025acc012e3ee4cc0c4cb5e722bf056ee",
+  "max_energy": 1.4551915228366852e-11,
+  "max_vector": 1.7383855669723532e-14,
+  "records": [
+    {
+      "count": 16,
+      "energy": 1.4551915228366852e-11,
+      "force": 8.097781347165199e-15,
+      "model": "both-combined",
+      "stage": "training"
+    },
+    {
+      "count": 24,
+      "energy": 1.4551915228366852e-11,
+      "force": 1.69908562157376e-14,
+      "model": "both-combined",
+      "stage": "evaluation"
+    },
+    {
+      "count": 16,
+      "energy": 1.4551915228366852e-11,
+      "force": 9.810879491085778e-15,
+      "model": "both-none",
+      "stage": "training"
+    },
+    {
+      "count": 24,
+      "energy": 0.0,
+      "force": 1.6626029984876463e-14,
+      "model": "both-none",
+      "stage": "evaluation"
+    },
+    {
+      "count": 16,
+      "energy": 1.4551915228366852e-11,
+      "force": 9.930136612989092e-15,
+      "model": "both-ordinary",
+      "stage": "training"
+    },
+    {
+      "count": 24,
+      "energy": 0.0,
+      "force": 1.6419012451896968e-14,
+      "model": "both-ordinary",
+      "stage": "evaluation"
+    },
+    {
+      "count": 16,
+      "energy": 1.4551915228366852e-11,
+      "force": 5.185169430563076e-15,
+      "model": "both-targeted",
+      "stage": "training"
+    },
+    {
+      "count": 24,
+      "energy": 1.4551915228366852e-11,
+      "force": 1.5937115205261855e-14,
+      "model": "both-targeted",
+      "stage": "evaluation"
+    },
+    {
+      "count": 16,
+      "energy": 1.4551915228366852e-11,
+      "force": 5.592042499930296e-15,
+      "model": "cl_angular-combined",
+      "stage": "training"
+    },
+    {
+      "count": 24,
+      "energy": 1.4551915228366852e-11,
+      "force": 1.635950451718732e-14,
+      "model": "cl_angular-combined",
+      "stage": "evaluation"
+    },
+    {
+      "count": 16,
+      "energy": 1.4551915228366852e-11,
+      "force": 5.912393666071813e-15,
+      "model": "cl_angular-none",
+      "stage": "training"
+    },
+    {
+      "count": 24,
+      "energy": 1.4551915228366852e-11,
+      "force": 1.7207113817555695e-14,
+      "model": "cl_angular-none",
+      "stage": "evaluation"
+    },
+    {
+      "count": 16,
+      "energy": 1.4551915228366852e-11,
+      "force": 6.3825755133549975e-15,
+      "model": "cl_angular-ordinary",
+      "stage": "training"
+    },
+    {
+      "count": 24,
+      "energy": 1.4551915228366852e-11,
+      "force": 1.6545023892385352e-14,
+      "model": "cl_angular-ordinary",
+      "stage": "evaluation"
+    },
+    {
+      "count": 16,
+      "energy": 1.4551915228366852e-11,
+      "force": 5.590940293848844e-15,
+      "model": "cl_angular-targeted",
+      "stage": "training"
+    },
+    {
+      "count": 24,
+      "energy": 1.4551915228366852e-11,
+      "force": 1.6954454231603865e-14,
+      "model": "cl_angular-targeted",
+      "stage": "evaluation"
+    },
+    {
+      "count": 16,
+      "energy": 1.4551915228366852e-11,
+      "force": 5.517707908259863e-15,
+      "model": "cl_margin-combined",
+      "stage": "training"
+    },
+    {
+      "count": 24,
+      "energy": 1.4551915228366852e-11,
+      "force": 1.6769605488727445e-14,
+      "model": "cl_margin-combined",
+      "stage": "evaluation"
+    },
+    {
+      "count": 16,
+      "energy": 1.4551915228366852e-11,
+      "force": 7.457732584773495e-15,
+      "model": "cl_margin-none",
+      "stage": "training"
+    },
+    {
+      "count": 24,
+      "energy": 1.4551915228366852e-11,
+      "force": 1.6906130491948737e-14,
+      "model": "cl_margin-none",
+      "stage": "evaluation"
+    },
+    {
+      "count": 16,
+      "energy": 1.4551915228366852e-11,
+      "force": 6.977643512971218e-15,
+      "model": "cl_margin-ordinary",
+      "stage": "training"
+    },
+    {
+      "count": 24,
+      "energy": 1.4551915228366852e-11,
+      "force": 1.6545023892385352e-14,
+      "model": "cl_margin-ordinary",
+      "stage": "evaluation"
+    },
+    {
+      "count": 16,
+      "energy": 1.4551915228366852e-11,
+      "force": 5.575486530013815e-15,
+      "model": "cl_margin-targeted",
+      "stage": "training"
+    },
+    {
+      "count": 24,
+      "energy": 1.4551915228366852e-11,
+      "force": 1.6198701802522635e-14,
+      "model": "cl_margin-targeted",
+      "stage": "evaluation"
+    },
+    {
+      "count": 16,
+      "energy": 1.4551915228366852e-11,
+      "force": 5.595347815458741e-15,
+      "model": "control-combined",
+      "stage": "training"
+    },
+    {
+      "count": 24,
+      "energy": 1.4551915228366852e-11,
+      "force": 1.6764735291327256e-14,
+      "model": "control-combined",
+      "stage": "evaluation"
+    },
+    {
+      "count": 16,
+      "energy": 1.4551915228366852e-11,
+      "force": 5.407780565773129e-15,
+      "model": "control-none",
+      "stage": "training"
+    },
+    {
+      "count": 24,
+      "energy": 1.4551915228366852e-11,
+      "force": 1.6364495314770828e-14,
+      "model": "control-none",
+      "stage": "evaluation"
+    },
+    {
+      "count": 16,
+      "energy": 1.4551915228366852e-11,
+      "force": 5.111850690840453e-15,
+      "model": "control-ordinary",
+      "stage": "training"
+    },
+    {
+      "count": 24,
+      "energy": 1.4551915228366852e-11,
+      "force": 1.6530862936856234e-14,
+      "model": "control-ordinary",
+      "stage": "evaluation"
+    },
+    {
+      "count": 16,
+      "energy": 1.4551915228366852e-11,
+      "force": 7.513511730867176e-15,
+      "model": "control-targeted",
+      "stage": "training"
+    },
+    {
+      "count": 24,
+      "energy": 1.4551915228366852e-11,
+      "force": 1.7383855669723532e-14,
+      "model": "control-targeted",
+      "stage": "evaluation"
+    }
+  ]
+}

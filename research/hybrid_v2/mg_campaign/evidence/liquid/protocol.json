@@ -1,0 +1,13 @@
+{
+  "code": "c975be94540ebeb243f6df1ef8cc9965ab73a2346a51cf1ecb3c6af768f6ab1d",
+  "description": "962eec424a128b35b5a9b053d3e0d3f054e49411f36b8a5ef199b95743f49129",
+  "engine": "286cc4f34d6e8973b5710bec72604751e5591bb1d48a50de109e1a6132a65ae0",
+  "gpu": 0,
+  "primary": "ab351de1fc9ab4edee09b1a9aa0633af235d8258370df7325576a83a9183464e",
+  "seeds": [
+    9791,
+    9792,
+    9793
+  ],
+  "teacher": "75428afe3a1d7d8062e19bcaabd5c433623cabf308242ec9fb493e38604fb638"
+}
